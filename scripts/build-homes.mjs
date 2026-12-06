@@ -43,15 +43,16 @@ export function buildPages() {
     const open = NP.isOpen(p);
     const title = `${p.name} in Campton, NH | North Peak Stays`;
     const kind = /a-frame/i.test(p.name) ? 'A-frame' : /barn|cabin/i.test(p.name) ? 'cabin' : 'home';
-    const desc = `${p.name}: a ${p.bedrooms}-bedroom ${kind} vacation rental in Campton, NH, in the White Mountains${p.sleeps ? `, sleeping ${p.sleeps}` : ''}. ${(p.features || []).filter(f => !/sq ft/.test(f)).slice(0, 3).join(', ')}.${open ? '' : ' Opening soon.'}`;
+    const desc = `${p.name}: a ${NP.options(p) ? NP.span(p, 'bedrooms').replace(' or ', '- or ') : p.bedrooms}-bedroom ${kind} vacation rental in Campton, NH, in the White Mountains${p.sleeps ? `, sleeping ${NP.options(p) ? 'up to ' : ''}${p.sleeps}` : ''}. ${(p.features || []).filter(f => !/sq ft/.test(f)).slice(0, 3).join(', ')}.${open ? '' : ' Opening soon.'}`;
     const cover = p.photos.files[0];
     const coverAlt = p.photos.coverAlt || p.name + (rend ? ' rendering' : '');
     const others = homes.filter(o => o !== p);
     const facts = [
-      p.sleeps && ['Sleeps', p.sleeps],
-      ['Bedrooms', p.bedrooms],
-      p.beds && ['Beds', p.beds],
-      ['Baths', p.baths],
+      // a home with options: its range here, each option's exact size on its card
+      p.sleeps && ['Sleeps', NP.options(p) ? 'Up to ' + p.sleeps : p.sleeps],
+      ['Bedrooms', NP.span(p, 'bedrooms')],
+      p.beds && !NP.options(p) && ['Beds', p.beds],
+      ['Baths', NP.span(p, 'baths')],
       p.sqft && ['Size', p.sqft.toLocaleString('en-US') + ' sq ft'],
     ].filter(Boolean);
 
@@ -129,6 +130,8 @@ ${themeScript}
 .hp-facts dt{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .hp-facts dd{font-family:var(--serif);font-size:1.6rem;color:var(--heading)}
 .hp-section{margin-top:80px}
+.stay-h{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--heading);margin-top:30px;scroll-margin-top:110px}
+.hp-top .stay-opts{margin-top:12px;grid-template-columns:1fr}
 .hp-section h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3vw,2.5rem);color:var(--heading);margin-bottom:8px}
 .hp-section .note{color:var(--muted);font-size:.9rem;margin-bottom:22px}
 .hp-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none}
@@ -175,8 +178,10 @@ ${themeScript}
         <div class="meta">${esc(NP.meta(p))}</div>
         <p>${esc(p.summary)}</p>
         <dl class="hp-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-        <ul class="specs">${(p.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
-        <div class="actions" id="hpActions"><a class="btn btn-gold" href="/#plan">${open ? 'Contact Us' : 'Ask about opening dates'}</a></div>
+${NP.options(p) ? `        <h2 class="stay-h" id="stay">${NP.words(NP.options(p).length)} ways to stay</h2>
+        <div id="hpOptions">${NP.optionsHtml(p, '/#plan')}</div>
+` : ''}        <ul class="specs">${(p.features || []).map(f => `<li>${esc(f)}</li>`).join('')}</ul>
+        <div class="actions" id="hpActions">${NP.options(p) ? '' : `<a class="btn btn-gold" href="/#plan">${open ? 'Contact Us' : 'Ask about opening dates'}</a>`}</div>
       </div>
     </div>
 
@@ -217,14 +222,17 @@ ${others.map(o => `        <li><a href="${NP.pageUrl(o)}"><div class="hp-cover">
   if (!p) return;
   var act = NP.action(p, '/' + q + (NP.formsShow ? '#ask' : '#plan'));
   document.getElementById('hpBadge').innerHTML = NP.badge(p, act);
-  document.getElementById('hpActions').innerHTML = act ? '<a class="' + (act.primary ? 'btn btn-gold' : 'link') + '" href="' + NP.esc(act.href) + '">' + act.label + '</a>' : '';
+  var opts = document.getElementById('hpOptions');
+  if (opts) opts.innerHTML = NP.optionsHtml(p, '/' + q + (NP.formsShow ? '#ask' : '#plan'));   // each option has its own button
+  document.getElementById('hpActions').innerHTML = opts ? '' : act ? '<a class="' + (act.primary ? 'btn btn-gold' : 'link') + '" href="' + NP.esc(act.href) + '">' + act.label + '</a>' : '';
   document.getElementById('hpActions').insertAdjacentHTML('afterend', NP.waitlistHtml(p));
   document.querySelectorAll('[data-form]').forEach(NP.wireForm);
   var links = [].slice.call(document.querySelectorAll('.hp-photos a'));
   var gallery = { title: p.name, tag: p.photos.kind === 'rendering' ? 'Renderings' : '',
     items: links.map(function(a){ return { full: a.href, thumb: a.querySelector('img').src, label: a.getAttribute('data-label') || '' }; }) };
   links.forEach(function(a, i){ a.addEventListener('click', function(e){ e.preventDefault(); NP.openLightbox(gallery, i); }); });
-  if (act && act.online) document.querySelector('[data-book]').setAttribute('href', act.href);
+  if (opts) document.querySelector('[data-book]').setAttribute('href', '#stay');
+  else if (act && act.online) document.querySelector('[data-book]').setAttribute('href', act.href);
 })();
 </script>
 <!-- Vercel Web Analytics: cookie-free page-view counts (enable it in the Vercel project's Analytics tab) -->

@@ -257,6 +257,12 @@ section{padding:150px 0}
 .specs{list-style:none;margin:26px 0 34px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .specs li{padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}
 .actions{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+.stay-opts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0 6px}
+.stay-opt{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.stay-opt-name{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.15;color:var(--heading)}
+.stay-opt-meta{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
+.stay-opt p{font-size:.88rem;line-height:1.55;color:var(--muted);margin:2px 0 10px;flex:1}
+.stay-opt .btn{align-self:flex-start}
 
 /* ---------- amenities (navy sheet) ---------- */
 .sheet{--cover:var(--sheet);background:var(--sheet);color:#d7dfe5;border-radius:40px;margin:80px clamp(0px,1.6vw,22px) 0;padding:0 0 130px}
@@ -792,19 +798,19 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   var I_BATH = SVG + '<path d="M3 12h18v2a5 5 0 0 1-5 5H8a5 5 0 0 1-5-5v-2zM6 12V6.5a2.5 2.5 0 0 1 5 0M7 19l-1 2M17 19l1 2"/></svg>';
   var I_PPL = SVG + '<circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0M16 11a2.5 2.5 0 1 0 0-5M21 20a5 5 0 0 0-4-4.9"/></svg>';
   function rooms(p){
-    return '<span class="rooms"><span>' + I_BED + p.bedrooms + '<span class="w"> bed</span></span><span>' + I_BATH + p.baths + '<span class="w"> bath</span></span>' +
+    return '<span class="rooms"><span>' + I_BED + NP.span(p, 'bedrooms') + '<span class="w"> bed</span></span><span>' + I_BATH + NP.span(p, 'baths') + '<span class="w"> bath</span></span>' +
       (p.sleeps ? '<span title="Sleeps ' + p.sleeps + ' guests">' + I_PPL + '<span class="w">sleeps </span>' + p.sleeps + '</span>' : '') + '</span>';
   }
   function panel(p, i){
     var act = action(p), ph = p.photos, rend = ph.kind === 'rendering';
     var details = '<a class="btn btn-line" href="' + esc(NP.pageUrl(p) + location.search) + '">Full Details</a>';
     var main = act ? '<a class="' + (act.primary ? 'btn btn-gold' : 'link') + '" href="' + esc(act.href) + '">' + act.label + '</a>' : '';
-    var btns = act && act.primary ? main + details : details + main;
+    var btns = NP.options(p) ? details : act && act.primary ? main + details : details + main;   // a home with options has a button per option
     return '<div class="panel' + (i ? '' : ' active') + '" role="tabpanel" id="p' + i + '" aria-labelledby="t' + i + '">' +
       '<div class="gal" data-gallery="' + esc(p.id) + '"><button class="pm gal-open" type="button" data-i="0" aria-label="Open the ' + esc(p.name) + (rend ? ' gallery' : ' photo gallery') + '">' +
       '<img src="' + esc(sized(ph.files[0], 1600)) + '" alt="' + esc(ph.coverAlt || p.name + (rend ? ' rendering' : '')) + '" loading="lazy">' + badge(p, act) +
       '<span class="gal-count"></span></button><div class="thumbs"></div></div>' +
-      '<div><h3>' + esc(p.name).replace(/-/g, '&#8209;') + '</h3><div class="meta">' + esc(meta(p)) + '</div><p>' + esc(p.summary) + '</p>' +
+      '<div><h3>' + esc(p.name).replace(/-/g, '&#8209;') + '</h3><div class="meta">' + esc(meta(p)) + '</div><p>' + esc(p.summary) + '</p>' + NP.optionsHtml(p) +
       '<ul class="specs">' + (p.features || []).map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
       (btns ? '<div class="actions">' + btns + '</div>' : '') + NP.waitlistHtml(p) + '</div></div>';
   }
@@ -843,7 +849,14 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     var f = document.getElementById('booking');
     if (!f) return;
     // only homes with a booking link that may show here (approved, or any on previews)
-    var homes = HOMES.filter(function(p){ return p.status === 'bookable' && p.booking && p.booking.url && ok(p.booking); });
+    // (a home with options gives one choice per option that has a link)
+    var homes = [];
+    HOMES.forEach(function(p){
+      if (p.status !== 'bookable') return;
+      (NP.options(p) || [p]).forEach(function(o){
+        if (o.booking && o.booking.url && ok(o.booking)) homes.push({ name: o === p ? p.name : o.name + ' · ' + p.name, home: p.name, opt: o === p ? '' : o.name, sleeps: o.sleeps || p.sleeps, booking: o.booking });
+      });
+    });
     if (!homes.length){ f.remove(); return; }
     var a = f.arrival, d = f.departure, g = f.adults, pick = null;
     if (homes.length > 1){
@@ -859,7 +872,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       g.innerHTML = opts;
     }
     var forEl = document.getElementById('bookingFor');
-    function label(){ forEl.textContent = homes.length === 1 ? 'Checks live availability for the ' + home().name + '. ' : ''; }
+    function label(){ forEl.textContent = homes.length === 1 ? 'Checks live availability for the ' + home().home + (home().opt ? ' (' + home().opt.toLowerCase() + ')' : '') + '. ' : ''; }
     fillGuests(); label();
     if (pick) pick.addEventListener('change', function(){ fillGuests(); label(); });
     function iso(dt){ return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0') + '-' + String(dt.getDate()).padStart(2, '0'); }

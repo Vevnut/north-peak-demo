@@ -51,22 +51,44 @@ for (const [i, p] of (homes || []).entries()) {
     else if (/^img\/homes\/[^/]+\.jpg$/.test(f) && !existsSync(path.join(root, f.replace('img/homes/', 'img/homes/thumbs/')))) err(`no 640px thumbnail for ${f} in img/homes/thumbs/`);
   }
 
-  if (p.status === 'bookable') {
+  const checkUrl = (url, field) => {
+    let host = '';
+    try { host = new URL(url).hostname; } catch { err(`${field} is not a valid URL: ${url}`); }
+    if (host && !url.startsWith('https://')) err(`${field} must use https`);
+    if (host && !bookingHosts.includes(host)) err(`${field} host ${host} is not in NP_SITE.bookingHosts`);
+  };
+  // a home booked more than one way: each option has its own size and booking link
+  const opts = p.options;
+  if (opts != null) {
+    if (!Array.isArray(opts) || opts.length < 2) err('options must list at least two ways to book (or be left out)');
+    if (p.booking) err('a home with options keeps its booking links in each option, not in booking');
+    const ids = new Set();
+    for (const [k, o] of (Array.isArray(opts) ? opts : []).entries()) {
+      const at = `options[${k}]${o && o.id ? ` ("${o.id}")` : ''}`;
+      if (!o.id || ids.has(o.id)) err(`${at}: id is missing or used twice`);
+      ids.add(o.id);
+      if (!o.name) err(`${at}: name is missing`);
+      for (const f of ['bedrooms', 'baths', 'sleeps']) if (!Number.isInteger(o[f]) || o[f] < 1) err(`${at}: ${f} must be a whole number`);
+      for (const f of ['bedrooms', 'baths', 'beds', 'sleeps']) if (Number.isInteger(o[f]) && Number.isInteger(p[f]) && o[f] > p[f]) err(`${at}: ${f} is larger than the home's own ${f} (the home lists its largest option)`);
+      const url = o.booking && o.booking.url;
+      if (url) checkUrl(url, `${at} booking.url`);
+      if (p.status === 'bookable') {
+        if (!url) pending.push(`${who}: no booking link yet for "${o.name}" (its button falls back to Text to Book / Contact Us)`);
+        else if (o.booking.approved !== true) pending.push(`${who}: "${o.name}" booking link not yet approved by the owner`);
+      }
+    }
+    if (p.status === 'bookable' && Array.isArray(opts) && !opts.some(o => o.booking && o.booking.url)) err('a "bookable" home needs a booking.url on at least one option');
+  } else if (p.status === 'bookable') {
     const url = p.booking && p.booking.url;
     if (!url) err('a "bookable" home needs booking.url');
-    else {
-      let host = '';
-      try { host = new URL(url).hostname; } catch { err(`booking.url is not a valid URL: ${url}`); }
-      if (host && !url.startsWith('https://')) err('booking.url must use https');
-      if (host && !bookingHosts.includes(host)) err(`booking.url host ${host} is not in NP_SITE.bookingHosts`);
-    }
+    else checkUrl(url, 'booking.url');
     if (p.booking && p.booking.approved !== true) pending.push(`${who}: booking link not yet approved by the owner`);
   }
   if (p.status === 'upcoming' && p.booking && p.booking.url) err('an "upcoming" home must not have a booking link');
   if (p.status === 'upcoming' && p.opening && p.opening.approved !== true) pending.push(`${who}: opening date "${p.opening.label}" not yet approved`);
 }
 
-const usesText = (homes || []).some(p => p.status === 'text' || p.textAboutDates || (p.status === 'bookable' && !(p.booking && p.booking.approved)));
+const usesText = (homes || []).some(p => p.status === 'text' || p.textAboutDates || (p.status === 'bookable' && (p.options || [p]).some(o => !(o.booking && o.booking.url && o.booking.approved))));
 if (usesText && !(site && site.text && site.text.approved === true)) pending.push('NP_SITE.text: texting number not yet approved for bookings');
 if (!(site && site.privacy && site.privacy.approved === true)) pending.push('NP_SITE.privacy: privacy policy page not yet reviewed by the owner');
 const forms = (site && site.forms) || {};

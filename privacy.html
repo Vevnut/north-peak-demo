@@ -227,6 +227,12 @@ section{padding:150px 0}
 .specs{list-style:none;margin:26px 0 34px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .specs li{padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}
 .actions{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+.stay-opts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0 6px}
+.stay-opt{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.stay-opt-name{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.15;color:var(--heading)}
+.stay-opt-meta{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
+.stay-opt p{font-size:.88rem;line-height:1.55;color:var(--muted);margin:2px 0 10px;flex:1}
+.stay-opt .btn{align-self:flex-start}
 
 /* ---------- amenities (navy sheet) ---------- */
 .sheet{--cover:var(--sheet);background:var(--sheet);color:#d7dfe5;border-radius:40px;margin:80px clamp(0px,1.6vw,22px) 0;padding:0 0 130px}
@@ -475,6 +481,8 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 .hp-facts dt{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .hp-facts dd{font-family:var(--serif);font-size:1.6rem;color:var(--heading)}
 .hp-section{margin-top:80px}
+.stay-h{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--heading);margin-top:30px;scroll-margin-top:110px}
+.hp-top .stay-opts{margin-top:12px;grid-template-columns:1fr}
 .hp-section h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3vw,2.5rem);color:var(--heading);margin-bottom:8px}
 .hp-section .note{color:var(--muted);font-size:.9rem;margin-bottom:22px}
 .hp-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none}

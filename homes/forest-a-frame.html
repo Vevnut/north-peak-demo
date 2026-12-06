@@ -316,6 +316,12 @@ section{padding:150px 0}
 .specs{list-style:none;margin:26px 0 34px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .specs li{padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}
 .actions{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
+.stay-opts{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin:24px 0 6px}
+.stay-opt{display:flex;flex-direction:column;gap:6px;padding:18px 20px 20px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.stay-opt-name{font-family:var(--serif);font-weight:500;font-size:1.35rem;line-height:1.15;color:var(--heading)}
+.stay-opt-meta{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--gold-ink)}
+.stay-opt p{font-size:.88rem;line-height:1.55;color:var(--muted);margin:2px 0 10px;flex:1}
+.stay-opt .btn{align-self:flex-start}
 
 /* ---------- amenities (navy sheet) ---------- */
 .sheet{--cover:var(--sheet);background:var(--sheet);color:#d7dfe5;border-radius:40px;margin:80px clamp(0px,1.6vw,22px) 0;padding:0 0 130px}
@@ -564,6 +570,8 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 .hp-facts dt{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
 .hp-facts dd{font-family:var(--serif);font-size:1.6rem;color:var(--heading)}
 .hp-section{margin-top:80px}
+.stay-h{font-family:var(--serif);font-weight:500;font-size:1.5rem;color:var(--heading);margin-top:30px;scroll-margin-top:110px}
+.hp-top .stay-opts{margin-top:12px;grid-template-columns:1fr}
 .hp-section h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3vw,2.5rem);color:var(--heading);margin-bottom:8px}
 .hp-section .note{color:var(--muted);font-size:.9rem;margin-bottom:22px}
 .hp-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none}
@@ -632,7 +640,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       <h2 id="more">More homes at North Peak</h2>
       <p class="note">All in Campton, New Hampshire, in the White Mountains.</p>
       <ul class="hp-others">
-        <li><a href="/homes/mountain-view-a-frame"><div class="hp-cover"><img src="/img/homes/mountain-1.jpg" alt="Mountain View A-Frame living room under the A-frame windows" loading="lazy"></div><h3>Mountain View A-Frame</h3><span>Sleeps 13 · 5 bedrooms · 9 beds · 4 baths</span></a></li>
+        <li><a href="/homes/mountain-view-a-frame"><div class="hp-cover"><img src="/img/homes/mountain-1.jpg" alt="Mountain View A-Frame living room under the A-frame windows" loading="lazy"></div><h3>Mountain View A-Frame</h3><span>Sleeps up to 13 · 3 or 5 bedrooms</span></a></li>
         <li><a href="/homes/modern-barn"><div class="hp-cover"><img src="/img/homes/barn-1.jpg" alt="Modern Barn" loading="lazy"></div><h3>Modern Barn</h3><span>3 bedrooms · 3 baths · 2,000 sq ft</span></a></li>
         <li><a href="/homes/cozy-barn-cabin"><div class="hp-cover"><img src="/img/homes/cozy-1.jpg" alt="Cozy Barn Cabin" loading="lazy"></div><h3>Cozy Barn Cabin</h3><span>2 bedrooms · 2 baths · 1,200 sq ft</span></a></li>
         <li><a href="/homes/half-a-frame"><div class="hp-cover"><img src="/img/homes/half-1.jpg" alt="Half A-Frame" loading="lazy"></div><h3>Half A-Frame</h3><span>2 bedrooms · 1 bath · 800 sq ft</span></a></li>
@@ -660,14 +668,17 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   if (!p) return;
   var act = NP.action(p, '/' + q + (NP.formsShow ? '#ask' : '#plan'));
   document.getElementById('hpBadge').innerHTML = NP.badge(p, act);
-  document.getElementById('hpActions').innerHTML = act ? '<a class="' + (act.primary ? 'btn btn-gold' : 'link') + '" href="' + NP.esc(act.href) + '">' + act.label + '</a>' : '';
+  var opts = document.getElementById('hpOptions');
+  if (opts) opts.innerHTML = NP.optionsHtml(p, '/' + q + (NP.formsShow ? '#ask' : '#plan'));   // each option has its own button
+  document.getElementById('hpActions').innerHTML = opts ? '' : act ? '<a class="' + (act.primary ? 'btn btn-gold' : 'link') + '" href="' + NP.esc(act.href) + '">' + act.label + '</a>' : '';
   document.getElementById('hpActions').insertAdjacentHTML('afterend', NP.waitlistHtml(p));
   document.querySelectorAll('[data-form]').forEach(NP.wireForm);
   var links = [].slice.call(document.querySelectorAll('.hp-photos a'));
   var gallery = { title: p.name, tag: p.photos.kind === 'rendering' ? 'Renderings' : '',
     items: links.map(function(a){ return { full: a.href, thumb: a.querySelector('img').src, label: a.getAttribute('data-label') || '' }; }) };
   links.forEach(function(a, i){ a.addEventListener('click', function(e){ e.preventDefault(); NP.openLightbox(gallery, i); }); });
-  if (act && act.online) document.querySelector('[data-book]').setAttribute('href', act.href);
+  if (opts) document.querySelector('[data-book]').setAttribute('href', '#stay');
+  else if (act && act.online) document.querySelector('[data-book]').setAttribute('href', act.href);
 })();
 </script>
 <!-- Vercel Web Analytics: cookie-free page-view counts (enable it in the Vercel project's Analytics tab) -->

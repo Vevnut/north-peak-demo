@@ -48,6 +48,11 @@ panel, the footer list and the photo gallery from it, and `scripts/build-homes.m
    - `"hidden"`: kept in the file but not shown.
 4. Run `node scripts/build-homes.mjs`, then `node scripts/check-properties.mjs`, and fix anything it reports.
    Renaming a home changes its page address; add a redirect from the old one in `vercel.json`.
+   A home booked more than one way (for example the whole home or a smaller 3-bedroom stay, each its own
+   Airbnb/Lodgify listing) gets an `options` list instead of `booking`: each option has its own size, short text,
+   button label and `booking` link. The home page and homepage show the options side by side with a button each,
+   and the date search lists every option that has a link. An option without a link yet falls back to Text to Book /
+   Contact Us. The Mountain View A-Frame works this way; its 3-bedroom option is waiting for its Lodgify checkout link.
 5. Push to a branch, open the Vercel preview, and check the home both normally and with `?as=live` added to the address.
 
 ### Approvals

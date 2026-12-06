@@ -10,6 +10,12 @@
  *   "upcoming"  shown with "Coming soon" (or its approved opening date), never a booking button
  *   "hidden"    kept here but not shown
  *
+ * options (optional)
+ *   A home booked more than one way (e.g. the whole home or a smaller part of it). Each option has
+ *   its own size and its own booking link; the home page and homepage show them side by side, and
+ *   the date search lists each option that has a link. The first option is the main one. A home
+ *   with options keeps its own bedrooms/baths/beds/sleeps as the largest option.
+ *
  * approved
  *   Booking links, the texting number and opening dates show on the launched site only when
  *   approved is true (the owner has confirmed them). Previews show them either way so the
@@ -39,7 +45,17 @@ window.NP_PROPERTIES = [
     bedrooms: 5, baths: 4, beds: 9, sleeps: 13, sqft: null,
     summary: "A stunning A-frame with soaring 30-foot ceilings and dramatic floor-to-ceiling windows. Take in the mountain views, soak in the private hot tub, and unwind on the deck under the stars. Perfect for groups and families.",
     features: ["Private hot tub", "Mountain views", "Fire pit", "BBQ grill", "Pets welcome", "Dedicated workspace", "Full kitchen"],
-    booking: { url: "https://checkout.lodgify.com/en/northpeakstay/807795/reservation?currency=USD", approved: false },
+    // two Airbnb listings for this home: the whole A-frame (rooms/1672532385819398613) and a
+    // 3-bedroom stay (rooms/1759753749556594264). Each needs its own Lodgify checkout link.
+    options: [
+      { id: "whole", name: "Whole home", book: "Book the whole home", bedrooms: 5, beds: 9, baths: 4, sleeps: 13,
+        text: "All five bedrooms, including the kids’ room with bunk beds, and four full bathrooms. Made for big groups and families.",
+        booking: { url: "https://checkout.lodgify.com/en/northpeakstay/807795/reservation?currency=USD", approved: false } },
+      { id: "three", name: "3-bedroom stay", book: "Book 3 bedrooms", bedrooms: 3, beds: 3, baths: 3, sleeps: 6,
+        text: "Three queen bedrooms and three full bathrooms, for up to six guests. The same A-frame, hot tub and views for a smaller group.",
+        // Lodgify checkout link for the 3-bedroom listing: not set up yet (until then it falls back to Text to Book / Contact Us)
+        booking: { url: "", approved: false } }
+    ],
     photos: {
       kind: "photo",
       coverAlt: "Mountain View A-Frame living room under the A-frame windows",

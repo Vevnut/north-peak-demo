@@ -58,9 +58,13 @@ window.NP = (function(){
   }
   // what the main button does, from the home's status and what the owner has approved;
   // plan = where "Contact Us" goes on this page (the contact form when it shows)
-  function action(p, plan){
+  // a home booked more than one way (properties.js "options"), or null
+  function options(p){ return p.options && p.options.length ? p.options : null; }
+  // o = one of the home's options (its own booking link); without o, the home's main (first) option
+  function action(p, plan, o){
     plan = plan || (formsShow ? '#ask' : '#plan');
-    if (p.status === 'bookable' && p.booking && p.booking.url && ok(p.booking)) return { label: 'Book Now', href: p.booking.url, primary: true, online: true };
+    var bk = (o || (options(p) || [p])[0]).booking;
+    if (p.status === 'bookable' && bk && bk.url && ok(bk)) return { label: 'Book Now', href: bk.url, primary: true, online: true };
     if (isOpen(p) && textOk) return { label: 'Text to Book', href: 'sms:' + TEXT.number, primary: true };
     if (isOpen(p)) return { label: 'Contact Us', href: plan, primary: true };
     if (p.textAboutDates && textOk) return { label: 'Text us about dates', href: 'sms:' + TEXT.number, primary: false };
@@ -68,14 +72,36 @@ window.NP = (function(){
   }
   function badge(p, act){
     if (!isOpen(p)) return '<span class="badge">' + esc(p.opening && ok(p.opening) ? p.opening.label : 'Coming soon') + '</span>';
-    return '<span class="badge live">' + (act && act.online ? 'Now booking' : 'Open now') + '</span>';
+    var online = act && act.online;
+    if (options(p)) online = options(p).some(function(o){ var a = action(p, null, o); return a && a.online; });
+    return '<span class="badge live">' + (online ? 'Now booking' : 'Open now') + '</span>';
+  }
+  // a size across the home's options: "3 or 5" for two, "3–9" for more; just the number without options
+  function span(p, k){
+    var o = options(p);
+    if (!o) return p[k];
+    var v = o.map(function(x){ return x[k]; }).filter(function(n, i, a){ return n && a.indexOf(n) === i; }).sort(function(a, b){ return a - b; });
+    return v.length < 2 ? v[0] : v.length === 2 ? v[0] + ' or ' + v[1] : v[0] + '–' + v[v.length - 1];
+  }
+  function count(p, k, word){ var v = span(p, k); return v + ' ' + word + (v === 1 ? '' : 's'); }
+  // the ways to book a home with options, side by side, each with its own button (plan as in action)
+  function optionsHtml(p, plan){
+    var o = options(p);
+    if (!o) return '';
+    return '<ul class="stay-opts">' + o.map(function(x){
+      var a = action(p, plan, x);
+      return '<li class="stay-opt"><strong class="stay-opt-name">' + esc(x.name) + '</strong><span class="stay-opt-meta">' + esc(meta(x)) + '</span>' +
+        (x.text ? '<p>' + esc(x.text) + '</p>' : '') +
+        (a ? '<a class="btn ' + (a.online ? 'btn-gold' : 'btn-line') + '" href="' + esc(a.href) + '">' + esc(a.online ? x.book || 'Book Now' : a.label) + '</a>' : '') + '</li>';
+    }).join('') + '</ul>';
   }
   function meta(p){
     var m = [];
+    if (options(p)) return 'Sleeps up to ' + p.sleeps + ' · ' + count(p, 'bedrooms', 'bedroom');   // each option lists its own size
     if (p.sleeps) m.push('Sleeps ' + p.sleeps);
     m.push(plural(p.bedrooms, 'bedroom'));
-    if (p.beds) m.push(plural(p.beds, 'bed'));
-    m.push(plural(p.baths, 'bath'));
+    if (p.beds) m.push(count(p, 'beds', 'bed'));
+    m.push(count(p, 'baths', 'bath'));
     if (p.sqft) m.push(p.sqft.toLocaleString('en-US') + ' sq ft');
     return m.join(' · ');
   }
@@ -184,6 +210,6 @@ window.NP = (function(){
   }
   return { SITE: SITE, HOMES: HOMES, liveHost: liveHost, LIVE: LIVE, ok: ok, TEXT: TEXT, textOk: textOk,
     esc: esc, sized: sized, plural: plural, words: words, isOpen: isOpen, slug: slug, pageUrl: pageUrl,
-    action: action, badge: badge, meta: meta, formsShow: formsShow, waitlistHtml: waitlistHtml, wireForm: wireForm, openLightbox: openLightbox,
+    action: action, badge: badge, meta: meta, options: options, span: span, optionsHtml: optionsHtml, formsShow: formsShow, waitlistHtml: waitlistHtml, wireForm: wireForm, openLightbox: openLightbox,
     GUIDE: GUIDE, guideUrl: guideUrl, spotHtml: spotHtml, creditHtml: creditHtml };
 })();
