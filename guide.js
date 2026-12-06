@@ -391,12 +391,22 @@ window.NP_GUIDE = [
         }
       },
       {
-        "name": "Black Mountain Burger",
-        "tag": "Après-ski",
-        "text": "Burgers and local beer after a day on the slopes at Loon.",
-        "where": "About 25 min · Lincoln",
+        "name": "Sunset Grill",
+        "tag": "Local favorite",
+        "text": "Chef-owned and run since 1988, serving lunch, dinner and Sunday brunch just off I-93 Exit 28.",
+        "where": "Campton · Route 3",
         "link": {
-          "href": "https://blackmtnburger.com/",
+          "href": "https://www.sunsetgrillnh.com/",
+          "label": "Website"
+        }
+      },
+      {
+        "name": "Last Chair Brewery & Restaurant",
+        "tag": "Craft beer",
+        "text": "A craft brewery and restaurant pouring its own beer alongside a pub menu.",
+        "where": "About 15 min · Plymouth",
+        "link": {
+          "href": "https://thelastchairnh.com/",
           "label": "Website"
         }
       },
