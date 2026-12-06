@@ -41,7 +41,7 @@ window.NP_GUIDE = [
         "name": "Loon Mountain",
         "tag": "All ages",
         "text": "Big-mountain skiing across three peaks with a scenic gondola, plus summer adventures when the snow melts.",
-        "where": "About 25 min · Lincoln",
+        "where": "About 20 min · Lincoln",
         "link": {
           "href": "https://www.loonmtn.com/",
           "label": "Website"
@@ -95,6 +95,55 @@ window.NP_GUIDE = [
           "author": "Ericshawwhite",
           "source": "https://commons.wikimedia.org/wiki/File:Mt._Layfayette_from_Cannon_Mountain_Ski.JPG",
           "license": "CC BY-SA 3.0"
+        }
+      }
+    ]
+  },
+  {
+    "id": "winter",
+    "slug": "winter-activities-near-campton-nh",
+    "heading": "Winter activities near Campton, NH",
+    "intro": "Beyond the ski slopes, winter here means ice castles, groomed cross-country trails, snowshoeing and skating, all within half an hour of North Peak.",
+    "label": "Winter fun",
+    "spots": [
+      {
+        "name": "Ice Castles New Hampshire",
+        "tag": "All ages",
+        "text": "Glowing tunnels, slides and caverns built from ice. Usually open late December to early March, weather permitting; timed tickets are sold online.",
+        "where": "About 25 min · North Woodstock",
+        "link": {
+          "href": "https://icecastles.com/new-hampshire/",
+          "label": "Tickets"
+        },
+        "photo": "img/guide/ice-castles.jpg",
+        "photoAlt": "Towers of ice at Ice Castles New Hampshire",
+        "credit": {
+          "place": "Ice Castles",
+          "author": "Captain-tucker",
+          "source": "https://commons.wikimedia.org/wiki/File:Ice_Castles_in_Lincoln,_NH-IMG_0022.jpg",
+          "license": "CC BY-SA 4.0"
+        }
+      },
+      {
+        "name": "Waterville Valley Nordic Center",
+        "icon": "snow",
+        "tag": "All ages",
+        "text": "About 70 km of groomed cross-country trails, with ski, snowshoe and fat-bike rentals and lessons in Town Square.",
+        "where": "About 20 min · Waterville Valley",
+        "link": {
+          "href": "https://www.waterville.com/nordic-center",
+          "label": "Website"
+        }
+      },
+      {
+        "name": "Waterville Valley Ice Arena",
+        "icon": "snow",
+        "tag": "All ages",
+        "text": "Public skating sessions with rental skates, right next to Town Square.",
+        "where": "About 20 min · Waterville Valley",
+        "link": {
+          "href": "https://wvicearena.com/public-skating-times-schedule/",
+          "label": "Skating times"
         }
       }
     ]
@@ -194,6 +243,8 @@ window.NP_GUIDE = [
   },
   {
     "id": "outdoors",
+    // hidden for the winter season: set to false in the spring to bring the hikes page and homepage tab back
+    "hidden": true,
     "slug": "hikes-and-waterfalls-near-campton-nh",
     "heading": "Hikes, waterfalls and scenic drives near Campton, NH",
     "intro": "The White Mountains are right on the doorstep. These are our favorite walks, hikes and drives, from easy boardwalks through granite gorges to open summit ledges.",
@@ -280,16 +331,6 @@ window.NP_GUIDE = [
     "intro": "From a hearty local tavern to farm-to-table dinners by the river and a brewpub in an old train station, these are the places we send our guests.",
     "label": "Eat & drink",
     "spots": [
-      {
-        "name": "Mad River Tavern",
-        "tag": "Close by",
-        "text": "A hearty New England menu and live music, just down the road.",
-        "where": "Campton",
-        "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Mad+River+Tavern+Campton+NH",
-          "label": "Map"
-        }
-      },
       {
         "name": "Covered Bridge Farm Table",
         "tag": "Date night",

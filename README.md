@@ -110,9 +110,13 @@ The owner should read it before launch; set `NP_SITE.privacy.approved` to `true`
 
 ### Local guide pages
 
-`guide.js` holds the local guide. The homepage's Local guide tabs and four pages built from it
-(`/guide/ski-mountains-near-campton-nh`, `/guide/family-things-to-do-near-campton-nh`,
-`/guide/hikes-and-waterfalls-near-campton-nh`, `/guide/restaurants-near-campton-nh`) all read it, so a spot is edited once.
+`guide.js` holds the local guide. The homepage's Local guide tabs and a page per category built from it
+(`/guide/<slug>`: ski mountains, winter activities, family fun, restaurants) all read it, so a spot is edited once.
+
+Seasonal changes: a category with `"hidden": true` is left off the homepage and gets no page or sitemap entry. The
+hikes and waterfalls category is hidden for winter; set it back to `false` in the spring (and consider hiding winter
+activities). A spot without a photo shows an icon; `"icon": "snow"` gives a snowflake instead of the fork and knife.
+
 Each page has its own title and description for search, the spots with photos and credits, links to the other guides and
 the homes. To add a spot, copy one in `guide.js` (a Wikimedia photo needs its `credit`), then run
 `node scripts/build-homes.mjs` and `node scripts/check-properties.mjs`.

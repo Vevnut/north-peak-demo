@@ -80,8 +80,10 @@ window.NP = (function(){
     return m.join(' · ');
   }
   /* ---------- local guide (guide.js) ---------- */
-  var GUIDE = window.NP_GUIDE || [];
+  // categories marked hidden (out of season) are left off the homepage and get no page
+  var GUIDE = (window.NP_GUIDE || []).filter(function(c){ return !c.hidden; });
   var I_FORK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/></svg>';
+  var I_SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3.6 10.4l3.6-1.4-.6-3.8M20.4 13.6l-3.6 1.4.6 3.8M3.6 13.6l3.6 1.4-.6 3.8M20.4 10.4l-3.6-1.4.6-3.8"/></svg>';
   function guideUrl(c){ return '/guide/' + c.slug; }
   // one spot card; base = '' on the homepage, '/' on pages in folders (so image paths still work)
   function spotHtml(s, base){
@@ -89,7 +91,7 @@ window.NP = (function(){
     var img = s.photo
       ? '<div class="spot-img' + (s.logo ? ' has-logo' : '') + '"><img class="ph" src="' + esc(base + s.photo) + '" alt="' + esc(s.photoAlt) + '" loading="lazy">' +
         (s.logo ? '<img class="spot-logo" src="' + esc(base + s.logo) + '" alt="' + esc(s.logoAlt) + '" loading="lazy">' : '') + '</div>'
-      : '<div class="spot-img no-photo">' + I_FORK + '</div>';
+      : '<div class="spot-img no-photo">' + (s.icon === 'snow' ? I_SNOW : I_FORK) + '</div>';
     return '<li class="spot">' + img + '<div class="spot-body"><div class="spot-top"><h3>' + esc(s.name) + '</h3><span class="tag">' + esc(s.tag) + '</span></div>' +
       '<p>' + esc(s.text) + '</p><div class="spot-foot"><span>' + esc(s.where) + '</span><a href="' + esc(s.link.href) + '" target="_blank" rel="noopener">' + esc(s.link.label) + '</a></div></div></li>';
   }
