@@ -6,7 +6,7 @@
 <!-- Built by scripts/build-homes.mjs from properties.js. Edit those, not this file. -->
 <title>Privacy Policy | North Peak Stays</title>
 <meta name="description" content="How the North Peak Stays website handles the information you share through its contact form, waitlist and booking links.">
-<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.staynorthpeak.com/privacy">
 <link rel="icon" href="/img/site/favicon.png">
 <link rel="apple-touch-icon" href="/img/site/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
@@ -570,7 +570,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   var NP = window.NP;
   if (NP.liveHost){ var t = document.querySelector('.demo-tag'); if (t) t.remove(); }
   var q = location.search;
-  if (q) document.querySelectorAll('a[href^="/"]').forEach(function(a){ var h = a.getAttribute('href'), i = h.indexOf('#'); a.setAttribute('href', i < 0 ? h + q : h.slice(0, i) + q + h.slice(i)); });
+  if (q) document.querySelectorAll('a[href^="/"]:not([href^="/img/"])').forEach(function(a){ var h = a.getAttribute('href'), i = h.indexOf('#'); a.setAttribute('href', i < 0 ? h + q : h.slice(0, i) + q + h.slice(i)); });
 })();
 </script>
 <!-- Vercel Web Analytics: cookie-free page-view counts (enable it in the Vercel project's Analytics tab) -->

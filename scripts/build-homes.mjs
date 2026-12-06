@@ -33,7 +33,7 @@ export function buildPages() {
   const shareOrigin = canonical || (tags.match(/<meta property="og:image" content="(https:\/\/[^"/]+)\//) || [])[1];
 
   const esc = NP.esc;
-  const src = (u, w) => /^https?:/.test(u) ? NP.sized(u, w) : '/' + u;
+  const src = (u, w) => /^https?:/.test(u) ? NP.sized(u, w) : '/' + NP.sized(u, w);
   const abs = (u, w) => /^https?:/.test(u) ? NP.sized(u, w) : shareOrigin + '/' + u;
   const homes = NP.HOMES;
   const pages = {};
@@ -211,7 +211,7 @@ ${others.map(o => `        <li><a href="${NP.pageUrl(o)}"><div class="hp-cover">
   var NP = window.NP, p = NP.HOMES.filter(function(h){ return NP.slug(h) === ${JSON.stringify(slug)}; })[0];
   if (NP.liveHost){ var t = document.querySelector('.demo-tag'); if (t) t.remove(); }
   var q = location.search;
-  if (q) document.querySelectorAll('a[href^="/"]').forEach(function(a){ var h = a.getAttribute('href'), i = h.indexOf('#'); a.setAttribute('href', i < 0 ? h + q : h.slice(0, i) + q + h.slice(i)); });
+  if (q) document.querySelectorAll('a[href^="/"]:not([href^="/img/"])').forEach(function(a){ var h = a.getAttribute('href'), i = h.indexOf('#'); a.setAttribute('href', i < 0 ? h + q : h.slice(0, i) + q + h.slice(i)); });
   if (!p) return;
   var act = NP.action(p, '/' + q + (NP.formsShow ? '#ask' : '#plan'));
   document.getElementById('hpBadge').innerHTML = NP.badge(p, act);
@@ -297,7 +297,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}${canonica
   var NP = window.NP;
   if (NP.liveHost){ var t = document.querySelector('.demo-tag'); if (t) t.remove(); }
   var q = location.search;
-  if (q) document.querySelectorAll('a[href^="/"]').forEach(function(a){ var h = a.getAttribute('href'), i = h.indexOf('#'); a.setAttribute('href', i < 0 ? h + q : h.slice(0, i) + q + h.slice(i)); });
+  if (q) document.querySelectorAll('a[href^="/"]:not([href^="/img/"])').forEach(function(a){ var h = a.getAttribute('href'), i = h.indexOf('#'); a.setAttribute('href', i < 0 ? h + q : h.slice(0, i) + q + h.slice(i)); });
 })();
 ` + post;
   privacy = privacy.replace('</style>', `.legal-page{max-width:760px}

@@ -47,6 +47,7 @@ for (const [i, p] of (homes || []).entries()) {
     if (/^https?:/.test(f)) {
       if (!f.startsWith('https://')) err(`photo must use https: ${f}`);
     } else if (!existsSync(path.join(root, f))) err(`photo file not found: ${f}`);
+    else if (/^img\/homes\/[^/]+\.jpg$/.test(f) && !existsSync(path.join(root, f.replace('img/homes/', 'img/homes/thumbs/')))) err(`no 640px thumbnail for ${f} in img/homes/thumbs/`);
   }
 
   if (p.status === 'bookable') {
@@ -75,12 +76,19 @@ if (!site || !Array.isArray(site.liveHosts) || !site.liveHosts.length) pending.p
 
 // the page itself must not carry its own booking links: properties.js is the one place for them
 // HTML comments (launch-day notes) are left out so they don't count as the real tags
-const html = readFileSync(path.join(root, 'index.html'), 'utf8').replace(/<!--[sS]*?-->/g, '');
+const html = readFileSync(path.join(root, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');
 if (/checkout\.lodgify\.com/.test(html)) errors.push('index.html has a hard-coded Lodgify checkout link; move it into properties.js');
 
 // search engines: the demo is deliberately hidden; these are the switches to flip on launch day
 if (/<meta name="robots" content="noindex/.test(html)) pending.push('SEO: index.html still has <meta name="robots" content="noindex"> (remove on launch day)');
-if (/noindex/.test(readFileSync(path.join(root, 'vercel.json'), 'utf8'))) pending.push('SEO: vercel.json still sends X-Robots-Tag: noindex (remove that header on launch day)');
+// vercel.json may send noindex everywhere except the live domain (keeps vercel.app and previews out of search)
+const liveHosts = (site && site.liveHosts) || [];
+for (const h of JSON.parse(readFileSync(path.join(root, 'vercel.json'), 'utf8')).headers || []) {
+  if (!h.headers.some(x => /noindex/i.test(x.value))) continue;
+  const spared = (h.missing || []).filter(m => m.type === 'host').map(m => m.value);
+  const hit = liveHosts.filter(d => !spared.includes(d));
+  if (!liveHosts.length || hit.length) pending.push(`SEO: vercel.json sends X-Robots-Tag: noindex to ${liveHosts.length ? hit.join(', ') : 'every address'} (add the live domain to that header's "missing" hosts)`);
+}
 const robotsFile = path.join(root, 'robots.txt');
 if (existsSync(robotsFile) && /^Disallow:\s*\/\s*$/m.test(readFileSync(robotsFile, 'utf8'))) pending.push('SEO: robots.txt still blocks everything (change to "Allow: /" on launch day)');
 if (!/<link rel="canonical"/.test(html)) pending.push('SEO: index.html has no <link rel="canonical"> or og:url for the real domain');

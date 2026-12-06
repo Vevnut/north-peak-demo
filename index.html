@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>North Peak Stays | A-Frame Vacation Homes in Campton, NH</title>
 <meta name="description" content="Modern A-frame and barn cabin vacation homes in Campton, NH, in the White Mountains, with private hot tubs, fire pits and mountain views. Book direct.">
-<!-- SEO launch switch: remove this line on launch day (also vercel.json's X-Robots-Tag and robots.txt's Disallow). node scripts/check-properties.mjs --launch lists all of them. -->
-<meta name="robots" content="noindex, nofollow">
-<!-- on launch day add <link rel="canonical" href="https://REAL-DOMAIN/"> and <meta property="og:url" content="https://REAL-DOMAIN/">, and point og:image and the schema image at the real domain -->
+<!-- the real address: build-homes.mjs copies it into every page and sitemap.xml. vercel.json keeps other addresses (vercel.app, previews) out of search results. -->
+<link rel="canonical" href="https://www.staynorthpeak.com/">
+<meta property="og:url" content="https://www.staynorthpeak.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="North Peak Stays">
 <meta property="og:title" content="North Peak Stays | A-Frame Vacation Homes in Campton, NH">
 <meta property="og:description" content="Modern A-frame and barn cabin vacation homes in New Hampshire's White Mountains, with private hot tubs, fire pits and mountain views.">
-<meta property="og:image" content="https://north-peak-demo.vercel.app/img/site/hero-1600.jpg">
+<meta property="og:image" content="https://www.staynorthpeak.com/img/site/hero-1600.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1199">
 <meta property="og:image:alt" content="The Mountain View A-Frame glowing at dusk">
@@ -23,7 +23,8 @@
   "@type": "LodgingBusiness",
   "name": "North Peak Stays",
   "description": "Modern A-frame and barn cabin vacation homes in Campton, New Hampshire, in the White Mountains.",
-  "image": "https://north-peak-demo.vercel.app/img/site/hero-1600.jpg",
+  "url": "https://www.staynorthpeak.com/",
+  "image": "https://www.staynorthpeak.com/img/site/hero-1600.jpg",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "151 Pinnacle Road",
@@ -42,7 +43,6 @@
 <meta name="theme-color" content="#0f2435">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://l.icdbcdn.com">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
 <script>
 /* set the theme before first paint: saved choice, else the device setting */
@@ -546,7 +546,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 
   <!-- FULL-BLEED -->
   <figure class="bleed px" data-px="0.16">
-    <div class="px-layer"><img src="https://l.icdbcdn.com/oh/c007a647-62ab-4860-83cb-efed7e58149a.jpg?w=2200" alt="Mountain view through the A-frame's floor-to-ceiling triangular windows" loading="lazy"></div>
+    <div class="px-layer"><img src="img/site/mv-view.jpg" alt="Mountain view through the A-frame's floor-to-ceiling triangular windows" loading="lazy"></div>
     <figcaption>
       <div class="wrap" data-stagger>
         <h2 class="rv">30-foot ceilings.<br>Floor-to-ceiling mountains.</h2>
@@ -577,7 +577,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   <!-- AMENITIES -->
   <section class="amen sheet dark" id="amenities">
     <div class="wrap">
-      <div class="ri"><div class="ri-in"><img src="https://l.icdbcdn.com/oh/f328b934-9703-4cee-b66d-14a6de54cef8.jpg?w=1400" alt="Private hot tub on the deck overlooking the mountains" loading="lazy"></div></div>
+      <div class="ri"><div class="ri-in"><img src="img/site/mv-hottub.jpg" alt="Private hot tub on the deck overlooking the mountains" loading="lazy"></div></div>
       <div class="amen-copy" data-stagger>
         <div class="eyebrow rv">Amenities</div>
         <h2 class="display rv">Comfort inside, the mountains outside</h2>
@@ -624,7 +624,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 
   <!-- REVIEWS -->
   <section class="reviews dark" id="reviews">
-    <div class="px" data-px="0.14" aria-hidden="true"><div class="px-layer"><img src="https://l.icdbcdn.com/oh/b0db1a34-1133-4e75-8c3f-ccbe2547d116.jpg?w=2000" alt="" loading="lazy"></div></div>
+    <div class="px" data-px="0.14" aria-hidden="true"><div class="px-layer"><img src="img/site/mv-deck.jpg" alt="" loading="lazy"></div></div>
     <div class="wrap">
       <div class="reviews-head" data-stagger>
         <div class="stars rv" aria-label="5 out of 5 stars">★★★★★</div>
@@ -722,7 +722,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 
   <!-- CTA -->
   <section class="cta dark">
-    <div class="px" data-px="0.18" aria-hidden="true"><div class="px-layer"><img src="https://l.icdbcdn.com/oh/fff5d14a-1169-405a-b11f-c849669c79c4.jpg?w=2000" alt="" loading="lazy"></div></div>
+    <div class="px" data-px="0.18" aria-hidden="true"><div class="px-layer"><img src="img/site/mv-dusk.jpg" alt="" loading="lazy"></div></div>
     <div class="wrap" data-stagger>
       <div class="eyebrow rv">Your mountain escape awaits</div>
       <h2 class="rv">Slow down and enjoy the mountains.</h2>

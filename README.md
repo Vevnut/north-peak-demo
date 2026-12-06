@@ -68,18 +68,22 @@ With two or more such homes it adds a Home picker automatically.
 
 ## Search engines
 
-The demo is hidden from search on purpose. The page already has its title, description, share-card tags
-(Open Graph) and `LodgingBusiness` structured data built only from facts shown on the page. On launch day:
+The site's address is `https://www.staynorthpeak.com` (`staynorthpeak.com` redirects to it in Vercel's domain
+settings). It is set in `index.html`'s canonical link, `og:url`, `og:image` and schema; `node scripts/build-homes.mjs`
+copies it into every page and writes `sitemap.xml`. `NP_SITE.liveHosts` lists both hostnames.
 
-1. Remove `<meta name="robots" content="noindex, nofollow">` from `index.html`, the `X-Robots-Tag` header from
-   `vercel.json`, and change `robots.txt` to `Allow: /`, once the real domain is connected (the canonical link below keeps the vercel.app copy out of results).
-2. Add `<link rel="canonical">` and `og:url` with the real domain, and point `og:image` and the schema `image` at it.
-   Then run `node scripts/build-homes.mjs`: the home pages pick up the same domain and it writes `sitemap.xml`.
-   Submit that sitemap in Search Console.
-3. Add the domain to Google Search Console and Bing Webmaster Tools, and update the Google Business Profile's
-   website link.
+Only the real domain is indexable: `vercel.json` sends `X-Robots-Tag: noindex` to every other address (the
+vercel.app URL and previews) through its `missing` host list, so keep that list in step with `liveHosts`. The old
+Lodgify addresses (`/en/...`) redirect permanently to the matching new pages.
 
-`node scripts/check-properties.mjs --launch` lists each of these until it's done.
+After the domain points here: add it to Google Search Console and Bing Webmaster Tools, submit
+`https://www.staynorthpeak.com/sitemap.xml`, and update the Google Business Profile's website link.
+
+### Photos
+
+All photos are served from this site; none load from Lodgify. Home photos live in `img/homes/`, each with a 640px
+copy of the same name in `img/homes/thumbs/` for grids and thumbnail rows (`check-properties` fails if one is
+missing). Keep photos about 1600px wide.
 
 ### Contact form and waitlist
 

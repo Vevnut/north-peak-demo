@@ -12,7 +12,12 @@ window.NP = (function(){
   function ok(x){ return !!x && (x.approved === true || !LIVE); }
   var TEXT = SITE.text || {}, textOk = !!TEXT.number && ok(TEXT);
   function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
-  function sized(u, w){ return /\/\/l\.icdbcdn\.com\//.test(u) ? u + '?w=' + w : u; }
+  // our own home photos have a 640px copy in img/homes/thumbs/ for grids and thumbnail rows
+  function sized(u, w){
+    if (/\/\/l\.icdbcdn\.com\//.test(u)) return u + '?w=' + w;
+    if (w <= 640 && /^img\/homes\/[^/]+\.jpg$/.test(u)) return u.replace('img/homes/', 'img/homes/thumbs/');
+    return u;
+  }
   function plural(n, word){ return n + ' ' + word + (n === 1 ? '' : 's'); }
   function words(n){ return ['No', 'One', 'Two', 'Three', 'Four', 'Five', 'Six', 'Seven', 'Eight', 'Nine', 'Ten'][n] || String(n); }
   function isOpen(p){ return p.status === 'bookable' || p.status === 'text'; }
