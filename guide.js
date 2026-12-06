@@ -103,7 +103,7 @@ window.NP_GUIDE = [
     "id": "winter",
     "slug": "winter-activities-near-campton-nh",
     "heading": "Winter activities near Campton, NH",
-    "intro": "Beyond the ski slopes, winter here means ice castles, groomed cross-country trails, snowshoeing and skating, all within half an hour of North Peak.",
+    "intro": "Beyond the ski slopes, winter here means ice castles, groomed cross-country trails, snowshoeing, skating and a holiday train ride, all within half an hour of North Peak.",
     "label": "Winter fun",
     "spots": [
       {
@@ -145,11 +145,24 @@ window.NP_GUIDE = [
           "href": "https://wvicearena.com/public-skating-times-schedule/",
           "label": "Skating times"
         }
+      },
+      {
+        "name": "Santa Express train",
+        "icon": "snow",
+        "tag": "Kids",
+        "text": "An hour-long holiday train ride along the Pemigewasset River with Santa, Mrs. Claus, music and cookies. Advance reservations required.",
+        "where": "About 25 min · Lincoln · Through Dec 23",
+        "link": {
+          "href": "https://gsscenic.com/santa-trains/",
+          "label": "Tickets"
+        }
       }
     ]
   },
   {
     "id": "family",
+    // hidden for the winter season (summer attractions): set to false in the spring
+    "hidden": true,
     "slug": "family-things-to-do-near-campton-nh",
     "heading": "Family things to do near Campton, NH",
     "intro": "Rainy day or sunny one, there is plenty for kids within half an hour of North Peak: live animals, glacial caves, train rides and a summer waterpark.",

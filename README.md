@@ -114,8 +114,8 @@ The owner should read it before launch; set `NP_SITE.privacy.approved` to `true`
 (`/guide/<slug>`: ski mountains, winter activities, family fun, restaurants) all read it, so a spot is edited once.
 
 Seasonal changes: a category with `"hidden": true` is left off the homepage and gets no page or sitemap entry. The
-hikes and waterfalls category is hidden for winter; set it back to `false` in the spring (and consider hiding winter
-activities). A spot without a photo shows an icon; `"icon": "snow"` gives a snowflake instead of the fork and knife.
+hikes and family fun categories are hidden for winter; set them back to `false` in the spring (and consider hiding winter
+activities, and remove the Santa Express train after Dec 23). A spot without a photo shows an icon; `"icon": "snow"` gives a snowflake instead of the fork and knife.
 
 Each page has its own title and description for search, the spots with photos and credits, links to the other guides and
 the homes. To add a spot, copy one in `guide.js` (a Wikimedia photo needs its `credit`), then run
