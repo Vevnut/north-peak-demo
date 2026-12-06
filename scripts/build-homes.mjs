@@ -342,7 +342,7 @@ ${homes.map(o => `      <li><a href="${NP.pageUrl(o)}"><div class="hp-cover"><im
           name: c.heading,
           ...(canonical ? { url: canonical + gurl } : {}),
           itemListElement: c.spots.map((s, i) => ({ '@type': 'ListItem', position: i + 1,
-            item: { '@type': SCHEMA_TYPE[c.id] || 'TouristAttraction', name: s.name, description: s.text } })),
+            item: { '@type': SCHEMA_TYPE[c.id] || 'TouristAttraction', name: s.name, description: s.text, ...(s.link.href.includes('google.com/maps') ? {} : { url: s.link.href }) } })),
         },
         {
           '@type': 'BreadcrumbList',

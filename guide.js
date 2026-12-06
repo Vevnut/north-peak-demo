@@ -23,8 +23,8 @@ window.NP_GUIDE = [
         "text": "Family-friendly trails, lessons for every level and night skiing, with a full resort village at the base.",
         "where": "About 20 min · Waterville Valley",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Waterville+Valley+Resort+NH",
-          "label": "Map"
+          "href": "https://www.waterville.com/",
+          "label": "Website"
         },
         "photo": "img/guide/waterville.jpg",
         "photoAlt": "Waterville Valley Resort base area and slopes",
@@ -43,8 +43,8 @@ window.NP_GUIDE = [
         "text": "Big-mountain skiing across three peaks with a scenic gondola, plus summer adventures when the snow melts.",
         "where": "About 25 min · Lincoln",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Loon+Mountain+Resort+Lincoln+NH",
-          "label": "Map"
+          "href": "https://www.loonmtn.com/",
+          "label": "Website"
         },
         "photo": "img/guide/loon.jpg",
         "photoAlt": "Chairlift on Loon Mountain's North Peak in winter",
@@ -63,8 +63,8 @@ window.NP_GUIDE = [
         "text": "A laid-back local hill with snow tubing and terrain parks, a great pick for beginners and young kids.",
         "where": "About 20 min · Plymouth",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Tenney+Mountain+Plymouth+NH",
-          "label": "Map"
+          "href": "https://skitenney.com/",
+          "label": "Website"
         },
         "photo": "img/guide/tenney.jpg",
         "photoAlt": "Upper Racer trail at Tenney Mountain",
@@ -83,8 +83,8 @@ window.NP_GUIDE = [
         "text": "Steep, classic New England terrain with sweeping views over Franconia Notch.",
         "where": "About 35 min · Franconia Notch",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Cannon+Mountain+Franconia+NH",
-          "label": "Map"
+          "href": "https://www.cannonmt.com/",
+          "label": "Website"
         },
         "photo": "img/guide/cannon.jpg",
         "photoAlt": "Skiers at Cannon Mountain with Mount Lafayette behind",
@@ -124,8 +124,8 @@ window.NP_GUIDE = [
         "text": "A live animal trail with black bears, mountain lions and bald eagles, plus seasonal lake cruises.",
         "where": "About 15 min · Holderness",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Squam+Lakes+Natural+Science+Center+Holderness+NH",
-          "label": "Map"
+          "href": "https://nhnature.org/",
+          "label": "Website"
         },
         "photo": "img/guide/squam.jpg",
         "photoAlt": "Squam Lake from above",
@@ -142,8 +142,8 @@ window.NP_GUIDE = [
         "text": "Trained bear shows, a steam train and old-time attractions, run by the Clark family since 1949.",
         "where": "About 25 min · Lincoln",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Clark%27s+Bears+Lincoln+NH",
-          "label": "Map"
+          "href": "https://www.clarksbears.com/",
+          "label": "Website"
         },
         "photo": "img/guide/clarks.jpg",
         "photoAlt": "Clark's Trading Post sign in Lincoln",
@@ -160,8 +160,8 @@ window.NP_GUIDE = [
         "text": "A giant wave pool, water slides and a lazy river for hot summer days.",
         "where": "About 25 min · Lincoln · Summer",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Whale%27s+Tale+Waterpark+Lincoln+NH",
-          "label": "Map"
+          "href": "https://whalestalewaterpark.net/",
+          "label": "Website"
         },
         "photo": "img/guide/whales-tale.jpg",
         "photoAlt": "Whale's Tale Waterpark",
@@ -178,8 +178,8 @@ window.NP_GUIDE = [
         "text": "Nine glacial caves to squeeze through, nature trails and animals to feed.",
         "where": "About 20 min · Rumney",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Polar+Caves+Park+Rumney+NH",
-          "label": "Map"
+          "href": "https://polarcaves.com/",
+          "label": "Website"
         },
         "photo": "img/guide/polar-caves.jpg",
         "photoAlt": "White fallow deer at the Polar Caves animal exhibit",
@@ -205,8 +205,8 @@ window.NP_GUIDE = [
         "text": "A two-mile walkway through a granite gorge at the base of Mount Liberty. Book tickets online ahead.",
         "where": "About 30 min · Franconia Notch",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Flume+Gorge+Lincoln+NH",
-          "label": "Map"
+          "href": "https://www.nhstateparks.org/find-parks-trails/flume-gorge",
+          "label": "NH State Parks"
         },
         "photo": "img/guide/flume.jpg",
         "photoAlt": "Boardwalk through Flume Gorge",
@@ -223,8 +223,8 @@ window.NP_GUIDE = [
         "text": "New England's famous scenic drive, with waterfalls and overlooks. Unforgettable in foliage season.",
         "where": "About 25 min · Starts in Lincoln",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Kancamagus+Highway+Lincoln+NH",
-          "label": "Map"
+          "href": "https://www.fs.usda.gov/r09/whitemountain/recreation/opportunities/scenic-drives",
+          "label": "Forest Service"
         },
         "photo": "img/guide/kancamagus.jpg",
         "photoAlt": "Fall foliage along the Kancamagus Highway",
@@ -259,8 +259,8 @@ window.NP_GUIDE = [
         "text": "Boardwalks, waterfalls and boulder caves to explore in Kinsman Notch.",
         "where": "About 30 min · North Woodstock",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Lost+River+Gorge+%26+Boulder+Caves+NH",
-          "label": "Map"
+          "href": "https://lostrivergorge.com/",
+          "label": "Website"
         },
         "photo": "img/guide/lost-river.jpg",
         "photoAlt": "Waterfall and platform at Lost River Gorge",
@@ -296,8 +296,8 @@ window.NP_GUIDE = [
         "text": "Farm-to-table dining overlooking the Pemigewasset River and the Blair covered bridge.",
         "where": "Campton",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Covered+Bridge+Farm+Table+Campton+NH",
-          "label": "Map"
+          "href": "https://www.farmtablenh.com/",
+          "label": "Website"
         },
         "photo": "img/guide/blair-bridge.jpg",
         "photoAlt": "The Blair covered bridge in Campton",
@@ -314,8 +314,8 @@ window.NP_GUIDE = [
         "text": "A big, festive brewpub in a late-1800s train station, brewing its own beer since 1982.",
         "where": "About 25 min · North Woodstock",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Woodstock+Inn+Brewery+North+Woodstock+NH",
-          "label": "Map"
+          "href": "https://www.woodstockinnbrewery.com/",
+          "label": "Website"
         },
         "photo": "img/guide/woodstock-inn.jpg",
         "photoAlt": "Woodstock Inn Brewery in North Woodstock",
@@ -332,8 +332,8 @@ window.NP_GUIDE = [
         "text": "Cozy, classic New Hampshire comfort food. A reliable dinner for the whole group.",
         "where": "About 25 min · Lincoln",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=The+Common+Man+Lincoln+NH",
-          "label": "Map"
+          "href": "https://www.thecman.com/common-man-lincoln/",
+          "label": "Website"
         }
       },
       {
@@ -342,8 +342,8 @@ window.NP_GUIDE = [
         "text": "Burgers and local beer after a day on the slopes at Loon.",
         "where": "About 25 min · Lincoln",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Black+Mountain+Burger+Lincoln+NH",
-          "label": "Map"
+          "href": "https://blackmtnburger.com/",
+          "label": "Website"
         }
       },
       {
@@ -352,8 +352,8 @@ window.NP_GUIDE = [
         "text": "A downtown café stop before a day of exploring.",
         "where": "About 15 min · Plymouth",
         "link": {
-          "href": "https://www.google.com/maps/search/?api=1&query=Cafe+Monte+Alto+Plymouth+NH",
-          "label": "Map"
+          "href": "https://montealto.com/",
+          "label": "Website"
         },
         "photo": "img/guide/plymouth.jpg",
         "photoAlt": "Historic view of Main Street, Plymouth",
