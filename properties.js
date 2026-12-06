@@ -38,7 +38,7 @@ window.NP_PROPERTIES = [
     status: "bookable",
     bedrooms: 5, baths: 4, beds: 9, sleeps: 13, sqft: null,
     summary: "A stunning A-frame with soaring 30-foot ceilings and dramatic floor-to-ceiling windows. Take in the mountain views, soak in the private hot tub, and unwind on the deck under the stars. Perfect for groups and families.",
-    features: ["Private hot tub", "Mountain views", "Fire pit", "Pets welcome", "Dedicated workspace", "Full kitchen"],
+    features: ["Private hot tub", "Mountain views", "Fire pit", "BBQ grill", "Pets welcome", "Dedicated workspace", "Full kitchen"],
     booking: { url: "https://checkout.lodgify.com/en/northpeakstay/807795/reservation?currency=USD", approved: false },
     photos: {
       kind: "photo",
