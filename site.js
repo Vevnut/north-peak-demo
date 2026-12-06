@@ -107,11 +107,12 @@ window.NP = (function(){
   lb.className = 'lb'; lb.id = 'lb'; lb.hidden = true;
   lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo gallery');
   lb.innerHTML =
-    '<div class="lb-top"><div class="lb-title" id="lbTitle"></div><span class="lb-tag" id="lbTag"></span><div class="lb-count" id="lbCount" aria-live="polite"></div>' +
+    '<div class="lb-top"><div class="lb-title" id="lbTitle"></div><span class="lb-tag" id="lbTag"></span>' +
     '<button class="lb-btn" id="lbClose" type="button" aria-label="Close gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>' +
     '<div class="lb-stage" id="lbStage"><img class="lb-img" id="lbImg" alt="">' +
     '<button class="lb-btn lb-nav prev" id="lbPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M15 5l-7 7 7 7"/></svg></button>' +
     '<button class="lb-btn lb-nav next" id="lbNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></button></div>' +
+    '<div class="lb-cap" aria-live="polite"><div class="lb-label" id="lbLabel"></div><div class="lb-count" id="lbCount"></div></div>' +
     '<div class="lb-strip" id="lbStrip"></div>';
   document.body.appendChild(lb);
   lbImg = document.getElementById('lbImg'); lbStrip = document.getElementById('lbStrip');
@@ -124,7 +125,7 @@ window.NP = (function(){
     document.getElementById('lbTitle').textContent = g.title;
     document.getElementById('lbTag').textContent = g.tag;
     lbStrip.innerHTML = g.items.map(function(it, j){
-      return '<button type="button" data-j="' + j + '" aria-label="Photo ' + (j + 1) + '"><img src="' + it.thumb + '" alt="" loading="lazy"></button>';
+      return '<button type="button" data-j="' + j + '" aria-label="Photo ' + (j + 1) + (it.label ? ': ' + esc(it.label.replace(' · ', ', ')) : '') + '"><img src="' + it.thumb + '" alt="" loading="lazy"></button>';
     }).join('');
     lbImg.removeAttribute('src');
     lb.hidden = false; document.body.style.overflow = 'hidden';
@@ -141,7 +142,9 @@ window.NP = (function(){
     var g = cur.g, n = g.items.length;
     cur.i = (i + n) % n;
     var it = g.items[cur.i], token = ++loadToken;
-    document.getElementById('lbCount').textContent = (it.label ? it.label + ' · ' : '') + (cur.i + 1) + ' / ' + n;
+    var parts = (it.label || '').split(' · ');
+    document.getElementById('lbLabel').innerHTML = it.label ? esc(parts[0]) + (parts[1] ? '<small>' + esc(parts.slice(1).join(' · ')) + '</small>' : '') : '';
+    document.getElementById('lbCount').textContent = (cur.i + 1) + ' / ' + n;
     lbStrip.querySelectorAll('button').forEach(function(b, j){
       var on = j === cur.i; b.classList.toggle('on', on);
       if (on) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce || instant ? 'auto' : 'smooth' });

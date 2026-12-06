@@ -131,9 +131,10 @@ ${themeScript}
 .hp-section{margin-top:80px}
 .hp-section h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3vw,2.5rem);color:var(--heading);margin-bottom:8px}
 .hp-section .note{color:var(--muted);font-size:.9rem;margin-bottom:22px}
-.hp-cap{display:block;margin-top:8px;font:600 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hp-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none}
-.hp-photos a{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--sand)}
+.hp-photos a{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--sand)}
+.hp-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(transparent,rgba(6,14,21,.72));color:#fff;font:600 .82rem/1.3 var(--sans);text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none}
+.hp-cap small{display:block;font-weight:400;font-size:.74rem;opacity:.85}
 .hp-photos img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .hp-photos a:hover img{transform:scale(1.04)}
 .hp-others{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;list-style:none}
@@ -145,7 +146,7 @@ ${themeScript}
 .hp-foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .hp-foot a{color:inherit}
 @media (max-width:860px){.hp-top{grid-template-columns:1fr}.hp-links li.opt{display:none}.hp-main{padding-top:110px}}
-@media (max-width:520px){.hp .logo-word{display:none}.hp-facts{grid-template-columns:repeat(2,1fr)}.hp-facts dd{font-size:1.35rem}}
+@media (max-width:520px){.hp .logo-word{display:none}.hp-photos{grid-template-columns:repeat(2,1fr);gap:8px}.hp-photos a{border-radius:8px}.hp-cap{padding:22px 9px 7px;font-size:.72rem}.hp-cap small{font-size:.66rem}.hp-facts{grid-template-columns:repeat(2,1fr)}.hp-facts dd{font-size:1.35rem}}
 @media (prefers-reduced-motion:reduce){.hp-photos a:hover img{transform:none}}
 </style>
 </head>
@@ -183,7 +184,7 @@ ${themeScript}
       <h2 id="photos">${rend ? 'Renderings' : 'Photos'}</h2>
       <p class="note">${rend ? 'Architect renderings of the finished home. Photos will be added once it opens.' : `${p.photos.files.length} photos of the ${esc(p.name)}.`}</p>
       <ul class="hp-photos">
-${p.photos.files.map((f, i) => { const label = (p.photos.labels || [])[i] || ''; return `        <li><a href="${esc(src(f, 2000))}" data-label="${esc(label)}" target="_blank" rel="noopener"><img src="${esc(src(f, 640))}" alt="${esc(label ? `${p.name}: ${label}` : i ? `${p.name} ${rend ? 'rendering' : 'photo'} ${i + 1}` : coverAlt)}" loading="lazy"></a>${label ? `<span class="hp-cap">${esc(label)}</span>` : ''}</li>`; }).join('\n')}
+${p.photos.files.map((f, i) => { const label = (p.photos.labels || [])[i] || ''; return `        <li><a href="${esc(src(f, 2000))}" data-label="${esc(label)}" target="_blank" rel="noopener"><img src="${esc(src(f, 640))}" alt="${esc(label ? `${p.name}: ${label.replace(' · ', ', ')}` : i ? `${p.name} ${rend ? 'rendering' : 'photo'} ${i + 1}` : coverAlt)}" loading="lazy">${label ? `<span class="hp-cap">${label.split(' · ').map((t, k) => k ? `<small>${esc(t)}</small>` : esc(t)).join('')}</span>` : ''}</a></li>`; }).join('\n')}
       </ul>
     </section>
 

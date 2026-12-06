@@ -279,13 +279,17 @@ section{padding:150px 0}
 .thumbs .more::after{content:attr(data-more);position:absolute;inset:0;display:grid;place-items:center;background:rgba(11,27,41,.62);color:#fff;font:600 .95rem var(--sans);letter-spacing:.04em}
 
 /* lightbox */
-.lb{position:fixed;inset:0;z-index:100;background:rgba(6,14,21,.97);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;opacity:0;transition:opacity .35s ease}
+.lb{position:fixed;inset:0;z-index:100;background:rgba(6,14,21,.97);color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;opacity:0;transition:opacity .35s ease}
 .lb[hidden]{display:none}
 .lb.open{opacity:1}
 .lb-top{display:flex;align-items:center;gap:14px;padding:14px 20px}
 .lb-title{font-family:var(--serif);font-size:1.45rem;line-height:1.1}
 .lb-tag{font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold);border:1px solid currentColor;border-radius:999px;padding:.3rem .6rem}
 .lb-tag:empty{display:none}
+.lb-top #lbClose{margin-left:auto}
+.lb-cap{display:flex;align-items:baseline;gap:16px;min-height:2.2em;padding:16px 104px 0}
+.lb-label{font-family:var(--serif);font-size:1.4rem;line-height:1.15}
+.lb-label small{display:inline-block;margin-left:12px;font-family:var(--sans);font-size:.85rem;color:#b9c4cc}
 .lb-count{margin-left:auto;font-size:.72rem;letter-spacing:.18em;color:#b9c4cc;font-variant-numeric:tabular-nums}
 .lb-btn{display:grid;place-items:center;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background-color .25s,border-color .25s}
 .lb-btn:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
@@ -307,6 +311,9 @@ section{padding:150px 0}
   .lb-img{left:6px;right:6px;width:calc(100% - 12px)}
   .lb-nav{width:40px;height:40px;margin-top:-20px;background:rgba(6,14,21,.55)}
   .lb-nav.prev{left:10px}.lb-nav.next{right:10px}
+  .lb-cap{padding:12px 14px 0;gap:10px}
+  .lb-label{font-size:1.15rem}
+  .lb-label small{display:block;margin:2px 0 0;font-size:.8rem}
   .lb-strip{padding:10px 12px 16px}
   .lb-strip button{width:62px;height:46px}
   .gal-count{right:12px;bottom:12px}
@@ -568,9 +575,10 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 .hp-section{margin-top:80px}
 .hp-section h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3vw,2.5rem);color:var(--heading);margin-bottom:8px}
 .hp-section .note{color:var(--muted);font-size:.9rem;margin-bottom:22px}
-.hp-cap{display:block;margin-top:8px;font:600 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hp-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none}
-.hp-photos a{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--sand)}
+.hp-photos a{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--sand)}
+.hp-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(transparent,rgba(6,14,21,.72));color:#fff;font:600 .82rem/1.3 var(--sans);text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none}
+.hp-cap small{display:block;font-weight:400;font-size:.74rem;opacity:.85}
 .hp-photos img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .hp-photos a:hover img{transform:scale(1.04)}
 .hp-others{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;list-style:none}
@@ -582,7 +590,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 .hp-foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .hp-foot a{color:inherit}
 @media (max-width:860px){.hp-top{grid-template-columns:1fr}.hp-links li.opt{display:none}.hp-main{padding-top:110px}}
-@media (max-width:520px){.hp .logo-word{display:none}.hp-facts{grid-template-columns:repeat(2,1fr)}.hp-facts dd{font-size:1.35rem}}
+@media (max-width:520px){.hp .logo-word{display:none}.hp-photos{grid-template-columns:repeat(2,1fr);gap:8px}.hp-photos a{border-radius:8px}.hp-cap{padding:22px 9px 7px;font-size:.72rem}.hp-cap small{font-size:.66rem}.hp-facts{grid-template-columns:repeat(2,1fr)}.hp-facts dd{font-size:1.35rem}}
 @media (prefers-reduced-motion:reduce){.hp-photos a:hover img{transform:none}}
 </style>
 </head>
@@ -620,31 +628,31 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       <h2 id="photos">Photos</h2>
       <p class="note">25 photos of the Mountain View A-Frame.</p>
       <ul class="hp-photos">
-        <li><a href="/img/homes/mountain-1.jpg" data-label="Living room" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-1.jpg" alt="Mountain View A-Frame: Living room" loading="lazy"></a><span class="hp-cap">Living room</span></li>
-        <li><a href="/img/homes/mountain-2.jpg" data-label="Living room" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-2.jpg" alt="Mountain View A-Frame: Living room" loading="lazy"></a><span class="hp-cap">Living room</span></li>
-        <li><a href="/img/homes/mountain-3.jpg" data-label="Full kitchen" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-3.jpg" alt="Mountain View A-Frame: Full kitchen" loading="lazy"></a><span class="hp-cap">Full kitchen</span></li>
-        <li><a href="/img/homes/mountain-4.jpg" data-label="Full kitchen" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-4.jpg" alt="Mountain View A-Frame: Full kitchen" loading="lazy"></a><span class="hp-cap">Full kitchen</span></li>
-        <li><a href="/img/homes/mountain-5.jpg" data-label="Dining area" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-5.jpg" alt="Mountain View A-Frame: Dining area" loading="lazy"></a><span class="hp-cap">Dining area</span></li>
-        <li><a href="/img/homes/mountain-6.jpg" data-label="Dining area" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-6.jpg" alt="Mountain View A-Frame: Dining area" loading="lazy"></a><span class="hp-cap">Dining area</span></li>
-        <li><a href="/img/homes/mountain-7.jpg" data-label="Bedroom 1" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-7.jpg" alt="Mountain View A-Frame: Bedroom 1" loading="lazy"></a><span class="hp-cap">Bedroom 1</span></li>
-        <li><a href="/img/homes/mountain-8.jpg" data-label="Bedroom 2" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-8.jpg" alt="Mountain View A-Frame: Bedroom 2" loading="lazy"></a><span class="hp-cap">Bedroom 2</span></li>
-        <li><a href="/img/homes/mountain-9.jpg" data-label="Bedroom 2" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-9.jpg" alt="Mountain View A-Frame: Bedroom 2" loading="lazy"></a><span class="hp-cap">Bedroom 2</span></li>
-        <li><a href="/img/homes/mountain-10.jpg" data-label="Bedroom 3" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-10.jpg" alt="Mountain View A-Frame: Bedroom 3" loading="lazy"></a><span class="hp-cap">Bedroom 3</span></li>
-        <li><a href="/img/homes/mountain-11.jpg" data-label="Bedroom 4" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-11.jpg" alt="Mountain View A-Frame: Bedroom 4" loading="lazy"></a><span class="hp-cap">Bedroom 4</span></li>
-        <li><a href="/img/homes/mountain-12.jpg" data-label="Bedroom 5" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-12.jpg" alt="Mountain View A-Frame: Bedroom 5" loading="lazy"></a><span class="hp-cap">Bedroom 5</span></li>
-        <li><a href="/img/homes/mountain-13.jpg" data-label="Full bathroom 1" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-13.jpg" alt="Mountain View A-Frame: Full bathroom 1" loading="lazy"></a><span class="hp-cap">Full bathroom 1</span></li>
-        <li><a href="/img/homes/mountain-14.jpg" data-label="Full bathroom 2" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-14.jpg" alt="Mountain View A-Frame: Full bathroom 2" loading="lazy"></a><span class="hp-cap">Full bathroom 2</span></li>
-        <li><a href="/img/homes/mountain-15.jpg" data-label="Full bathroom 3" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-15.jpg" alt="Mountain View A-Frame: Full bathroom 3" loading="lazy"></a><span class="hp-cap">Full bathroom 3</span></li>
-        <li><a href="/img/homes/mountain-16.jpg" data-label="Full bathroom 4" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-16.jpg" alt="Mountain View A-Frame: Full bathroom 4" loading="lazy"></a><span class="hp-cap">Full bathroom 4</span></li>
-        <li><a href="/img/homes/mountain-17.jpg" data-label="Office" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-17.jpg" alt="Mountain View A-Frame: Office" loading="lazy"></a><span class="hp-cap">Office</span></li>
-        <li><a href="/img/homes/mountain-18.jpg" data-label="Deck" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-18.jpg" alt="Mountain View A-Frame: Deck" loading="lazy"></a><span class="hp-cap">Deck</span></li>
-        <li><a href="/img/homes/mountain-19.jpg" data-label="Deck" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-19.jpg" alt="Mountain View A-Frame: Deck" loading="lazy"></a><span class="hp-cap">Deck</span></li>
-        <li><a href="/img/homes/mountain-20.jpg" data-label="Laundry area" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-20.jpg" alt="Mountain View A-Frame: Laundry area" loading="lazy"></a><span class="hp-cap">Laundry area</span></li>
-        <li><a href="/img/homes/mountain-21.jpg" data-label="Exterior" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-21.jpg" alt="Mountain View A-Frame: Exterior" loading="lazy"></a><span class="hp-cap">Exterior</span></li>
-        <li><a href="/img/homes/mountain-22.jpg" data-label="Exterior" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-22.jpg" alt="Mountain View A-Frame: Exterior" loading="lazy"></a><span class="hp-cap">Exterior</span></li>
-        <li><a href="/img/homes/mountain-23.jpg" data-label="Children’s playroom" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-23.jpg" alt="Mountain View A-Frame: Children’s playroom" loading="lazy"></a><span class="hp-cap">Children’s playroom</span></li>
-        <li><a href="/img/homes/mountain-24.jpg" data-label="Children’s playroom" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-24.jpg" alt="Mountain View A-Frame: Children’s playroom" loading="lazy"></a><span class="hp-cap">Children’s playroom</span></li>
-        <li><a href="/img/homes/mountain-25.jpg" data-label="Library" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-25.jpg" alt="Mountain View A-Frame: Library" loading="lazy"></a><span class="hp-cap">Library</span></li>
+        <li><a href="/img/homes/mountain-1.jpg" data-label="Living room" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-1.jpg" alt="Mountain View A-Frame: Living room" loading="lazy"><span class="hp-cap">Living room</span></a></li>
+        <li><a href="/img/homes/mountain-2.jpg" data-label="Living room" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-2.jpg" alt="Mountain View A-Frame: Living room" loading="lazy"><span class="hp-cap">Living room</span></a></li>
+        <li><a href="/img/homes/mountain-3.jpg" data-label="Kitchen" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-3.jpg" alt="Mountain View A-Frame: Kitchen" loading="lazy"><span class="hp-cap">Kitchen</span></a></li>
+        <li><a href="/img/homes/mountain-4.jpg" data-label="Kitchen" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-4.jpg" alt="Mountain View A-Frame: Kitchen" loading="lazy"><span class="hp-cap">Kitchen</span></a></li>
+        <li><a href="/img/homes/mountain-5.jpg" data-label="Dining area" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-5.jpg" alt="Mountain View A-Frame: Dining area" loading="lazy"><span class="hp-cap">Dining area</span></a></li>
+        <li><a href="/img/homes/mountain-6.jpg" data-label="Dining area" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-6.jpg" alt="Mountain View A-Frame: Dining area" loading="lazy"><span class="hp-cap">Dining area</span></a></li>
+        <li><a href="/img/homes/mountain-7.jpg" data-label="Bedroom 1 · Queen bed" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-7.jpg" alt="Mountain View A-Frame: Bedroom 1, Queen bed" loading="lazy"><span class="hp-cap">Bedroom 1<small>Queen bed</small></span></a></li>
+        <li><a href="/img/homes/mountain-8.jpg" data-label="Bedroom 2 · Queen bed" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-8.jpg" alt="Mountain View A-Frame: Bedroom 2, Queen bed" loading="lazy"><span class="hp-cap">Bedroom 2<small>Queen bed</small></span></a></li>
+        <li><a href="/img/homes/mountain-9.jpg" data-label="Bedroom 2 · Queen bed" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-9.jpg" alt="Mountain View A-Frame: Bedroom 2, Queen bed" loading="lazy"><span class="hp-cap">Bedroom 2<small>Queen bed</small></span></a></li>
+        <li><a href="/img/homes/mountain-10.jpg" data-label="Bedroom 3 · Double bed and 4 singles" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-10.jpg" alt="Mountain View A-Frame: Bedroom 3, Double bed and 4 singles" loading="lazy"><span class="hp-cap">Bedroom 3<small>Double bed and 4 singles</small></span></a></li>
+        <li><a href="/img/homes/mountain-11.jpg" data-label="Bedroom 4 · Queen bed" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-11.jpg" alt="Mountain View A-Frame: Bedroom 4, Queen bed" loading="lazy"><span class="hp-cap">Bedroom 4<small>Queen bed</small></span></a></li>
+        <li><a href="/img/homes/mountain-12.jpg" data-label="Bedroom 5 · Queen bed" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-12.jpg" alt="Mountain View A-Frame: Bedroom 5, Queen bed" loading="lazy"><span class="hp-cap">Bedroom 5<small>Queen bed</small></span></a></li>
+        <li><a href="/img/homes/mountain-13.jpg" data-label="Bathroom 1" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-13.jpg" alt="Mountain View A-Frame: Bathroom 1" loading="lazy"><span class="hp-cap">Bathroom 1</span></a></li>
+        <li><a href="/img/homes/mountain-14.jpg" data-label="Bathroom 2" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-14.jpg" alt="Mountain View A-Frame: Bathroom 2" loading="lazy"><span class="hp-cap">Bathroom 2</span></a></li>
+        <li><a href="/img/homes/mountain-15.jpg" data-label="Bathroom 3" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-15.jpg" alt="Mountain View A-Frame: Bathroom 3" loading="lazy"><span class="hp-cap">Bathroom 3</span></a></li>
+        <li><a href="/img/homes/mountain-16.jpg" data-label="Bathroom 4" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-16.jpg" alt="Mountain View A-Frame: Bathroom 4" loading="lazy"><span class="hp-cap">Bathroom 4</span></a></li>
+        <li><a href="/img/homes/mountain-17.jpg" data-label="Office" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-17.jpg" alt="Mountain View A-Frame: Office" loading="lazy"><span class="hp-cap">Office</span></a></li>
+        <li><a href="/img/homes/mountain-18.jpg" data-label="Deck" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-18.jpg" alt="Mountain View A-Frame: Deck" loading="lazy"><span class="hp-cap">Deck</span></a></li>
+        <li><a href="/img/homes/mountain-19.jpg" data-label="Deck" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-19.jpg" alt="Mountain View A-Frame: Deck" loading="lazy"><span class="hp-cap">Deck</span></a></li>
+        <li><a href="/img/homes/mountain-20.jpg" data-label="Laundry" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-20.jpg" alt="Mountain View A-Frame: Laundry" loading="lazy"><span class="hp-cap">Laundry</span></a></li>
+        <li><a href="/img/homes/mountain-21.jpg" data-label="Exterior" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-21.jpg" alt="Mountain View A-Frame: Exterior" loading="lazy"><span class="hp-cap">Exterior</span></a></li>
+        <li><a href="/img/homes/mountain-22.jpg" data-label="Exterior" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-22.jpg" alt="Mountain View A-Frame: Exterior" loading="lazy"><span class="hp-cap">Exterior</span></a></li>
+        <li><a href="/img/homes/mountain-23.jpg" data-label="Kids’ playroom" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-23.jpg" alt="Mountain View A-Frame: Kids’ playroom" loading="lazy"><span class="hp-cap">Kids’ playroom</span></a></li>
+        <li><a href="/img/homes/mountain-24.jpg" data-label="Kids’ playroom" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-24.jpg" alt="Mountain View A-Frame: Kids’ playroom" loading="lazy"><span class="hp-cap">Kids’ playroom</span></a></li>
+        <li><a href="/img/homes/mountain-25.jpg" data-label="Library" target="_blank" rel="noopener"><img src="/img/homes/thumbs/mountain-25.jpg" alt="Mountain View A-Frame: Library" loading="lazy"><span class="hp-cap">Library</span></a></li>
       </ul>
     </section>
 
