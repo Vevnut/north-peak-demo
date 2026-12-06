@@ -1055,7 +1055,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     GALLERIES[p.id] = {
       title: p.name,
       tag: p.photos.kind === 'rendering' ? 'Renderings' : '',
-      items: p.photos.files.map(function(f){ return { full: sized(f, 1800), thumb: sized(f, 320) }; })
+      items: p.photos.files.map(function(f, i){ return { full: sized(f, 1800), thumb: sized(f, 320), label: (p.photos.labels || [])[i] || '' }; })
     };
   });
   var ICON_GRID = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>';

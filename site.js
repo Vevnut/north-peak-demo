@@ -141,7 +141,7 @@ window.NP = (function(){
     var g = cur.g, n = g.items.length;
     cur.i = (i + n) % n;
     var it = g.items[cur.i], token = ++loadToken;
-    document.getElementById('lbCount').textContent = (cur.i + 1) + ' / ' + n;
+    document.getElementById('lbCount').textContent = (it.label ? it.label + ' · ' : '') + (cur.i + 1) + ' / ' + n;
     lbStrip.querySelectorAll('button').forEach(function(b, j){
       var on = j === cur.i; b.classList.toggle('on', on);
       if (on) b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce || instant ? 'auto' : 'smooth' });
@@ -151,7 +151,7 @@ window.NP = (function(){
     (pre.decode ? pre.decode() : Promise.resolve()).catch(function(){}).then(function(){
       if (token !== loadToken) return;               // a newer photo was requested meanwhile
       lbImg.src = it.full;
-      lbImg.alt = g.title + (g.tag ? ' rendering ' : ', photo ') + (cur.i + 1) + ' of ' + n;
+      lbImg.alt = g.title + (it.label ? ': ' + it.label : (g.tag ? ' rendering ' : ', photo ') + (cur.i + 1) + ' of ' + n);
       lbImg.classList.remove('fading');
     });
     [cur.i + 1, cur.i - 1].forEach(function(j){ new Image().src = g.items[(j + n) % n].full; });  // preload neighbours

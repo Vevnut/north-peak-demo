@@ -131,6 +131,7 @@ ${themeScript}
 .hp-section{margin-top:80px}
 .hp-section h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3vw,2.5rem);color:var(--heading);margin-bottom:8px}
 .hp-section .note{color:var(--muted);font-size:.9rem;margin-bottom:22px}
+.hp-cap{display:block;margin-top:8px;font:600 .7rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
 .hp-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none}
 .hp-photos a{display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--sand)}
 .hp-photos img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
@@ -182,7 +183,7 @@ ${themeScript}
       <h2 id="photos">${rend ? 'Renderings' : 'Photos'}</h2>
       <p class="note">${rend ? 'Architect renderings of the finished home. Photos will be added once it opens.' : `${p.photos.files.length} photos of the ${esc(p.name)}.`}</p>
       <ul class="hp-photos">
-${p.photos.files.map((f, i) => `        <li><a href="${esc(src(f, 2000))}" target="_blank" rel="noopener"><img src="${esc(src(f, 640))}" alt="${esc(i ? `${p.name} ${rend ? 'rendering' : 'photo'} ${i + 1}` : coverAlt)}" loading="lazy"></a></li>`).join('\n')}
+${p.photos.files.map((f, i) => { const label = (p.photos.labels || [])[i] || ''; return `        <li><a href="${esc(src(f, 2000))}" data-label="${esc(label)}" target="_blank" rel="noopener"><img src="${esc(src(f, 640))}" alt="${esc(label ? `${p.name}: ${label}` : i ? `${p.name} ${rend ? 'rendering' : 'photo'} ${i + 1}` : coverAlt)}" loading="lazy"></a>${label ? `<span class="hp-cap">${esc(label)}</span>` : ''}</li>`; }).join('\n')}
       </ul>
     </section>
 
@@ -220,7 +221,7 @@ ${others.map(o => `        <li><a href="${NP.pageUrl(o)}"><div class="hp-cover">
   document.querySelectorAll('[data-form]').forEach(NP.wireForm);
   var links = [].slice.call(document.querySelectorAll('.hp-photos a'));
   var gallery = { title: p.name, tag: p.photos.kind === 'rendering' ? 'Renderings' : '',
-    items: links.map(function(a){ return { full: a.href, thumb: a.querySelector('img').src }; }) };
+    items: links.map(function(a){ return { full: a.href, thumb: a.querySelector('img').src, label: a.getAttribute('data-label') || '' }; }) };
   links.forEach(function(a, i){ a.addEventListener('click', function(e){ e.preventDefault(); NP.openLightbox(gallery, i); }); });
   if (act && act.online) document.querySelector('[data-book]').setAttribute('href', act.href);
 })();
