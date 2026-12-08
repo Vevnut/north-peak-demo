@@ -273,6 +273,7 @@ section{padding:150px 0}
 .rating span:last-child{font-weight:400;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(127,127,127,.45);text-underline-offset:3px}
 .rating:hover span:last-child{color:var(--gold-ink)}
 .panel p{color:var(--muted)}
+.nw{white-space:nowrap}
 .specs{list-style:none;margin:26px 0 34px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .specs li{padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}
 .actions{display:flex;gap:12px 22px;flex-wrap:wrap;align-items:center}
@@ -829,7 +830,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       '<div class="gal" data-gallery="' + esc(p.id) + '"><button class="pm gal-open" type="button" data-i="0" aria-label="Open the ' + esc(p.name) + (rend ? ' gallery' : ' photo gallery') + '">' +
       '<img src="' + esc(sized(ph.files[0], 1600)) + '" alt="' + esc(ph.coverAlt || p.name + (rend ? ' rendering' : '')) + '" loading="lazy">' + badge(p, act) +
       '<span class="gal-count"></span></button><div class="thumbs"></div></div>' +
-      '<div><h3>' + esc(p.name).replace(/-/g, '&#8209;') + '</h3><div class="meta">' + esc(meta(p)) + '</div>' + NP.ratingHtml(p) + '<p>' + esc(p.summary) + '</p>' + NP.optionsHtml(p) +
+      '<div><h3>' + esc(p.name).replace(/-/g, '&#8209;') + '</h3><div class="meta">' + esc(meta(p)) + '</div>' + NP.ratingHtml(p) + '<p>' + NP.keep(p.summary) + '</p>' + NP.optionsHtml(p) +
       '<ul class="specs">' + (p.features || []).map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
       (btns ? '<div class="actions">' + btns + '</div>' : '') + NP.waitlistHtml(p) + '</div></div>';
   }

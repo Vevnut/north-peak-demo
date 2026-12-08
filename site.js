@@ -12,6 +12,8 @@ window.NP = (function(){
   function ok(x){ return !!x && (x.approved === true || !LIVE); }
   var TEXT = SITE.text || {}, textOk = !!TEXT.number && ok(TEXT);
   function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  // keeps words like "A-frame" on one line (escapes first)
+  function keep(v){ return esc(v).replace(/\bA-frames?\b/gi, function(m){ return '<span class="nw">' + m + '</span>'; }); }
   // our own home photos have a 640px copy in img/homes/thumbs/ for grids and thumbnail rows
   function sized(u, w){
     if (/\/\/l\.icdbcdn\.com\//.test(u)) return u + '?w=' + w;
@@ -91,7 +93,7 @@ window.NP = (function(){
     return '<ul class="stay-opts">' + o.map(function(x){
       var a = action(p, plan, x);
       return '<li class="stay-opt"><strong class="stay-opt-name">' + esc(x.name) + '</strong><span class="stay-opt-meta">' + esc(meta(x)) + '</span>' +
-        (x.text ? '<p>' + esc(x.text) + '</p>' : '') +
+        (x.text ? '<p>' + keep(x.text) + '</p>' : '') +
         (a ? '<a class="btn ' + (a.online ? 'btn-gold' : 'btn-line') + '" href="' + esc(a.href) + '">' + esc(a.online ? x.book || 'Book Now' : a.label) + '</a>' : '') + '</li>';
     }).join('') + '</ul>';
   }
@@ -215,7 +217,7 @@ window.NP = (function(){
   });
   }
   return { SITE: SITE, HOMES: HOMES, liveHost: liveHost, LIVE: LIVE, ok: ok, TEXT: TEXT, textOk: textOk,
-    esc: esc, sized: sized, plural: plural, words: words, isOpen: isOpen, slug: slug, pageUrl: pageUrl,
+    esc: esc, keep: keep, sized: sized, plural: plural, words: words, isOpen: isOpen, slug: slug, pageUrl: pageUrl,
     action: action, badge: badge, meta: meta, options: options, span: span, optionsHtml: optionsHtml, ratingHtml: ratingHtml, formsShow: formsShow, waitlistHtml: waitlistHtml, wireForm: wireForm, openLightbox: openLightbox,
     GUIDE: GUIDE, guideUrl: guideUrl, spotHtml: spotHtml, creditHtml: creditHtml };
 })();

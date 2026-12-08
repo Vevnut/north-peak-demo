@@ -176,7 +176,7 @@ ${themeScript}
         <h1>${esc(p.name).replace(/-/g, "&#8209;")}</h1>
         <div class="meta">${esc(NP.meta(p))}</div>
 ${NP.ratingHtml(p) ? `        ${NP.ratingHtml(p)}
-` : ''}        <p>${esc(p.summary)}</p>
+` : ''}        <p>${esc(p.summary).replace(/\bA-frames?\b/gi, m => `<span class="nw">${m}</span>`)}</p>
         <dl class="hp-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
 ${NP.options(p) ? `        <h2 class="stay-h" id="stay">${NP.words(NP.options(p).length)} ways to stay</h2>
         <div id="hpOptions">${NP.optionsHtml(p, '/#plan')}</div>
