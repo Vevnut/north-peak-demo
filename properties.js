@@ -126,8 +126,8 @@ window.NP_PROPERTIES = [
     name: "Forest A-Frame",
     status: "text",
     bedrooms: 5, baths: 4, beds: 9, sleeps: 13, sqft: 4000,
-    summary: "Our largest home, tucked into the trees: soaring 30-foot ceilings and walls of glass, plus a sauna, a game room with a pool table and bar, and a movie room. Made for big family trips and friends' weekends.",
-    features: ["Sauna", "Game room", "Movie room", "Fire pit", "Large deck", "Kids play area", "Dedicated workspace", "4,000 sq ft"],
+    summary: "Our largest home, tucked into the trees: soaring 30-foot ceilings and walls of glass, plus a sauna, a game room with a pool table and bar, and a movie room. Made for big family trips and friends’ weekends.",
+    features: ["Sauna", "Game room", "Movie room", "Fire pit", "Large deck", "Kids play area", "Dedicated workspace"],
     rating: { score: "5.0", count: 3, url: "https://www.airbnb.com/rooms/1814925543407287670#reviews" },
     // two Airbnb listings for this home ("Modern Mountain Retreat"): the whole A-frame (rooms/1814925543407287670)
     // and a 3-bedroom stay (rooms/1826489242812961229). Booked by text until each has a Lodgify checkout link.
