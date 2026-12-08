@@ -168,12 +168,12 @@ section{padding:150px 0}
 .panels{display:grid}
 .panel{grid-area:1/1;display:grid;grid-template-columns:1.25fr 1fr;gap:56px;align-items:start;opacity:0;visibility:hidden;transform:translate3d(0,16px,0);transition:opacity .7s var(--ease),transform .8s var(--ease),visibility 0s linear .8s}
 .panel.active{opacity:1;visibility:visible;transform:none;transition-delay:.15s,.15s,0s}
-/* photos stay in view beside the longer text column; option cards stay compact (full wording is on each home's page) */
+/* photos stay in view beside the longer text column; option cards stay compact (short wording, smaller type) */
 .panel > .gal{position:sticky;top:110px}
 .panel .stay-opts{gap:10px;margin:20px 0 4px}
 .panel .stay-opt{padding:14px 18px 16px;gap:4px}
 .panel .stay-opt-name{font-size:1.2rem}
-.panel .stay-opt p{display:none}
+.panel .stay-opt p{font-size:.82rem;line-height:1.5;margin:4px 0 2px}
 .panel .stay-opt-meta{font-size:.66rem;letter-spacing:.08em;line-height:1.6}
 .panel .stay-opt .btn{margin-top:8px;padding:.7rem 1.1rem;font-size:.66rem;letter-spacing:.1em;white-space:nowrap}
 .panel .specs{margin:22px 0 28px}
