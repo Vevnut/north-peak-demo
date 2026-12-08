@@ -53,7 +53,7 @@ export function buildPages() {
       ['Bedrooms', NP.span(p, 'bedrooms')],
       p.beds && !NP.options(p) && ['Beds', p.beds],
       ['Baths', NP.span(p, 'baths')],
-      p.sqft && ['Size', p.sqft.toLocaleString('en-US') + ' sq ft'],
+      p.sqft && ['Sq ft', p.sqft.toLocaleString('en-US')],
     ].filter(Boolean);
 
     const schema = {

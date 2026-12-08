@@ -52,7 +52,7 @@ panel, the footer list and the photo gallery from it, and `scripts/build-homes.m
    Airbnb/Lodgify listing) gets an `options` list instead of `booking`: each option has its own size, short text,
    button label and `booking` link. The home page and homepage show the options side by side with a button each,
    and the date search lists every option that has a link. An option without a link yet falls back to Text to Book /
-   Contact Us. The Mountain View A-Frame works this way; its 3-bedroom option is waiting for its Lodgify checkout link.
+   Contact Us. Both A-frames work this way: Mountain View's 3-bedroom option and both Forest options are waiting for their Lodgify checkout links.
 5. Push to a branch, open the Vercel preview, and check the home both normally and with `?as=live` added to the address.
 
 ### Approvals
