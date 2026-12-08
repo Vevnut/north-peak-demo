@@ -154,7 +154,6 @@ ${themeScript}
 </style>
 </head>
 <body class="hp">
-<div class="demo-tag" role="note">Design concept · not the official site</div>
 <header class="nav solid">
   <div class="wrap">
     <a href="/" class="logo" aria-label="North Peak Stays home"><img class="logo-emblem" src="/img/logo-emblem.png" alt="" width="295" height="256"><img class="logo-word" src="/img/logo-wordmark.png" alt="North Peak, New Hampshire" width="616" height="142"></a>
@@ -216,7 +215,6 @@ ${others.map(o => `        <li><a href="${NP.pageUrl(o)}"><div class="hp-cover">
 (function(){
   /* the button and badge follow the same approval rules as the homepage (site.js) */
   var NP = window.NP, p = NP.HOMES.filter(function(h){ return NP.slug(h) === ${JSON.stringify(slug)}; })[0];
-  if (NP.liveHost){ var t = document.querySelector('.demo-tag'); if (t) t.remove(); }
   var q = location.search;
   if (q) document.querySelectorAll('a[href^="/"]:not([href^="/img/"])').forEach(function(a){ var h = a.getAttribute('href'), i = h.indexOf('#'); a.setAttribute('href', i < 0 ? h + q : h.slice(0, i) + q + h.slice(i)); });
   if (!p) return;
@@ -305,7 +303,6 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}${canonica
   privacy = pre + `<script>
 (function(){
   var NP = window.NP;
-  if (NP.liveHost){ var t = document.querySelector('.demo-tag'); if (t) t.remove(); }
   var q = location.search;
   if (q) document.querySelectorAll('a[href^="/"]:not([href^="/img/"])').forEach(function(a){ var h = a.getAttribute('href'), i = h.indexOf('#'); a.setAttribute('href', i < 0 ? h + q : h.slice(0, i) + q + h.slice(i)); });
 })();

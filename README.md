@@ -1,7 +1,7 @@
 # North Peak Stays: homepage design concept
 
 A static, single-page redesign of [staynorthpeak.com](https://staynorthpeak.com), built as a demo for the property owner.
-Live preview: https://north-peak-demo.vercel.app (labeled as a concept and hidden from search engines).
+Live preview: https://north-peak-demo.vercel.app (hidden from search engines until the real domain points here).
 
 ## How it deploys
 
