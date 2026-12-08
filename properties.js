@@ -225,7 +225,7 @@ window.NP_PROPERTIES = [
     opening: { label: "Opening December 2026", approved: false },
     bedrooms: 2, baths: 2, sqft: 1200,
     summary: "A warm, wood-lined cabin for couples or a small family, with its own hot tub and a fire pit for long mountain evenings.",
-    features: ["Private hot tub", "Fire pit", "Outdoor living space", "1,200 sq ft"],
+    features: ["Private hot tub", "Fire pit", "Outdoor living space"],
     textAboutDates: true,
     photos: { kind: "rendering", files: [
       "img/homes/cozy-1.jpg",
@@ -242,7 +242,7 @@ window.NP_PROPERTIES = [
     opening: { label: "Opening December 2026", approved: false },
     bedrooms: 2, baths: 1, sqft: 800,
     summary: "A striking half A-frame with big glass and a small footprint: an easy, romantic escape with a hot tub just outside the door.",
-    features: ["Private hot tub", "Fire pit", "Outdoor living space", "800 sq ft"],
+    features: ["Private hot tub", "Fire pit", "Outdoor living space"],
     textAboutDates: true,
     photos: { kind: "rendering", files: [
       "img/homes/half-1.jpg",
