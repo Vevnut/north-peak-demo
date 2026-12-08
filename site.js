@@ -92,7 +92,7 @@ window.NP = (function(){
     if (!o) return '';
     return '<ul class="stay-opts">' + o.map(function(x){
       var a = action(p, plan, x);
-      return '<li class="stay-opt"><strong class="stay-opt-name">' + esc(x.name) + '</strong><span class="stay-opt-meta">' + esc(meta(x)) + '</span>' +
+      return '<li class="stay-opt"><strong class="stay-opt-name">' + esc(x.name) + '</strong><span class="stay-opt-meta">' + meta(x).split(' · ').map(function(s){ return '<span class="nw">' + esc(s) + '</span>'; }).join(' · ') + '</span>' +
         (x.text ? '<p>' + keep(x.text) + '</p>' : '') +
         (a ? '<a class="btn ' + (a.online ? 'btn-gold' : 'btn-line') + '" href="' + esc(a.href) + '">' + esc(a.online ? x.book || 'Book Now' : a.label) + '</a>' : '') + '</li>';
     }).join('') + '</ul>';
