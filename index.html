@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="North Peak Stays">
 <meta property="og:title" content="North Peak Stays | A-Frame Vacation Homes in Campton, NH">
 <meta property="og:description" content="Modern A-frame and barn cabin vacation homes in New Hampshire's White Mountains, with private hot tubs, fire pits and mountain views.">
-<meta property="og:image" content="https://www.staynorthpeak.com/img/site/hero-1600.jpg">
+<meta property="og:image" content="https://www.staynorthpeak.com/img/site/hero-forest-1600.jpg">
 <meta property="og:image:width" content="1600">
 <meta property="og:image:height" content="1199">
 <meta property="og:image:alt" content="The Mountain View A-Frame glowing at dusk">
@@ -24,7 +24,7 @@
   "name": "North Peak Stays",
   "description": "Modern A-frame and barn cabin vacation homes in Campton, New Hampshire, in the White Mountains.",
   "url": "https://www.staynorthpeak.com/",
-  "image": "https://www.staynorthpeak.com/img/site/hero-1600.jpg",
+  "image": "https://www.staynorthpeak.com/img/site/hero-forest-1600.jpg",
   "address": {
     "@type": "PostalAddress",
     "streetAddress": "151 Pinnacle Road",
@@ -142,7 +142,7 @@ section{padding:150px 0}
 /* whole photo shown (contain) over a blurred copy that fills the rest of the banner */
 .hero .px-layer img{position:absolute}
 .hero-blur{inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.15);transform:scale(1.15)}
-.hero .hero-img{left:50%;top:calc(50% + 42px);translate:-50% -50%;width:min(100cqw,calc((100cqh - 84px) * 1.335));height:auto;aspect-ratio:2200/1648;
+.hero .hero-img{left:50%;top:calc(50% + 42px);translate:-50% -50%;width:min(100cqw,calc((100cqh - 84px) * 1.502));height:auto;aspect-ratio:2400/1598;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
 .js .hero .hero-img{animation:settle 2.6s var(--ease) both}
@@ -253,6 +253,10 @@ section{padding:150px 0}
 }
 .panel h3{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,3.4vw,3rem);line-height:1.02;color:var(--heading)}
 .meta{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold-ink);margin:14px 0 18px}
+.rating{display:flex;width:max-content;align-items:baseline;gap:5px;margin:-6px 0 18px;font-weight:600;font-size:.95rem;color:var(--heading);text-decoration:none}
+.rating .star{color:var(--gold)}
+.rating span:last-child{font-weight:400;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(127,127,127,.45);text-underline-offset:3px}
+.rating:hover span:last-child{color:var(--gold-ink)}
 .panel p{color:var(--muted)}
 .specs{list-style:none;margin:26px 0 34px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .specs li{padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}
@@ -519,7 +523,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 <main id="top">
   <!-- HERO -->
   <section class="hero px" data-px="0.25" aria-label="Welcome">
-    <div class="px-layer"><img class="hero-blur" src="img/site/hero-400.jpg" alt="" aria-hidden="true"><img class="hero-img" src="img/site/hero-1600.jpg" srcset="img/site/hero-1000.jpg 1000w, img/site/hero-1600.jpg 1600w, img/site/hero-2392.jpg 2392w" sizes="100vw" width="2392" height="1792" alt="North Peak A-frame glowing at dusk" fetchpriority="high"></div>
+    <div class="px-layer"><img class="hero-blur" src="img/site/hero-forest-400.jpg" alt="" aria-hidden="true"><img class="hero-img" src="img/site/hero-forest-1600.jpg" srcset="img/site/hero-forest-1000.jpg 1000w, img/site/hero-forest-1600.jpg 1600w, img/site/hero-forest-2400.jpg 2400w" sizes="100vw" width="2400" height="1598" alt="The Forest A-Frame glowing at dusk among the trees" fetchpriority="high"></div>
     <div class="hero-inner">
       <div class="eyebrow" style="--i:0">Campton, New Hampshire</div>
       <h1 style="--i:1">Modern mountain homes in the heart of the White Mountains</h1>
@@ -640,7 +644,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       <div class="reviews-head" data-stagger>
         <div class="stars rv" aria-label="5 out of 5 stars">★★★★★</div>
         <h2 class="display rv">What our guests say</h2>
-        <p class="reviews-src rv">Five-star reviews from Airbnb guests · <a href="https://www.airbnb.com/rooms/1672532385819398613#reviews" target="_blank" rel="noopener">Read them all on Airbnb</a></p>
+        <p class="reviews-src rv"><span id="reviewsTotal">Five-star reviews from Airbnb guests</span> · <a href="https://www.airbnb.com/rooms/1672532385819398613#reviews" target="_blank" rel="noopener">Read them all on Airbnb</a></p>
       </div>
       <!-- real 5-star Airbnb reviews, from the screenshots on the owner's current site; "…" marks a shortened review -->
       <div class="quotes" data-stagger>
@@ -807,7 +811,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       '<div class="gal" data-gallery="' + esc(p.id) + '"><button class="pm gal-open" type="button" data-i="0" aria-label="Open the ' + esc(p.name) + (rend ? ' gallery' : ' photo gallery') + '">' +
       '<img src="' + esc(sized(ph.files[0], 1600)) + '" alt="' + esc(ph.coverAlt || p.name + (rend ? ' rendering' : '')) + '" loading="lazy">' + badge(p, act) +
       '<span class="gal-count"></span></button><div class="thumbs"></div></div>' +
-      '<div><h3>' + esc(p.name).replace(/-/g, '&#8209;') + '</h3><div class="meta">' + esc(meta(p)) + '</div><p>' + esc(p.summary) + '</p>' + NP.optionsHtml(p) +
+      '<div><h3>' + esc(p.name).replace(/-/g, '&#8209;') + '</h3><div class="meta">' + esc(meta(p)) + '</div>' + NP.ratingHtml(p) + '<p>' + esc(p.summary) + '</p>' + NP.optionsHtml(p) +
       '<ul class="specs">' + (p.features || []).map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' +
       (btns ? '<div class="actions">' + btns + '</div>' : '') + NP.waitlistHtml(p) + '</div></div>';
   }
@@ -829,6 +833,13 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       open && soon ? words(open) + (open === 1 ? ' home' : ' homes') + ' open now, with ' + words(soon).toLowerCase() + ' more opening on the mountain soon.'
       : open ? words(open) + (open === 1 ? ' home' : ' homes') + ' open now.'
       : words(soon) + (soon === 1 ? ' home' : ' homes') + ' opening on the mountain soon.';
+  })();
+
+  /* reviews heading: the homes' combined Airbnb rating (properties.js) */
+  (function(){
+    var n = 0, top = true;
+    HOMES.forEach(function(p){ if (p.rating && p.rating.count){ n += p.rating.count; if (p.rating.score !== '5.0') top = false; } });
+    if (n && top) document.getElementById('reviewsTotal').textContent = '5.0 from ' + n + ' Airbnb reviews';
   })();
 
   /* ---------- contact form and waitlist (sending rules in site.js) ---------- */

@@ -111,7 +111,7 @@ section{padding:150px 0}
 /* whole photo shown (contain) over a blurred copy that fills the rest of the banner */
 .hero .px-layer img{position:absolute}
 .hero-blur{inset:0;width:100%;height:100%;object-fit:cover;filter:blur(30px) brightness(.5) saturate(1.15);transform:scale(1.15)}
-.hero .hero-img{left:50%;top:calc(50% + 42px);translate:-50% -50%;width:min(100cqw,calc((100cqh - 84px) * 1.335));height:auto;aspect-ratio:2200/1648;
+.hero .hero-img{left:50%;top:calc(50% + 42px);translate:-50% -50%;width:min(100cqw,calc((100cqh - 84px) * 1.502));height:auto;aspect-ratio:2400/1598;
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);
   -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
 .js .hero .hero-img{animation:settle 2.6s var(--ease) both}
@@ -222,6 +222,10 @@ section{padding:150px 0}
 }
 .panel h3{font-family:var(--serif);font-weight:500;font-size:clamp(2.2rem,3.4vw,3rem);line-height:1.02;color:var(--heading)}
 .meta{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold-ink);margin:14px 0 18px}
+.rating{display:flex;width:max-content;align-items:baseline;gap:5px;margin:-6px 0 18px;font-weight:600;font-size:.95rem;color:var(--heading);text-decoration:none}
+.rating .star{color:var(--gold)}
+.rating span:last-child{font-weight:400;color:var(--muted);text-decoration:underline;text-decoration-color:rgba(127,127,127,.45);text-underline-offset:3px}
+.rating:hover span:last-child{color:var(--gold-ink)}
 .panel p{color:var(--muted)}
 .specs{list-style:none;margin:26px 0 34px;display:grid;grid-template-columns:1fr 1fr;column-gap:28px}
 .specs li{padding:11px 0;border-top:1px solid var(--line);font-size:.92rem}

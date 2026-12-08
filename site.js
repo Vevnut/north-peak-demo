@@ -105,6 +105,12 @@ window.NP = (function(){
     if (p.sqft) m.push(p.sqft.toLocaleString('en-US') + ' sq ft');
     return m.join(' · ');
   }
+  // the home's Airbnb rating (properties.js "rating"), linked to its reviews
+  function ratingHtml(p){
+    var r = p.rating;
+    if (!r || !r.score || !r.count) return '';
+    return '<a class="rating" href="' + esc(r.url) + '" target="_blank" rel="noopener"><span class="star" aria-hidden="true">★</span> ' + esc(r.score) + ' <span>· ' + plural(r.count, 'Airbnb review') + '</span></a>';
+  }
   /* ---------- local guide (guide.js) ---------- */
   // categories marked hidden (out of season) are left off the homepage and get no page
   var GUIDE = (window.NP_GUIDE || []).filter(function(c){ return !c.hidden; });
@@ -210,6 +216,6 @@ window.NP = (function(){
   }
   return { SITE: SITE, HOMES: HOMES, liveHost: liveHost, LIVE: LIVE, ok: ok, TEXT: TEXT, textOk: textOk,
     esc: esc, sized: sized, plural: plural, words: words, isOpen: isOpen, slug: slug, pageUrl: pageUrl,
-    action: action, badge: badge, meta: meta, options: options, span: span, optionsHtml: optionsHtml, formsShow: formsShow, waitlistHtml: waitlistHtml, wireForm: wireForm, openLightbox: openLightbox,
+    action: action, badge: badge, meta: meta, options: options, span: span, optionsHtml: optionsHtml, ratingHtml: ratingHtml, formsShow: formsShow, waitlistHtml: waitlistHtml, wireForm: wireForm, openLightbox: openLightbox,
     GUIDE: GUIDE, guideUrl: guideUrl, spotHtml: spotHtml, creditHtml: creditHtml };
 })();

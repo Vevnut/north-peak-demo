@@ -16,6 +16,10 @@
  *   the date search lists each option that has a link. The first option is the main one. A home
  *   with options keeps its own bedrooms/baths/beds/sleeps as the largest option.
  *
+ * rating (optional)
+ *   The home's Airbnb rating, shown with a link to its reviews. Copy score and count from the listing
+ *   and update them now and then (last checked December 2026).
+ *
  * approved
  *   Booking links, the texting number and opening dates show on the launched site only when
  *   approved is true (the owner has confirmed them). Previews show them either way so the
@@ -45,6 +49,7 @@ window.NP_PROPERTIES = [
     bedrooms: 5, baths: 4, beds: 9, sleeps: 13, sqft: null,
     summary: "A stunning A-frame with soaring 30-foot ceilings and dramatic floor-to-ceiling windows. Take in the mountain views, soak in the private hot tub, and unwind on the deck under the stars. Perfect for groups and families.",
     features: ["Private hot tub", "Mountain views", "Fire pit", "BBQ grill", "Pets welcome", "Dedicated workspace", "Full kitchen"],
+    rating: { score: "5.0", count: 46, url: "https://www.airbnb.com/rooms/1672532385819398613#reviews" },
     // two Airbnb listings for this home: the whole A-frame (rooms/1672532385819398613) and a
     // 3-bedroom stay (rooms/1759753749556594264). Each needs its own Lodgify checkout link.
     options: [
@@ -123,6 +128,7 @@ window.NP_PROPERTIES = [
     bedrooms: 5, baths: 4, beds: 9, sleeps: 13, sqft: 4000,
     summary: "Our largest home, tucked into the trees: soaring 30-foot ceilings and walls of glass, plus a sauna, a game room with a pool table and bar, and a movie room. Made for big family trips and friends' weekends.",
     features: ["Sauna", "Game room", "Movie room", "Fire pit", "Large deck", "Kids play area", "Dedicated workspace", "4,000 sq ft"],
+    rating: { score: "5.0", count: 3, url: "https://www.airbnb.com/rooms/1814925543407287670#reviews" },
     // two Airbnb listings for this home ("Modern Mountain Retreat"): the whole A-frame (rooms/1814925543407287670)
     // and a 3-bedroom stay (rooms/1826489242812961229). Booked by text until each has a Lodgify checkout link.
     options: [

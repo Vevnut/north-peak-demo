@@ -90,6 +90,12 @@ All photos are served from this site; none load from Lodgify. Home photos live i
 copy of the same name in `img/homes/thumbs/` for grids and thumbnail rows (`check-properties` fails if one is
 missing). Keep photos about 1600px wide.
 
+### Ratings
+
+A home with a `rating` in `properties.js` (score, count and its Airbnb reviews link) shows it under its name on the
+homepage and its own page, and the Reviews heading adds the counts up. Copy the numbers from the Airbnb listing now
+and then; they don't update themselves.
+
 ### Contact form and waitlist
 
 The homepage has a contact form ("Send us a message"), and each upcoming home has an "Email me when it opens"
