@@ -507,6 +507,8 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .panel > :last-child > *{order:3}
   .panel > :last-child > h3,.panel > :last-child > .meta,.panel > :last-child > .rating{order:1}
   .panel > :last-child > .stay-opts{order:2;margin:0 0 22px}
+  /* phones: both booking boxes fit on screen with the photos; full wording stays on each home's page */
+  @media (max-width:680px){.panel{gap:22px}.panel .meta{margin:10px 0 12px}.panel .stay-opts{gap:8px}.panel .stay-opt{padding:10px 16px 12px}.panel .stay-opt p{display:none}}
   .amen .ri{aspect-ratio:16/11}
   .amen-copy{padding-top:0}
   .quotes{grid-template-columns:1fr;gap:44px;max-width:640px}
