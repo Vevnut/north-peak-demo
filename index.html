@@ -930,6 +930,24 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     });
   })();
 
+  // with no date search, Book Now centers the open home's booking buttons instead of the top of Our Homes
+  var bookingForm = document.getElementById('booking');   // removed when nothing books online
+  if (!bookingForm || bookingForm.hidden) document.querySelectorAll('[data-book]').forEach(function(btn){
+    btn.addEventListener('click', function(e){
+      var p = document.querySelector('.panel.active');
+      var t = p && (p.querySelector('.stay-opts') || p.querySelector('.actions'));
+      if (!t) return;   // keeps the plain #homes link
+      e.preventDefault();
+      requestAnimationFrame(function(){   // after the mobile menu has closed
+        // frame the home's name down to its booking buttons, centered below the 84px top bar when it fits
+        // offsetTop ignores the reveal's slide-in transform, which is still running when this is clicked from the hero
+        var at = function(el){ for (var y = 0; el; el = el.offsetParent) y += el.offsetTop; return y; };
+        var top = at(p.querySelector('h3')), span = at(t) + t.offsetHeight - top, room = innerHeight - 84;
+        window.scrollTo({ top: top - 84 - Math.max(0, (room - span) / 2), behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+  });
+
   /* staggered reveals: each .rv gets its index inside its group */
   document.querySelectorAll('[data-stagger]').forEach(function(g){
     g.querySelectorAll('.rv').forEach(function(el,i){ el.style.setProperty('--d', i); });

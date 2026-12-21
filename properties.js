@@ -29,7 +29,7 @@ window.NP_SITE = {
   // Hostnames of the launched site, e.g. the owner's domain. Empty until launch day.
   liveHosts: ["www.staynorthpeak.com", "staynorthpeak.com"],
   // Number guests text to book or ask about dates.
-  text: { number: "+16178160401", approved: false },
+  text: { number: "+16178160401", approved: true },
   // Where the contact form and the "notify me" waitlist send entries: the endpoint of a form
   // service (for example Formspree) set up with the owner's email. Empty = previews show the
   // forms but don't send; the launched site hides them until an endpoint is set and approved.
