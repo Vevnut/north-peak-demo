@@ -502,6 +502,11 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .intro .wrap,.panel,.amen .wrap,.build .wrap,.plan .wrap{grid-template-columns:1fr;gap:48px}
   .panel{align-content:start}
   .panel > .gal{position:static}
+  /* stacked: booking boxes right under the name and rating, description after them */
+  .panel > :last-child{display:flex;flex-direction:column}
+  .panel > :last-child > *{order:3}
+  .panel > :last-child > h3,.panel > :last-child > .meta,.panel > :last-child > .rating{order:1}
+  .panel > :last-child > .stay-opts{order:2;margin:0 0 22px}
   .amen .ri{aspect-ratio:16/11}
   .amen-copy{padding-top:0}
   .quotes{grid-template-columns:1fr;gap:44px;max-width:640px}
