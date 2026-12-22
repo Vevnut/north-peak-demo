@@ -44,15 +44,15 @@ panel, the footer list and the photo gallery from it, and `scripts/build-homes.m
 3. Set its `status`:
    - `"upcoming"`: shows "Coming soon" (or `opening.label` once `opening.approved` is `true`). Never shows a booking button.
    - `"text"`: open, booked by text message.
-   - `"bookable"`: open, booked online. Needs `booking.url`, copied from the owner's Lodgify account.
+   - `"bookable"`: open, booked online. Needs `booking.url`, the home's Airbnb listing address (`https://www.airbnb.com/rooms/...`).
    - `"hidden"`: kept in the file but not shown.
 4. Run `node scripts/build-homes.mjs`, then `node scripts/check-properties.mjs`, and fix anything it reports.
    Renaming a home changes its page address; add a redirect from the old one in `vercel.json`.
    A home booked more than one way (for example the whole home or a smaller 3-bedroom stay, each its own
-   Airbnb/Lodgify listing) gets an `options` list instead of `booking`: each option has its own size, short text,
-   button label and `booking` link. The home page and homepage show the options side by side with a button each,
+   Airbnb listing) gets an `options` list instead of `booking`: each option has its own size, short text
+   and `booking` link. The home page and homepage show the options side by side with a button each,
    and the date search lists every option that has a link. An option without a link yet falls back to Text to Book /
-   Contact Us. Both A-frames work this way: Mountain View's 3-bedroom option and both Forest options are waiting for their Lodgify checkout links.
+   Contact Us. Both A-frames work this way. The owner's two listings per house are linked on Airbnb, so booking one blocks the other.
 5. Push to a branch, open the Vercel preview, and check the home both normally and with `?as=live` added to the address.
 
 ### Approvals
@@ -67,7 +67,7 @@ stays complete; adding `?as=live` to a preview address shows exactly what the la
 ### Date search
 
 The Check-in / Check-out / Guests bar under the hero sends the chosen dates and guest count to a bookable home's
-`booking.url` (as `arrival`, `departure` and `adults`, which Lodgify's checkout fills in). It uses only `"bookable"` homes
+`booking.url` (as `check_in`, `check_out` and `adults`, which the Airbnb listing fills in). It uses only `"bookable"` homes
 whose link may show (approved, or any on previews), caps guests at that home's `sleeps`, and is hidden when there are none.
 With two or more such homes it adds a Home picker automatically.
 
@@ -107,7 +107,7 @@ owner has tested it. A hidden field catches simple spam bots.
 ### Privacy policy
 
 `/privacy` is built by `scripts/build-homes.mjs` (its text is in that script). It describes exactly what the site
-does today: the contact form, the waitlist, Lodgify checkout, Vercel hosting, and Google fonts and maps. If you add
+does today: the contact form, the waitlist, Airbnb booking, Vercel hosting, and Google fonts and maps. If you add
 analytics, a newsletter or anything else that collects data, update it, then the date in `NP_SITE.privacy`.
 The owner should read it before launch; set `NP_SITE.privacy.approved` to `true` once they have.
 

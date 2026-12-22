@@ -238,7 +238,7 @@ section{padding:150px 0}
 .booking[hidden]{display:none}
 .booking.flash{animation:bookflash 1.6s var(--ease)}
 @keyframes bookflash{0%,100%{box-shadow:0 30px 60px rgba(8,20,31,.18)}25%{box-shadow:0 0 0 3px var(--gold,#c9a45c),0 30px 60px rgba(8,20,31,.18)}}
-.booking.multi{grid-template-columns:1.2fr 1fr 1fr .7fr auto}
+.booking.multi label:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
 
 /* ---------- intro ---------- */
 .intro{padding-top:130px}
@@ -542,12 +542,11 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .hero .hero-img{top:84px;translate:-50% 0;width:100%}
   .hero-tag{right:auto;left:14px;top:calc(84px + 75vw - 44px);font-size:.58rem;padding:.42rem .8rem}
   .hero-inner{padding:calc(84px + 75vw + 22px) 20px 96px}
-  .booking{grid-template-columns:1fr 1fr;margin:-40px 16px 0}
+  .booking{grid-template-columns:repeat(2,minmax(0,1fr));margin:-40px 16px 0}
   .booking label{padding:14px 16px}
   .booking label:nth-child(2){border-right:0}
   .booking label:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
   .booking .btn{grid-column:1/-1;padding:18px}
-  .booking.multi label:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
   .booking.multi label:nth-child(2){border-right:1px solid var(--line)}
   .booking.multi label:nth-child(3){grid-column:auto;border-top:0;border-right:0}
   .booking.multi label:nth-child(4){grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
@@ -656,7 +655,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
         <p>A stunning <span class="nw">A-frame</span> with soaring 30-foot ceilings and dramatic floor-to-ceiling windows. Take in the mountain views, soak in the private hot tub, and unwind on the deck under the stars. Perfect for groups and families.</p>
         <dl class="hp-facts"><div><dt>Sleeps</dt><dd>Up to 13</dd></div><div><dt>Bedrooms</dt><dd>3 or 5</dd></div><div><dt>Baths</dt><dd>3 or 4</dd></div></dl>
         <h2 class="stay-h" id="stay">Two ways to stay</h2>
-        <div id="hpOptions"><ul class="stay-opts"><li class="stay-opt"><strong class="stay-opt-name">Whole home</strong><span class="stay-opt-meta"><span class="nw">Sleeps 13</span> · <span class="nw">5 bedrooms</span> · <span class="nw">9 beds</span> · <span class="nw">4 baths</span></span><p>All five bedrooms, including the kids’ room with bunk beds, and four full bathrooms. Made for big groups and families.</p><a class="btn btn-gold" href="https://checkout.lodgify.com/en/northpeakstay/807795/reservation?currency=USD">Book the whole home</a></li><li class="stay-opt"><strong class="stay-opt-name">3-bedroom stay</strong><span class="stay-opt-meta"><span class="nw">Sleeps 6</span> · <span class="nw">3 bedrooms</span> · <span class="nw">3 beds</span> · <span class="nw">3 baths</span></span><p>Three queen bedrooms and three full bathrooms, for up to six guests. The same <span class="nw">A-frame</span>, hot tub and views for a smaller group.</p><a class="btn btn-line" href="sms:+16178160401">Text to Book</a></li></ul></div>
+        <div id="hpOptions"><ul class="stay-opts"><li class="stay-opt"><strong class="stay-opt-name">Whole home</strong><span class="stay-opt-meta"><span class="nw">Sleeps 13</span> · <span class="nw">5 bedrooms</span> · <span class="nw">9 beds</span> · <span class="nw">4 baths</span></span><p>All five bedrooms, including the kids’ room with bunk beds, and four full bathrooms. Made for big groups and families.</p><a class="btn btn-gold" href="https://www.airbnb.com/rooms/1672532385819398613" aria-label="Book on Airbnb: Whole home, Mountain View A-Frame">Book on Airbnb</a></li><li class="stay-opt"><strong class="stay-opt-name">3-bedroom stay</strong><span class="stay-opt-meta"><span class="nw">Sleeps 6</span> · <span class="nw">3 bedrooms</span> · <span class="nw">3 beds</span> · <span class="nw">3 baths</span></span><p>Three queen bedrooms and three full bathrooms, for up to six guests. The same <span class="nw">A-frame</span>, hot tub and views for a smaller group.</p><a class="btn btn-gold" href="https://www.airbnb.com/rooms/1759753749556594264" aria-label="Book on Airbnb: 3-bedroom stay, Mountain View A-Frame">Book on Airbnb</a></li></ul></div>
         <ul class="specs"><li>Private hot tub</li><li>Mountain views</li><li>Fire pit</li><li>BBQ grill</li><li>Pets welcome</li><li>Dedicated workspace</li><li>Full kitchen</li></ul>
         <div class="actions" id="hpActions"></div>
       </div>
@@ -727,7 +726,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   document.getElementById('hpBadge').innerHTML = NP.badge(p, act);
   var opts = document.getElementById('hpOptions');
   if (opts) opts.innerHTML = NP.optionsHtml(p, '/' + q + (NP.formsShow ? '#ask' : '#plan'));   // each option has its own button
-  document.getElementById('hpActions').innerHTML = opts ? '' : act ? '<a class="' + (act.primary ? 'btn btn-gold' : 'link') + '" href="' + NP.esc(act.href) + '">' + act.label + '</a>' : '';
+  document.getElementById('hpActions').innerHTML = opts ? NP.textLink(p) : act ? '<a class="' + (act.primary ? 'btn btn-gold' : 'link') + '" href="' + NP.esc(act.href) + '">' + act.label + '</a>' : '';
   document.getElementById('hpActions').insertAdjacentHTML('afterend', NP.waitlistHtml(p));
   document.querySelectorAll('[data-form]').forEach(NP.wireForm);
   var links = [].slice.call(document.querySelectorAll('.hp-photos a'));

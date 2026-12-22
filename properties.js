@@ -36,9 +36,9 @@ window.NP_SITE = {
   forms: { endpoint: "", approved: false },
   // The privacy policy page (/privacy, built by scripts/build-homes.mjs). The owner should read it
   // before launch; set approved once they have.
-  privacy: { updated: "November 2026", approved: false },
+  privacy: { updated: "December 2026", approved: false },
   // Booking links must point to one of these hosts (checked by scripts/check-properties.mjs).
-  bookingHosts: ["checkout.lodgify.com"]
+  bookingHosts: ["www.airbnb.com"]
 };
 
 window.NP_PROPERTIES = [
@@ -51,15 +51,14 @@ window.NP_PROPERTIES = [
     features: ["Private hot tub", "Mountain views", "Fire pit", "BBQ grill", "Pets welcome", "Dedicated workspace", "Full kitchen"],
     rating: { score: "5.0", count: 46, url: "https://www.airbnb.com/rooms/1672532385819398613#reviews" },
     // two Airbnb listings for this home: the whole A-frame (rooms/1672532385819398613) and a
-    // 3-bedroom stay (rooms/1759753749556594264). Each needs its own Lodgify checkout link.
+    // 3-bedroom stay (rooms/1759753749556594264). Airbnb blocks one when the other is booked.
     options: [
-      { id: "whole", name: "Whole home", book: "Book the whole home", bedrooms: 5, beds: 9, baths: 4, sleeps: 13,
+      { id: "whole", name: "Whole home", bedrooms: 5, beds: 9, baths: 4, sleeps: 13,
         text: "All five bedrooms, including the kids’ room with bunk beds, and four full bathrooms. Made for big groups and families.",
-        booking: { url: "https://checkout.lodgify.com/en/northpeakstay/807795/reservation?currency=USD", approved: false } },
-      { id: "three", name: "3-bedroom stay", book: "Book 3 bedrooms", bedrooms: 3, beds: 3, baths: 3, sleeps: 6,
+        booking: { url: "https://www.airbnb.com/rooms/1672532385819398613", approved: true } },
+      { id: "three", name: "3-bedroom stay", bedrooms: 3, beds: 3, baths: 3, sleeps: 6,
         text: "Three queen bedrooms and three full bathrooms, for up to six guests. The same A-frame, hot tub and views for a smaller group.",
-        // Lodgify checkout link for the 3-bedroom listing: not set up yet (until then it falls back to Text to Book / Contact Us)
-        booking: { url: "", approved: false } }
+        booking: { url: "https://www.airbnb.com/rooms/1759753749556594264", approved: true } }
     ],
     photos: {
       kind: "photo",
@@ -124,20 +123,20 @@ window.NP_PROPERTIES = [
   {
     id: "forest",
     name: "Forest A-Frame",
-    status: "text",
+    status: "bookable",
     bedrooms: 5, baths: 4, beds: 9, sleeps: 13, sqft: 4000,
     summary: "Our largest home, tucked into the trees: soaring 30-foot ceilings and walls of glass, plus a sauna, a game room with a pool table and bar, and a movie room. Made for big family trips and friends’ weekends.",
     features: ["Sauna", "Game room", "Movie room", "Fire pit", "Large deck", "Kids play area", "Dedicated workspace"],
     rating: { score: "5.0", count: 3, url: "https://www.airbnb.com/rooms/1814925543407287670#reviews" },
     // two Airbnb listings for this home ("Modern Mountain Retreat"): the whole A-frame (rooms/1814925543407287670)
-    // and a 3-bedroom stay (rooms/1826489242812961229). Booked by text until each has a Lodgify checkout link.
+    // and a 3-bedroom stay (rooms/1826489242812961229). Airbnb blocks one when the other is booked.
     options: [
-      { id: "whole", name: "Whole home", book: "Book the whole home", bedrooms: 5, beds: 9, baths: 4, sleeps: 13,
+      { id: "whole", name: "Whole home", bedrooms: 5, beds: 9, baths: 4, sleeps: 13,
         text: "All five bedrooms, including the kids’ room with bunk beds, and four full bathrooms. Made for big groups and families.",
-        booking: { url: "", approved: false } },
-      { id: "three", name: "3-bedroom stay", book: "Book 3 bedrooms", bedrooms: 3, beds: 3, baths: 3, sleeps: 6,
+        booking: { url: "https://www.airbnb.com/rooms/1814925543407287670", approved: true } },
+      { id: "three", name: "3-bedroom stay", bedrooms: 3, beds: 3, baths: 3, sleeps: 6,
         text: "Three queen bedrooms and three full bathrooms, for up to six guests. The same A-frame for a smaller group.",
-        booking: { url: "", approved: false } }
+        booking: { url: "https://www.airbnb.com/rooms/1826489242812961229", approved: true } }
     ],
     photos: {
       kind: "photo",

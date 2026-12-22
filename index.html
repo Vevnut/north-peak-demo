@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>North Peak Stays | A-Frame Vacation Homes in Campton, NH</title>
-<meta name="description" content="Modern A-frame and barn cabin vacation homes in Campton, NH, in the White Mountains, with private hot tubs, fire pits and mountain views. Book direct.">
+<meta name="description" content="Modern A-frame and barn cabin vacation homes in Campton, NH, in the White Mountains, with private hot tubs, fire pits and mountain views.">
 <!-- the real address: build-homes.mjs copies it into every page and sitemap.xml. vercel.json keeps other addresses (vercel.app, previews) out of search results. -->
 <link rel="canonical" href="https://www.staynorthpeak.com/">
 <meta property="og:url" content="https://www.staynorthpeak.com/">
@@ -170,7 +170,7 @@ section{padding:150px 0}
 .booking[hidden]{display:none}
 .booking.flash{animation:bookflash 1.6s var(--ease)}
 @keyframes bookflash{0%,100%{box-shadow:0 30px 60px rgba(8,20,31,.18)}25%{box-shadow:0 0 0 3px var(--gold,#c9a45c),0 30px 60px rgba(8,20,31,.18)}}
-.booking.multi{grid-template-columns:1.2fr 1fr 1fr .7fr auto}
+.booking.multi label:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
 
 /* ---------- intro ---------- */
 .intro{padding-top:130px}
@@ -474,12 +474,11 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .hero .hero-img{top:84px;translate:-50% 0;width:100%}
   .hero-tag{right:auto;left:14px;top:calc(84px + 75vw - 44px);font-size:.58rem;padding:.42rem .8rem}
   .hero-inner{padding:calc(84px + 75vw + 22px) 20px 96px}
-  .booking{grid-template-columns:1fr 1fr;margin:-40px 16px 0}
+  .booking{grid-template-columns:repeat(2,minmax(0,1fr));margin:-40px 16px 0}
   .booking label{padding:14px 16px}
   .booking label:nth-child(2){border-right:0}
   .booking label:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
   .booking .btn{grid-column:1/-1;padding:18px}
-  .booking.multi label:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
   .booking.multi label:nth-child(2){border-right:1px solid var(--line)}
   .booking.multi label:nth-child(3){grid-column:auto;border-top:0;border-right:0}
   .booking.multi label:nth-child(4){grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
@@ -561,14 +560,14 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     </div>
   </section>
 
-  <!-- date search: built from the bookable homes in properties.js; hands dates and guests to that home's Lodgify checkout -->
+  <!-- date search: built from the bookable homes in properties.js; hands dates and guests to that home's Airbnb listing -->
   <form class="booking" id="booking" aria-label="Check availability" style="--i:5" hidden>
     <label>Check-in <input type="date" name="arrival" id="arrival" required></label>
     <label>Check-out <input type="date" name="departure" id="departure" required></label>
     <label>Guests <select name="adults" id="adults"></select></label>
     <button class="btn btn-gold" type="submit">Check Availability</button>
   </form>
-  <p class="booking-note"><span id="bookingFor"></span>Book direct and save 10% or more.</p>
+  <p class="booking-note"><span id="bookingFor"></span>Book and pay on Airbnb, or <a href="sms:+16178160401">text us</a> to book direct.</p>
 
   <!-- INTRO -->
   <section class="intro" id="about">
@@ -727,11 +726,11 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
         <div class="map rv"><iframe title="Map of North Peak Stays, Campton NH" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=151%20Pinnacle%20Road%2C%20Campton%2C%20NH%2003223&t=p&z=11&output=embed"></iframe></div>
       </div>
       <div class="faq" data-stagger>
-        <details class="rv"><summary>Why book direct instead of Airbnb?</summary><p>Booking on our website saves you 10% or more compared with third-party platforms, and you deal with us directly before and during your stay.</p></details>
+        <details class="rv"><summary>How do I book?</summary><p>Choose a home and we’ll take you to its Airbnb listing, where you book and pay. Prefer to book direct? <a href="sms:+16178160401">Text us</a> with your dates.</p></details>
         <details class="rv"><summary>Are pets allowed?</summary><p>Yes! Pets are welcome, so the whole family can come along.</p></details>
         <details class="rv"><summary>How many guests can stay?</summary><p>The Mountain View A-Frame sleeps up to 13 across 5 bedrooms (4 queen beds, 1 double and 4 singles). The Forest A-Frame also sleeps up to 13 across 5 bedrooms and 4 baths (about 4,000 sq ft), with a sauna, game room and movie room. Both A-frames can also be booked as a smaller 3-bedroom stay for up to 6 guests. Our upcoming homes are 2- and 3-bedroom cabins.</p></details>
-        <details class="rv"><summary>What is the cancellation policy?</summary><p>Cancel 30 days or more before arrival for a 100% refund of prepayments, or 7 days or more before arrival for a 50% refund. Cancellations within 7 days of arrival are non-refundable.</p></details>
-        <details class="rv"><summary>When is payment due? Is there a security deposit?</summary><p>Payment is due in full at the time of reservation. No security deposit is required.</p></details>
+        <details class="rv"><summary>What is the cancellation policy?</summary><p>For Airbnb bookings, the policy shown on the listing applies. For direct bookings, cancel 30 days or more before arrival for a 100% refund of prepayments, or 7 days or more before arrival for a 50% refund. Cancellations within 7 days of arrival are non-refundable.</p></details>
+        <details class="rv"><summary>When is payment due? Is there a security deposit?</summary><p>For Airbnb bookings, Airbnb shows when payment is due before you confirm. For direct bookings, payment is due in full at the time of reservation. No security deposit is required.</p></details>
         <details class="rv"><summary>What amenities are included?</summary><p>Parking, Wi-Fi with a dedicated workspace, a full kitchen, washer, bathtub, air conditioning and heating, a fire pit, and a private hot tub at every home except the Forest A-Frame, which has a sauna instead. Smoke and CO detectors and a fire extinguisher are in every home.</p></details>
       </div>
     </div>
@@ -803,7 +802,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     </div>
     <div class="legal">
       <span>© 2026 North Peak Stays. All rights reserved.</span>
-      <span><a href="/privacy">Privacy policy</a> · Book direct &amp; save 10% or more</span>
+      <span><a href="/privacy">Privacy policy</a></span>
     </div>
   </div>
 </footer>
@@ -832,7 +831,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     var act = action(p), ph = p.photos, rend = ph.kind === 'rendering';
     var details = '<a class="btn btn-line" href="' + esc(NP.pageUrl(p) + location.search) + '">Full Details</a>';
     var main = act ? '<a class="' + (act.primary ? 'btn btn-gold' : 'link') + '" href="' + esc(act.href) + '">' + act.label + '</a>' : '';
-    var btns = NP.options(p) ? details : act && act.primary ? main + details : details + main;   // a home with options has a button per option
+    var btns = NP.options(p) ? details + NP.textLink(p) : act && act.primary ? main + details : details + main;   // a home with options has a button per option
     return '<div class="panel' + (i ? '' : ' active') + '" role="tabpanel" id="p' + i + '" aria-labelledby="t' + i + '">' +
       '<div class="gal" data-gallery="' + esc(p.id) + '"><button class="pm gal-open" type="button" data-i="0" aria-label="Open the ' + esc(p.name) + (rend ? ' gallery' : ' photo gallery') + '">' +
       '<img src="' + esc(sized(ph.files[0], 1600)) + '" alt="' + esc(ph.coverAlt || p.name + (rend ? ' rendering' : '')) + '" loading="lazy">' + badge(p, act) +
@@ -877,7 +876,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     document.querySelectorAll('[data-form]').forEach(NP.wireForm);
   })();
 
-  /* ---------- date search: hands dates and guests to the home's Lodgify checkout ---------- */
+  /* ---------- date search: hands dates and guests to the home's Airbnb listing ---------- */
   (function setupBooking(){
     var f = document.getElementById('booking');
     if (!f) return;
@@ -917,9 +916,9 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     });
     f.addEventListener('submit', function(e){
       e.preventDefault();
-      var u = new URL(home().booking.url);   // keeps the link's own settings, e.g. currency
-      u.searchParams.set('arrival', a.value);
-      u.searchParams.set('departure', d.value);
+      var u = new URL(home().booking.url);
+      u.searchParams.set('check_in', a.value);
+      u.searchParams.set('check_out', d.value);
       u.searchParams.set('adults', g.value);
       location.href = u.toString();
     });

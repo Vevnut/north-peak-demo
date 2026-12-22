@@ -66,7 +66,7 @@ window.NP = (function(){
   function action(p, plan, o){
     plan = plan || (formsShow ? '#ask' : '#plan');
     var bk = (o || (options(p) || [p])[0]).booking;
-    if (p.status === 'bookable' && bk && bk.url && ok(bk)) return { label: 'Book Now', href: bk.url, primary: true, online: true };
+    if (p.status === 'bookable' && bk && bk.url && ok(bk)) return { label: 'Book on Airbnb', href: bk.url, primary: true, online: true };
     if (isOpen(p) && textOk) return { label: 'Text to Book', href: 'sms:' + TEXT.number, primary: true };
     if (isOpen(p)) return { label: 'Contact Us', href: plan, primary: true };
     if (p.textAboutDates && textOk) return { label: 'Text us about dates', href: 'sms:' + TEXT.number, primary: false };
@@ -94,8 +94,13 @@ window.NP = (function(){
       var a = action(p, plan, x);
       return '<li class="stay-opt"><strong class="stay-opt-name">' + esc(x.name) + '</strong><span class="stay-opt-meta">' + meta(x).split(' · ').map(function(s){ return '<span class="nw">' + esc(s) + '</span>'; }).join(' · ') + '</span>' +
         (x.text ? '<p>' + keep(x.text) + '</p>' : '') +
-        (a ? '<a class="btn ' + (a.online ? 'btn-gold' : 'btn-line') + '" href="' + esc(a.href) + '">' + esc(a.online ? x.book || 'Book Now' : a.label) + '</a>' : '') + '</li>';
+        (a ? '<a class="btn ' + (a.online ? 'btn-gold' : 'btn-line') + '" href="' + esc(a.href) + '" aria-label="' + esc(a.label + ': ' + x.name + ', ' + p.name) + '">' + esc(a.label) + '</a>' : '') + '</li>';
     }).join('') + '</ul>';
+  }
+  // the direct alternative beside a home's Airbnb buttons
+  function textLink(p){
+    return textOk && options(p) && options(p).some(function(o){ var a = action(p, null, o); return a && a.online; })
+      ? '<a class="link" href="sms:' + esc(TEXT.number) + '">Text to book direct</a>' : '';
   }
   function meta(p){
     var m = [];
@@ -218,6 +223,6 @@ window.NP = (function(){
   }
   return { SITE: SITE, HOMES: HOMES, liveHost: liveHost, LIVE: LIVE, ok: ok, TEXT: TEXT, textOk: textOk,
     esc: esc, keep: keep, sized: sized, plural: plural, words: words, isOpen: isOpen, slug: slug, pageUrl: pageUrl,
-    action: action, badge: badge, meta: meta, options: options, span: span, optionsHtml: optionsHtml, ratingHtml: ratingHtml, formsShow: formsShow, waitlistHtml: waitlistHtml, wireForm: wireForm, openLightbox: openLightbox,
+    action: action, badge: badge, meta: meta, options: options, span: span, optionsHtml: optionsHtml, textLink: textLink, ratingHtml: ratingHtml, formsShow: formsShow, waitlistHtml: waitlistHtml, wireForm: wireForm, openLightbox: openLightbox,
     GUIDE: GUIDE, guideUrl: guideUrl, spotHtml: spotHtml, creditHtml: creditHtml };
 })();

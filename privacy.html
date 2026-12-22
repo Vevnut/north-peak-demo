@@ -140,7 +140,7 @@ section{padding:150px 0}
 .booking[hidden]{display:none}
 .booking.flash{animation:bookflash 1.6s var(--ease)}
 @keyframes bookflash{0%,100%{box-shadow:0 30px 60px rgba(8,20,31,.18)}25%{box-shadow:0 0 0 3px var(--gold,#c9a45c),0 30px 60px rgba(8,20,31,.18)}}
-.booking.multi{grid-template-columns:1.2fr 1fr 1fr .7fr auto}
+.booking.multi label:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
 
 /* ---------- intro ---------- */
 .intro{padding-top:130px}
@@ -444,12 +444,11 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .hero .hero-img{top:84px;translate:-50% 0;width:100%}
   .hero-tag{right:auto;left:14px;top:calc(84px + 75vw - 44px);font-size:.58rem;padding:.42rem .8rem}
   .hero-inner{padding:calc(84px + 75vw + 22px) 20px 96px}
-  .booking{grid-template-columns:1fr 1fr;margin:-40px 16px 0}
+  .booking{grid-template-columns:repeat(2,minmax(0,1fr));margin:-40px 16px 0}
   .booking label{padding:14px 16px}
   .booking label:nth-child(2){border-right:0}
   .booking label:nth-child(3){grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
   .booking .btn{grid-column:1/-1;padding:18px}
-  .booking.multi label:nth-child(1){grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line)}
   .booking.multi label:nth-child(2){border-right:1px solid var(--line)}
   .booking.multi label:nth-child(3){grid-column:auto;border-top:0;border-right:0}
   .booking.multi label:nth-child(4){grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
@@ -557,7 +556,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   <div class="wrap legal-page">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">North Peak Stays</a> › <span aria-current="page">Privacy policy</span></nav>
     <h1>Privacy policy</h1>
-    <p class="note">Last updated November 2026</p>
+    <p class="note">Last updated December 2026</p>
     <p>This page explains what information the North Peak Stays website collects, why, and what we do with it. North Peak Stays is based at 151 Pinnacle Road, Campton, NH 03223.</p>
 
     <h2>What we collect</h2>
@@ -572,7 +571,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     <p>We use your details only to reply to your message, or to send you one email when the home you asked about opens for booking. We don't add you to marketing lists, and we never sell or rent your information.</p>
 
     <h2>Booking</h2>
-    <p>When you book, you complete your reservation and payment on Lodgify's secure checkout. Lodgify handles those details under <a href="https://www.lodgify.com/privacy/" target="_blank" rel="noopener">its own privacy policy</a>, and we receive the reservation details we need to host your stay.</p>
+    <p>When you book online, you complete your reservation and payment on Airbnb. Airbnb handles those details under <a href="https://www.airbnb.com/help/article/2855" target="_blank" rel="noopener">its own privacy policy</a>, and we receive the reservation details we need to host your stay.</p>
 
     <h2>Services that help run this website</h2>
     <ul>
@@ -580,7 +579,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       <li><strong>Vercel</strong> hosts the website. Like any web host, it keeps basic technical logs, such as IP address and browser type, to keep the site running and secure.</li>
       <li><strong>Vercel Web Analytics</strong> counts page visits so we can see which pages are useful. It doesn't use cookies or identify you, and it doesn't follow you to other websites.</li>
       <li><strong>Google</strong> provides the website's fonts and map, so it receives your IP address when those load.</li>
-      <li><strong>Lodgify</strong> provides the booking checkout.</li>
+      <li><strong>Airbnb</strong> handles online booking and payment.</li>
     </ul>
     <p>We share information with these services only so they can do these jobs.</p>
 
