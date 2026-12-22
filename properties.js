@@ -61,7 +61,7 @@ window.NP_PROPERTIES = [
         booking: { url: "https://www.airbnb.com/rooms/1759753749556594264", approved: true } }
     ],
     photos: {
-      kind: "photo",
+      kind: "photo", top: [18,19,3,8],   // photo numbers shown under the main photo on the home’s page
       coverAlt: "Mountain View A-Frame living room under the A-frame windows",
       // photos and room names from the owner’s Airbnb listing (1–2 whole-room shots per room, in its photo-tour order)
       files: [
@@ -139,7 +139,7 @@ window.NP_PROPERTIES = [
         booking: { url: "https://www.airbnb.com/rooms/1826489242812961229", approved: true } }
     ],
     photos: {
-      kind: "photo",
+      kind: "photo", top: [3,5,19,24],
       coverAlt: "Forest A-Frame lit up at dusk among the trees",
       // photos and room names from the owner’s Airbnb listing (1–2 whole-room shots per room)
       files: [
@@ -207,7 +207,7 @@ window.NP_PROPERTIES = [
     summary: "A clean-lined modern barn with a private hot tub, fire pit and playground, sized just right for two families sharing a getaway.",
     features: ["Private hot tub", "Fire pit", "Kids playground", "Outdoor living space"],
     textAboutDates: true,
-    photos: { kind: "rendering", files: [
+    photos: { kind: "rendering", top: [2,3,5,7], files: [
       "img/homes/barn-1.jpg",
       "img/homes/barn-2.jpg",
       "img/homes/barn-3.jpg",
@@ -234,7 +234,7 @@ window.NP_PROPERTIES = [
     summary: "A warm, wood-lined cabin for couples or a small family, with its own hot tub and a fire pit for long mountain evenings.",
     features: ["Private hot tub", "Fire pit", "Outdoor living space"],
     textAboutDates: true,
-    photos: { kind: "rendering", files: [
+    photos: { kind: "rendering", top: [2,3,4,5], files: [
       "img/homes/cozy-1.jpg",
       "img/homes/cozy-2.jpg",
       "img/homes/cozy-3.jpg",
@@ -257,7 +257,7 @@ window.NP_PROPERTIES = [
     summary: "A striking half A-frame with big glass and a small footprint: an easy, romantic escape with a hot tub just outside the door.",
     features: ["Private hot tub", "Fire pit", "Outdoor living space"],
     textAboutDates: true,
-    photos: { kind: "rendering", files: [
+    photos: { kind: "rendering", top: [2,3,4,6], files: [
       "img/homes/half-1.jpg",
       "img/homes/half-2.jpg",
       "img/homes/half-3.jpg",

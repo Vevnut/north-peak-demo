@@ -120,6 +120,13 @@ ${themeScript}
 .crumbs{font-size:.78rem;color:var(--muted);margin-bottom:26px}
 .crumbs a{color:inherit}
 .hp-top{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.hp-lead{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hp-lead a{display:block;border-radius:10px;overflow:hidden}
+.hp-lead .hp-cover{grid-column:1/-1;border-radius:var(--r)}
+.hp-lead a:not(.hp-cover){aspect-ratio:4/3;background:var(--sand)}
+.hp-lead img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.hp-lead a:hover img{filter:brightness(1.1)}
+@media (min-width:861px){.hp-lead.tall a:not(.hp-cover){grid-column:span 2}}
 .hp-cover{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
 .hp-cover img{width:100%;height:100%;object-fit:cover}
 .hp-cover .badge{position:absolute;left:18px;top:18px}
@@ -171,7 +178,10 @@ ${themeScript}
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">North Peak Stays</a> › <a href="/#homes">Our homes</a> › <span aria-current="page">${esc(p.name)}</span></nav>
     <div class="hp-top">
-      <div class="hp-cover"><img src="${esc(src(cover, 1600))}" alt="${esc(coverAlt)}" fetchpriority="high"><span id="hpBadge">${open ? '<span class="badge live">Open now</span>' : '<span class="badge">Coming soon</span>'}</span></div>
+      <div class="hp-lead${NP.options(p) ? ' tall' : ''}">
+        <a class="hp-cover" href="${esc(src(cover, 2000))}" data-photo="1"><img src="${esc(src(cover, 1600))}" alt="${esc(coverAlt)}" fetchpriority="high"><span id="hpBadge">${open ? '<span class="badge live">Open now</span>' : '<span class="badge">Coming soon</span>'}</span></a>
+${(p.photos.top || []).map(n => `        <a href="${esc(src(p.photos.files[n - 1], 2000))}" data-photo="${n}"><img src="${esc(src(p.photos.files[n - 1], 640))}" alt="${esc(`${p.name}${rend ? ' rendering' : ''}: ${((p.photos.labels || [])[n - 1] || '').replace(' · ', ', ')}`)}"></a>`).join('\n')}
+      </div>
       <div>
         <div class="eyebrow">Campton, New Hampshire</div>
         <h1>${esc(p.name).replace(/-/g, "&#8209;")}</h1>
@@ -231,6 +241,7 @@ ${others.map(o => `        <li><a href="${NP.pageUrl(o)}"><div class="hp-cover">
   var gallery = { title: p.name, tag: p.photos.kind === 'rendering' ? 'Renderings' : '',
     items: links.map(function(a){ return { full: a.href, thumb: a.querySelector('img').src, label: a.getAttribute('data-label') || '' }; }) };
   links.forEach(function(a, i){ a.addEventListener('click', function(e){ e.preventDefault(); NP.openLightbox(gallery, i); }); });
+  document.querySelectorAll('[data-photo]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); NP.openLightbox(gallery, a.getAttribute('data-photo') - 1); }); });
   if (opts) document.querySelector('[data-book]').setAttribute('href', '#stay');
   else if (act && act.online) document.querySelector('[data-book]').setAttribute('href', act.href);
 })();

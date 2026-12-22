@@ -605,6 +605,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .booking.multi label:nth-child(4){grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
   .intro{padding-top:96px}
   .bleed{height:70vh}
+  .bleed figcaption{bottom:5%}
   .tabs{gap:28px;margin:0 -20px 40px;padding:0 20px}
   .specs,.amen-list{grid-template-columns:1fr}
   .sheet{border-radius:28px;margin-top:60px;padding-bottom:88px}
@@ -647,6 +648,13 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 .crumbs{font-size:.78rem;color:var(--muted);margin-bottom:26px}
 .crumbs a{color:inherit}
 .hp-top{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.hp-lead{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hp-lead a{display:block;border-radius:10px;overflow:hidden}
+.hp-lead .hp-cover{grid-column:1/-1;border-radius:var(--r)}
+.hp-lead a:not(.hp-cover){aspect-ratio:4/3;background:var(--sand)}
+.hp-lead img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.hp-lead a:hover img{filter:brightness(1.1)}
+@media (min-width:861px){.hp-lead.tall a:not(.hp-cover){grid-column:span 2}}
 .hp-cover{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
 .hp-cover img{width:100%;height:100%;object-fit:cover}
 .hp-cover .badge{position:absolute;left:18px;top:18px}
@@ -698,7 +706,13 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">North Peak Stays</a> › <a href="/#homes">Our homes</a> › <span aria-current="page">Modern Barn</span></nav>
     <div class="hp-top">
-      <div class="hp-cover"><img src="/img/homes/barn-1.jpg" alt="Modern Barn rendering" fetchpriority="high"><span id="hpBadge"><span class="badge">Coming soon</span></span></div>
+      <div class="hp-lead">
+        <a class="hp-cover" href="/img/homes/barn-1.jpg" data-photo="1"><img src="/img/homes/barn-1.jpg" alt="Modern Barn rendering" fetchpriority="high"><span id="hpBadge"><span class="badge">Coming soon</span></span></a>
+        <a href="/img/homes/barn-2.jpg" data-photo="2"><img src="/img/homes/thumbs/barn-2.jpg" alt="Modern Barn rendering: Living room, Fireplace and tall windows"></a>
+        <a href="/img/homes/barn-3.jpg" data-photo="3"><img src="/img/homes/thumbs/barn-3.jpg" alt="Modern Barn rendering: Bedroom"></a>
+        <a href="/img/homes/barn-5.jpg" data-photo="5"><img src="/img/homes/thumbs/barn-5.jpg" alt="Modern Barn rendering: Fire pit, Outdoor seating"></a>
+        <a href="/img/homes/barn-7.jpg" data-photo="7"><img src="/img/homes/thumbs/barn-7.jpg" alt="Modern Barn rendering: Hot tub"></a>
+      </div>
       <div>
         <div class="eyebrow">Campton, New Hampshire</div>
         <h1>Modern Barn</h1>
@@ -764,6 +778,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   var gallery = { title: p.name, tag: p.photos.kind === 'rendering' ? 'Renderings' : '',
     items: links.map(function(a){ return { full: a.href, thumb: a.querySelector('img').src, label: a.getAttribute('data-label') || '' }; }) };
   links.forEach(function(a, i){ a.addEventListener('click', function(e){ e.preventDefault(); NP.openLightbox(gallery, i); }); });
+  document.querySelectorAll('[data-photo]').forEach(function(a){ a.addEventListener('click', function(e){ e.preventDefault(); NP.openLightbox(gallery, a.getAttribute('data-photo') - 1); }); });
   if (opts) document.querySelector('[data-book]').setAttribute('href', '#stay');
   else if (act && act.online) document.querySelector('[data-book]').setAttribute('href', act.href);
 })();

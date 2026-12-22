@@ -599,6 +599,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .booking.multi label:nth-child(4){grid-column:1/-1;border-top:1px solid var(--line);border-right:0}
   .intro{padding-top:96px}
   .bleed{height:70vh}
+  .bleed figcaption{bottom:5%}
   .tabs{gap:28px;margin:0 -20px 40px;padding:0 20px}
   .specs,.amen-list{grid-template-columns:1fr}
   .sheet{border-radius:28px;margin-top:60px;padding-bottom:88px}
@@ -641,6 +642,13 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 .crumbs{font-size:.78rem;color:var(--muted);margin-bottom:26px}
 .crumbs a{color:inherit}
 .hp-top{display:grid;grid-template-columns:1.35fr 1fr;gap:clamp(28px,4vw,64px);align-items:start}
+.hp-lead{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.hp-lead a{display:block;border-radius:10px;overflow:hidden}
+.hp-lead .hp-cover{grid-column:1/-1;border-radius:var(--r)}
+.hp-lead a:not(.hp-cover){aspect-ratio:4/3;background:var(--sand)}
+.hp-lead img{display:block;width:100%;height:100%;object-fit:cover;transition:filter .3s}
+.hp-lead a:hover img{filter:brightness(1.1)}
+@media (min-width:861px){.hp-lead.tall a:not(.hp-cover){grid-column:span 2}}
 .hp-cover{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:4/3;background:var(--sand)}
 .hp-cover img{width:100%;height:100%;object-fit:cover}
 .hp-cover .badge{position:absolute;left:18px;top:18px}

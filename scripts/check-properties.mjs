@@ -43,6 +43,7 @@ for (const [i, p] of (homes || []).entries()) {
   const ph = p.photos;
   if (!ph || !['photo', 'rendering'].includes(ph.kind)) err('photos.kind must be "photo" or "rendering"');
   if (!ph || !Array.isArray(ph.files) || !ph.files.length) err('photos.files needs at least one image');
+  if (ph && ph.top && !ph.top.every(n => Number.isInteger(n) && ph.files[n - 1] && (ph.labels || [])[n - 1])) err('photos.top must list numbers of photos that exist and have labels');
   if (ph && ph.labels && (!Array.isArray(ph.labels) || ph.labels.length !== ph.files.length)) err('photos.labels must have one label per photo');
   for (const f of (ph && ph.files) || []) {
     if (/^https?:/.test(f)) {
