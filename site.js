@@ -123,16 +123,33 @@ window.NP = (function(){
   var GUIDE = (window.NP_GUIDE || []).filter(function(c){ return !c.hidden; });
   var I_FORK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/></svg>';
   var I_SNOW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7M9 3.5l3 2.5 3-2.5M9 20.5l3-2.5 3 2.5M3.6 10.4l3.6-1.4-.6-3.8M20.4 13.6l-3.6 1.4.6 3.8M3.6 13.6l3.6 1.4-.6 3.8M20.4 10.4l-3.6-1.4.6-3.8"/></svg>';
+  var I_PEAK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 20L9 6l4.5 8.5L16 10l6 10zM6.8 10.4l2.2 1.8 2-1.8"/></svg>';
+  var I_TUBE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="10" r="7"/><circle cx="12" cy="10" r="2.6"/><path d="M12 3v4.4M12 12.6V17M5 10h4.4M14.6 10H19M2 21h20"/></svg>';
+  var I_PAW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><ellipse cx="5" cy="11" rx="1.8" ry="2.4"/><ellipse cx="9.3" cy="6.4" rx="1.8" ry="2.6"/><ellipse cx="14.7" cy="6.4" rx="1.8" ry="2.6"/><ellipse cx="19" cy="11" rx="1.8" ry="2.4"/><path d="M12 11.5c-2.6 0-5 3-5 5.4 0 1.7 1.3 2.6 2.7 2.4 1-.2 1.5-.5 2.3-.5s1.3.3 2.3.5c1.400.2 2.700-.7 2.700-2.400 0-2.400-2.400-5.400-5-5.400z"/></svg>';
+  var ICONS = { snow: I_SNOW, peak: I_PEAK, tube: I_TUBE, paw: I_PAW };
+  function spotIcon(s){ return ICONS[s.icon] || I_FORK; }
   function guideUrl(c){ return '/guide/' + c.slug; }
-  // one spot card; base = '' on the homepage, '/' on pages in folders (so image paths still work)
-  function spotHtml(s, base){
-    base = base || '';
-    var img = s.photo
-      ? '<div class="spot-img' + (s.logo ? ' has-logo' : '') + '"><img class="ph" src="' + esc(base + s.photo) + '" alt="' + esc(s.photoAlt) + '" loading="lazy">' +
-        (s.logo ? '<img class="spot-logo" src="' + esc(base + s.logo) + '" alt="' + esc(s.logoAlt) + '" loading="lazy">' : '') + '</div>'
-      : '<div class="spot-img no-photo">' + (s.icon === 'snow' ? I_SNOW : I_FORK) + '</div>';
-    return '<li class="spot">' + img + '<div class="spot-body"><div class="spot-top"><h3>' + esc(s.name) + '</h3><span class="tag">' + esc(s.tag) + '</span></div>' +
-      '<p>' + esc(s.text) + '</p><div class="spot-foot"><span>' + esc(s.where) + '</span><a href="' + esc(s.link.href) + '" target="_blank" rel="noopener">' + esc(s.link.label) + '</a></div></div></li>';
+  // a spot is open all year unless it lists its seasons
+  function inSeason(s, id){ return !s.seasons || s.seasons.indexOf(id) > -1; }
+  function spotId(s){ return s.name.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  // photo card: drive time on the photo, the whole card opens the spot's link; base = '' on the
+  // homepage, '/' on the guide pages (so image paths work there), which also say when it's open
+  function cardHtml(s, cls, base){
+    var w = s.where.split(' · '), time = w.shift();
+    return '<li class="xc ' + cls + '"' + (base ? ' id="' + spotId(s) + '"' : '') + '><div class="xc-img' + (s.photo ? '' : ' no-photo') + (s.logo ? ' has-logo' : '') + '">' +
+      (s.photo ? '<img src="' + esc(base + s.photo) + '" alt="' + esc(s.photoAlt) + '" loading="lazy">' : spotIcon(s)) +
+      (s.logo ? '<img class="xc-logo" src="' + esc(base + s.logo) + '" alt="" loading="lazy">' : '') +
+      '<span class="xc-time">' + esc(time) + '</span></div><div class="xc-body"><h3>' + esc(s.name) + '</h3>' +
+      '<div class="xc-meta">' + esc(w.concat(s.tag, base ? (s.seasons || ['all year']).join(', ') : []).join(' · ')) + '</div><p>' + esc(s.text) + '</p>' +
+      '<a href="' + esc(s.link.href) + '" target="_blank" rel="noopener" aria-label="' + esc(s.link.label + ': ' + s.name) + '">' + esc(s.link.label) + '</a></div></li>';
+  }
+  // the first spot large, four beside it, the rest below ("extra"); fewer than four are widened to
+  // fill the space, and a single one left over gets a full row
+  function gridHtml(list, cls, base){
+    var beside = list.length - 1;
+    return '<ul class="xgrid ' + cls + '">' + list.map(function(s, i){
+      return cardHtml(s, i === 0 ? 'feat' : i > 4 ? 'extra' + (beside % 4 === 1 && i === beside ? ' full' : '') : beside < 3 || (beside === 3 && i === 1) ? 'wide' : '', base);
+    }).join('') + '</ul>';
   }
   function creditHtml(s){
     var c = s.credit;
@@ -224,5 +241,5 @@ window.NP = (function(){
   return { SITE: SITE, HOMES: HOMES, liveHost: liveHost, LIVE: LIVE, ok: ok, TEXT: TEXT, textOk: textOk,
     esc: esc, keep: keep, sized: sized, plural: plural, words: words, isOpen: isOpen, slug: slug, pageUrl: pageUrl,
     action: action, badge: badge, meta: meta, options: options, span: span, optionsHtml: optionsHtml, textLink: textLink, ratingHtml: ratingHtml, formsShow: formsShow, waitlistHtml: waitlistHtml, wireForm: wireForm, openLightbox: openLightbox,
-    GUIDE: GUIDE, guideUrl: guideUrl, spotHtml: spotHtml, creditHtml: creditHtml };
+    GUIDE: GUIDE, SEASONS: window.NP_SEASONS || [], inSeason: inSeason, spotId: spotId, gridHtml: gridHtml, guideUrl: guideUrl, creditHtml: creditHtml };
 })();

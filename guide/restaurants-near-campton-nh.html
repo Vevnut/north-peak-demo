@@ -12,7 +12,7 @@
 <meta property="og:site_name" content="North Peak Stays">
 <meta property="og:title" content="Restaurants near Campton, NH">
 <meta property="og:description" content="From a hearty local tavern to farm-to-table dinners by the river and a brewpub in an old train station, these are the places we send our guests.">
-<meta property="og:image" content="https://www.staynorthpeak.com/img/guide/blair-bridge.jpg">
+<meta property="og:image" content="https://www.staynorthpeak.com/img/guide/woodstock-inn.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 {
@@ -39,7 +39,7 @@
           "item": {
             "@type": "Restaurant",
             "name": "Woodstock Inn Brewery",
-            "description": "A big, festive brewpub in a late-1800s train station, brewing its own beer since 1982.",
+            "description": "A big, festive brewpub in a late-1800s train station, brewing its own beer.",
             "url": "https://www.woodstockinnbrewery.com/"
           }
         },
@@ -365,6 +365,82 @@ section{padding:150px 0}
 
 /* ---------- experiences ---------- */
 
+/* season picker and photo cards */
+.seasons{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid var(--line)}
+.season{background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;padding:0 0 18px;text-align:left;cursor:pointer;color:var(--muted);transition:color .3s,border-color .3s}
+.season strong{display:block;font:500 clamp(1.35rem,3vw,2.3rem)/1.1 var(--serif)}
+.season span{font:600 .64rem var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.season:hover,.season[aria-selected="true"]{color:var(--heading)}
+.season[aria-selected="true"]{border-color:var(--gold)}
+.season:focus-visible,.chip:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+.xbar{display:flex;justify-content:space-between;align-items:center;gap:18px 40px;margin:28px 0 30px}
+.xbar p{color:var(--muted);max-width:520px}
+.xgrid{list-style:none;animation:gfade .6s var(--ease) both;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 22px}
+.xc{position:relative;display:flex;flex-direction:column}
+.xc-img{position:relative;aspect-ratio:3/2;border-radius:var(--r);overflow:hidden;background:var(--sand)}
+.xc-img>img:first-child{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.xc:hover .xc-img>img:first-child{transform:scale(1.05)}
+.xc-img.has-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(8,20,31,.75))}
+.xc-logo{position:absolute;left:16px;bottom:14px;z-index:1;width:55%;height:38px;object-fit:contain;object-position:left bottom;filter:brightness(0) invert(1)}
+.xc-img.no-photo{display:grid;place-items:center;color:var(--gold);background:linear-gradient(160deg,#1d3a50,#0b1b29)}
+.xc-img.no-photo::after{content:"";position:absolute;inset:45% 0 0;background:rgba(201,163,92,.14);clip-path:polygon(0 70%,18% 30%,32% 58%,54% 0,72% 48%,84% 26%,100% 62%,100% 100%,0 100%)}
+.xc-img.no-photo svg{width:44px;height:44px}
+.xc-time{position:absolute;left:12px;top:12px;z-index:1;padding:.35rem .75rem;border-radius:999px;background:rgba(8,20,31,.78);color:#fff;font:600 .72rem var(--sans)}
+.xc-body{padding-top:14px;display:flex;flex-direction:column;flex:1}
+.xc h3{font-family:var(--serif);font-weight:500;font-size:1.4rem;line-height:1.15;color:var(--heading)}
+.xc-meta{margin:6px 0;font-size:.74rem;font-weight:600;color:var(--gold-ink)}
+.xc p{font-size:.88rem;line-height:1.55;color:var(--muted);margin-bottom:10px}
+.xc-body a{margin-top:auto;align-self:flex-start;font-size:.78rem;font-weight:600;color:var(--heading);text-decoration:none;border-bottom:1px solid var(--gold)}
+.xc-body a::after{content:"";position:absolute;inset:0;z-index:2;border-radius:var(--r)}
+.xc-body a:focus-visible{outline:0}
+.xc-body a:focus-visible::after{outline:2px solid var(--gold);outline-offset:4px}
+.xc.feat{grid-column:span 2;grid-row:span 2;border-radius:var(--r);overflow:hidden;justify-content:flex-end;min-height:520px;color:#fff}
+.xc.feat .xc-img{position:absolute;inset:0;aspect-ratio:auto}
+.xc.feat .xc-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 20%,rgba(8,20,31,.72) 62%,rgba(8,20,31,.94));clip-path:none}
+.xc.feat .xc-logo{display:none}
+.xc.feat .xc-body{flex:none;padding:32px}
+.xc.feat .xc-body>*{position:relative;z-index:1}
+.xc.feat .xc-body a{position:static}
+.xc.feat .xc-body a::after{z-index:2}
+.xc.feat h3{font-size:clamp(1.9rem,3.2vw,2.8rem);color:#fff}
+.xc.feat .xc-meta{color:#e2c48a;font-size:.82rem}
+.xc.feat p{color:#e6ebee;font-size:1rem;max-width:460px}
+.xc.feat .xc-body a{color:#fff;z-index:1}
+.xc.wide{grid-column:span 2}
+.xc.wide .xc-img{aspect-ratio:16/7}
+.xc.full{grid-column:1/-1;flex-direction:row;align-items:center;gap:28px}
+.xc.full .xc-img{flex:0 0 calc(50% - 11px)}
+.xc.full .no-photo{aspect-ratio:16/6}
+.xc.full .xc-body{flex:1;padding:0}
+.xc.full .xc-body a{margin-top:0}
+.xgrid:not(.all) .xc.extra{display:none}
+.xmore{margin-top:34px;text-align:center}
+.xlinks{display:flex;flex-wrap:wrap;gap:14px 30px;margin-top:40px}
+@media (max-width:1020px){
+  .xbar{flex-direction:column;align-items:flex-start}
+  .xgrid{grid-template-columns:1fr 1fr}
+  .xc.feat{grid-row:auto;min-height:420px}
+  .xc.wide{grid-column:auto}
+  .xc.wide .xc-img{aspect-ratio:3/2}
+}
+@media (max-width:680px){
+  /* phones: one swipeable row, every spot in it */
+  .xgrid{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 20px;margin:0 -20px;padding:0 20px 8px;scrollbar-width:none}
+  .xgrid::-webkit-scrollbar{display:none}
+  .xc,.xgrid:not(.all) .xc.extra{display:flex;flex:0 0 74%;scroll-snap-align:start}
+  .xc.feat{flex-basis:86%;min-height:460px}
+  .xc.feat p{font-size:.88rem}
+  .xc.feat .xc-img::after{background:linear-gradient(180deg,transparent 15%,rgba(8,20,31,.78) 52%,rgba(8,20,31,.95))}
+  .xc.feat .xc-body{padding:22px}
+  .xc.full{flex-direction:column;align-items:stretch;gap:0}
+  .xc.full .xc-img{flex:none}
+  .xc.full .xc-body{padding-top:14px}
+  .xmore{display:none}
+  /* guide pages: every spot in one column */
+  .xgrid.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:30px;overflow:visible;margin:0;padding:0}
+  .xgrid.stack .xc.feat{grid-column:auto}
+}
+
 /* local guide */
 .guide{margin-top:56px}
 .guide-more{margin-top:26px}
@@ -372,36 +448,15 @@ section{padding:150px 0}
 .chips{display:flex;gap:8px;flex-wrap:wrap}
 .chip{border:1px solid var(--line);background:transparent;color:var(--muted);padding:.65rem 1.15rem;border-radius:999px;font:600 .68rem var(--sans);letter-spacing:.16em;text-transform:uppercase;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
 .chip:hover{color:var(--heading);border-color:var(--heading)}
-.chip[aria-selected="true"]{background:var(--heading);border-color:var(--heading);color:var(--paper)}
-.guide-panels{display:block}
-.gpanel{display:none}
-.gpanel.active{display:block;animation:gfade .6s var(--ease) both}
+.chip[aria-pressed="true"]{background:var(--heading);border-color:var(--heading);color:var(--paper)}
 @keyframes gfade{from{opacity:0;transform:translate3d(0,12px,0)}to{opacity:1;transform:none}}
-.spots{list-style:none;display:grid;grid-template-columns:1fr 1fr;column-gap:64px;align-content:start}
-.spot{display:grid;grid-template-columns:200px 1fr;gap:24px;align-items:start;padding:24px 0;border-top:1px solid var(--line)}
-.spots.three .spot{grid-template-columns:112px 1fr;gap:16px}
-.spot-img{position:relative;aspect-ratio:4/3;border-radius:12px;overflow:hidden;background:var(--sand)}
-.spot-img .ph{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.spot:hover .spot-img .ph{transform:scale(1.06)}
-.spot-img.has-logo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,20,31,.05) 0%,rgba(8,20,31,.35) 45%,rgba(8,20,31,.82) 100%)}
-.spot-logo{position:absolute;left:12px;bottom:11px;z-index:1;width:72%;height:46px;object-fit:contain;object-position:left bottom;filter:brightness(0) invert(1) drop-shadow(0 1px 4px rgba(8,20,31,.5))}
-.spot-img.no-photo{display:grid;place-items:center;color:var(--gold-ink)}
-.spot-img.no-photo svg{width:34px;height:34px;opacity:.8}
-.spot-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px 14px}
-.spot h3{font-family:var(--serif);font-weight:500;font-size:1.5rem;line-height:1.2;color:var(--heading)}
-.tag{flex:none;font-size:.58rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:var(--gold-ink);border:1px solid currentColor;border-radius:999px;padding:.34rem .65rem;white-space:nowrap}
-.spot p{color:var(--muted);font-size:.93rem;margin:6px 0 12px;line-height:1.65}
-.spot-foot{display:flex;align-items:center;gap:18px;flex-wrap:wrap;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase;font-weight:600;color:var(--muted)}
-.spot-foot a{color:var(--heading);text-decoration:none;padding-bottom:3px;border-bottom:1px solid var(--gold);transition:color .3s}
-.spot-foot a:hover{color:var(--gold-ink)}
 .guide-note{margin-top:26px;font-size:.82rem;color:var(--muted)}
 .credits{margin-top:10px;font-size:.76rem;color:var(--muted)}
 .credits summary{cursor:pointer;display:inline-block;letter-spacing:.14em;text-transform:uppercase;font-weight:600;font-size:.64rem;color:var(--heading);border-bottom:1px solid var(--gold);padding-bottom:2px}
 .credits ul{list-style:none;columns:2;column-gap:40px;margin-top:14px;line-height:1.7}
 .credits li{break-inside:avoid}
 .credits a{color:inherit}
-@media (max-width:760px){ .spot{grid-template-columns:104px 1fr;gap:14px;padding:20px 0} .spots.three .spot{grid-template-columns:104px 1fr} .spot h3{font-size:1.25rem} .spot-logo{height:26px;width:72%;left:8px;bottom:7px} .credits ul{columns:1} }
-@media (min-width:1021px){ .spots.three{grid-template-columns:repeat(3,1fr);column-gap:48px} }
+@media (max-width:760px){ .credits ul{columns:1} }
 
 /* ---------- reviews ---------- */
 .reviews{position:relative;color:#fff;padding:210px 0}
@@ -530,7 +585,6 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 }
 @media (max-width:760px){
   .guide{margin-top:36px}
-  .spots{grid-template-columns:1fr}
   .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:0 20px 4px}
   .chips::-webkit-scrollbar{display:none}
   .chip{flex:none}
@@ -578,8 +632,8 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .js .ri.in>.ri-in{opacity:1}
   .js .ri::after{display:none}
   .panel{transform:none!important}
-  .gpanel.active{animation-name:fadein!important}
-  .gal-open:hover img,.spot:hover .spot-img .ph,.home-card:hover .home-img img{transform:none!important}
+  .xgrid{animation-name:fadein!important}
+  .gal-open:hover img,.xc:hover .xc-img>img:first-child,.home-card:hover .home-img img{transform:none!important}
   .theme-anim,.theme-anim *{transition-duration:.3s!important}
 }
 
@@ -629,8 +683,45 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 @media (prefers-reduced-motion:reduce){.hp-photos a:hover img{transform:none}}
 .legal-page{max-width:760px}
 .gp-head{max-width:760px;margin-bottom:40px}
-.gp-head h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.04;color:var(--heading);margin:8px 0 16px}
+@media (min-width:681px){.hp-main .hp-section{padding:0;margin-top:96px}}
+.gp-head h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.04;text-wrap:balance;color:var(--heading);margin:8px 0 16px}
 .gp-head p{color:var(--muted);font-size:1.05rem}
+.gp-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:.92rem;line-height:1.55}
+.gp-table th,.gp-table td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-top:1px solid var(--line)}
+.gp-table thead th{border:0;padding-bottom:10px;font-size:.74rem;font-weight:600;color:var(--gold-ink)}
+.gp-table tbody th{font:500 1.35rem/1.2 var(--serif);color:var(--heading)}
+.gp-table td{color:var(--muted)}
+.gp-table td:not(:last-child){white-space:nowrap}
+.gp-table a,.gp-map ol a,.gp-plan a{color:var(--heading);text-decoration-color:var(--gold);text-underline-offset:4px}
+.gp-plan ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:26px}
+.gp-plan li{border-top:2px solid var(--gold);padding-top:16px}
+.gp-plan strong{font:500 1.35rem/1.2 var(--serif);color:var(--heading)}
+.gp-plan p{margin-top:6px;font-size:.92rem;line-height:1.65;color:var(--muted)}
+.gp-map{display:grid;grid-template-columns:1.1fr 1fr;gap:40px 56px;align-items:start;margin-top:26px}
+.gp-map ol{list-style:none;counter-reset:n}
+.gp-map li{counter-increment:n;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:0 16px}
+.gp-map li::before{content:counter(n);position:absolute;left:0;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy-deep);font:700 .82rem var(--sans)}
+.gp-map li>a:first-child{font:500 1.25rem/1.3 var(--serif);text-decoration:none}
+.gp-map li>span{grid-row:2;font-size:.82rem;color:var(--muted)}
+.gp-map .gp-dir{grid-row:1/3;grid-column:2;align-self:center;font-size:.82rem;font-weight:600}
+.gm{display:block;width:100%;height:auto;border-radius:var(--r);background:var(--sand)}
+.gm-road,.gm-hwy{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linejoin:round;opacity:.45}
+.gm-hwy{stroke-width:6}
+.gm text{font:600 15px var(--sans);fill:var(--heading)}
+.gm .gm-town{font-weight:500;fill:var(--muted)}
+.gm-pin circle{fill:var(--gold);stroke:var(--sand);stroke-width:3}
+.gm .gm-pin text{fill:var(--navy-deep);font-weight:700}
+.gm-home path{fill:var(--heading)}
+.gm-credit{margin-top:8px;font-size:.74rem;color:var(--muted)}
+@media (max-width:860px){.gp-map{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .gp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .gp-table tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;padding:20px 0;border-top:1px solid var(--line)}
+  .gp-table tbody th,.gp-table td{display:block;border:0;padding:0}
+  .gp-table tbody th,.gp-table td:last-child{grid-column:1/-1}
+  .gp-table td:not(:last-child)::before{content:attr(data-label) ": ";font-weight:600;color:var(--gold-ink)}
+  .gp-plan ol{grid-template-columns:1fr}
+}
 .gp-more{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .gp-more a{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--heading);font-family:var(--serif);font-size:1.3rem;line-height:1.25}
 .gp-more a:hover{border-color:var(--gold)}
@@ -666,21 +757,41 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       <h1>Restaurants near Campton, NH</h1>
       <p>From a hearty local tavern to farm-to-table dinners by the river and a brewpub in an old train station, these are the places we send our guests.</p>
     </div>
-    <ul class="spots gp-spots">
-      <li class="spot"><div class="spot-img"><img class="ph" src="/img/guide/blair-bridge.jpg" alt="The Blair covered bridge in Campton" loading="lazy"></div><div class="spot-body"><div class="spot-top"><h3>Covered Bridge Farm Table</h3><span class="tag">Date night</span></div><p>Farm-to-table dining overlooking the Pemigewasset River and the Blair covered bridge.</p><div class="spot-foot"><span>Campton</span><a href="https://www.farmtablenh.com/" target="_blank" rel="noopener">Website</a></div></div></li>
-      <li class="spot"><div class="spot-img"><img class="ph" src="/img/guide/woodstock-inn.jpg" alt="Woodstock Inn Brewery in North Woodstock" loading="lazy"></div><div class="spot-body"><div class="spot-top"><h3>Woodstock Inn Brewery</h3><span class="tag">Brewpub</span></div><p>A big, festive brewpub in a late-1800s train station, brewing its own beer since 1982.</p><div class="spot-foot"><span>About 25 min · North Woodstock</span><a href="https://www.woodstockinnbrewery.com/" target="_blank" rel="noopener">Website</a></div></div></li>
-      <li class="spot"><div class="spot-img no-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/></svg></div><div class="spot-body"><div class="spot-top"><h3>The Common Man</h3><span class="tag">Family-friendly</span></div><p>Cozy, classic New Hampshire comfort food. A reliable dinner for the whole group.</p><div class="spot-foot"><span>About 25 min · Lincoln</span><a href="https://www.thecman.com/common-man-lincoln/" target="_blank" rel="noopener">Website</a></div></div></li>
-      <li class="spot"><div class="spot-img no-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/></svg></div><div class="spot-body"><div class="spot-top"><h3>Sunset Grill</h3><span class="tag">Local favorite</span></div><p>Chef-owned and run since 1988, serving lunch, dinner and Sunday brunch just off I-93 Exit 28.</p><div class="spot-foot"><span>Campton · Route 3</span><a href="https://www.sunsetgrillnh.com/" target="_blank" rel="noopener">Website</a></div></div></li>
-      <li class="spot"><div class="spot-img no-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/></svg></div><div class="spot-body"><div class="spot-top"><h3>Last Chair Brewery &amp; Restaurant</h3><span class="tag">Craft beer</span></div><p>A craft brewery and restaurant pouring its own beer alongside a pub menu.</p><div class="spot-foot"><span>About 15 min · Plymouth</span><a href="https://thelastchairnh.com/" target="_blank" rel="noopener">Website</a></div></div></li>
-      <li class="spot"><div class="spot-img"><img class="ph" src="/img/guide/plymouth.jpg" alt="Historic view of Main Street, Plymouth" loading="lazy"></div><div class="spot-body"><div class="spot-top"><h3>Café Monte Alto</h3><span class="tag">Coffee</span></div><p>A downtown café stop before a day of exploring.</p><div class="spot-foot"><span>About 15 min · Plymouth</span><a href="https://montealto.com/" target="_blank" rel="noopener">Website</a></div></div></li>
-    </ul>
-    <p class="guide-note">Drive times are approximate from North Peak. Hours and seasons change, so check before you go.</p>
+    <ul class="xgrid all stack"><li class="xc feat" id="woodstock-inn-brewery"><div class="xc-img"><img src="/img/guide/woodstock-inn.jpg" alt="Woodstock Inn Brewery in North Woodstock" loading="lazy"><span class="xc-time">About 25 min</span></div><div class="xc-body"><h3>Woodstock Inn Brewery</h3><div class="xc-meta">North Woodstock · Brewpub · all year</div><p>A big, festive brewpub in a late-1800s train station, brewing its own beer.</p><a href="https://www.woodstockinnbrewery.com/" target="_blank" rel="noopener" aria-label="Website: Woodstock Inn Brewery">Website</a></div></li><li class="xc " id="covered-bridge-farm-table"><div class="xc-img"><img src="/img/guide/blair-bridge.jpg" alt="The Blair covered bridge in Campton" loading="lazy"><span class="xc-time">About 10 min</span></div><div class="xc-body"><h3>Covered Bridge Farm Table</h3><div class="xc-meta">Campton · Date night · all year</div><p>Farm-to-table dining overlooking the Pemigewasset River and the Blair covered bridge.</p><a href="https://www.farmtablenh.com/" target="_blank" rel="noopener" aria-label="Website: Covered Bridge Farm Table">Website</a></div></li><li class="xc " id="caf-monte-alto"><div class="xc-img"><img src="/img/guide/plymouth.jpg" alt="Historic view of Main Street, Plymouth" loading="lazy"><span class="xc-time">About 15 min</span></div><div class="xc-body"><h3>Café Monte Alto</h3><div class="xc-meta">Plymouth · Coffee · all year</div><p>A downtown café stop before a day of exploring.</p><a href="https://montealto.com/" target="_blank" rel="noopener" aria-label="Website: Café Monte Alto">Website</a></div></li><li class="xc " id="the-common-man"><div class="xc-img no-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/></svg><span class="xc-time">About 25 min</span></div><div class="xc-body"><h3>The Common Man</h3><div class="xc-meta">Lincoln · Family-friendly · all year</div><p>Cozy, classic New Hampshire comfort food. A reliable dinner for the whole group.</p><a href="https://www.thecman.com/common-man-lincoln/" target="_blank" rel="noopener" aria-label="Website: The Common Man">Website</a></div></li><li class="xc " id="sunset-grill"><div class="xc-img no-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/></svg><span class="xc-time">About 10 min</span></div><div class="xc-body"><h3>Sunset Grill</h3><div class="xc-meta">Campton · Local favorite · all year</div><p>Chef-owned and run since 1988, serving lunch, dinner and Sunday brunch just off I-93 Exit 28.</p><a href="https://www.sunsetgrillnh.com/" target="_blank" rel="noopener" aria-label="Website: Sunset Grill">Website</a></div></li><li class="xc extra full" id="last-chair-brewery-and-restaurant"><div class="xc-img no-photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><path d="M7 3v8M5 3v5a2 2 0 004 0V3M7 11v10M16 3c-2 1.5-2.5 4-2.5 7h2.5v11"/></svg><span class="xc-time">About 20 min</span></div><div class="xc-body"><h3>Last Chair Brewery &amp; Restaurant</h3><div class="xc-meta">Plymouth · Craft beer · all year</div><p>A craft brewery and restaurant pouring its own beer alongside a pub menu.</p><a href="https://thelastchairnh.com/" target="_blank" rel="noopener" aria-label="Website: Last Chair Brewery &amp; Restaurant">Website</a></div></li></ul>
+
+
+    <section class="hp-section gp-plan" aria-labelledby="plan">
+      <h2 id="plan">Three easy meals out</h2>
+      <ol>
+        <li><strong>First night</strong><p><a href="#covered-bridge-farm-table">Covered Bridge Farm Table</a> is about 10 minutes away, so there’s no long drive after you arrive. It’s closed on Tuesdays.</p></li>
+        <li><strong>After the mountain</strong><p>In Lincoln and North Woodstock, choose <a href="#woodstock-inn-brewery">Woodstock Inn Brewery</a> for a lively brewpub or <a href="#the-common-man">The Common Man</a> for comfort food.</p></li>
+        <li><strong>Sunday lunch</strong><p><a href="#last-chair-brewery-and-restaurant">Last Chair Brewery &amp; Restaurant</a> in Plymouth, on the way to Tenney Mountain or Polar Caves.</p></li>
+      </ol>
+    </section>
+
+    <section class="hp-section" aria-labelledby="map">
+      <h2 id="map">Where everything is</h2>
+      <div class="gp-map">
+        <div><svg class="gm" viewBox="0 0 600 750" role="img" aria-label="Map of eat &amp; drink spots around North Peak in Campton, numbered as in the list"><path class="gm-hwy" d="M375.2 813.5L369.1 800.7L367.6 781.6L360 758.3L352.3 722.2L343.2 703.1L329.4 688.2L318.7 658.5L332.5 620.3L327.9 599.1L329.4 590.6L338.6 573.6L353.9 554.5L376.8 495.1L375.2 488.8L364.6 467.5L334 439.9L311.1 386.9L305 357.2L308 336L314.1 319L311.1 306.2L312.6 287.1L330.9 236.2L327.9 219.2L337.1 183.1L334 172.5L327.9 113.1L321.8 91.9L320.2 55.8L309.5 32.5L311.1 -5.7L317.2 -29.1L320.2 -97L323.3 -105.5L317.2 -124.6L321.8 -133.1L329.4 -173.4L327.9 -179.8L311.1 -192.5L305 -205.2L306.5 -209.5L318.7 -222.2L320.2 -228.6L321.8 -249.8L314.1 -256.2"/><path class="gm-road" d="M703.7 136.5L688.5 125.8L677.8 128L671.7 136.5L662.5 138.6L656.4 136.5L651.8 128L644.2 123.7L612.1 128L609 117.4L599.9 106.7L604.4 98.3L602.9 96.1L596.8 94L593.7 100.4L581.5 100.4L570.8 96.1L561.7 85.5L572.3 104.6L570.8 108.9L566.2 108.9L547.9 94L520.4 83.4L496 64.3L485.3 60.1L474.6 60.1L471.5 55.8L466.9 43.1L459.3 36.7L442.5 32.5L425.7 41L411.9 43.1L404.3 49.4L393.6 49.4L355.4 64.3L344.7 72.8L317.2 108.9L294.3 102.5L283.6 111L260.7 113.1L243.8 125.8L225.5 130.1L216.3 125.8L208.7 117.4L199.5 113.1L184.3 100.4L153.7 89.8L149.1 55.8L150.6 47.3L152.2 28.2L146.1 9.1L115.5 -7.9L97.2 -27L83.4 -35.4L68.1 -35.4L52.9 -43.9L46.8 -41.8L36.1 -52.4L16.2 -52.4L10.1 -54.5"/><path class="gm-road" d="M346.2 495.1L384.4 486.6L393.6 471.8L396.6 459L393.6 452.7L398.2 446.3L421.1 433.6L431.8 425.1L454.7 423L471.5 412.4L480.7 408.1L483.7 403.9L485.3 395.4L492.9 382.6L494.4 369.9L500.5 361.4L509.7 355.1L517.3 352.9L538.7 338.1L557.1 329.6L570.8 316.9L587.6 293.5"/><path class="gm-road" d="M433.3 756.2L418 732.8L418 722.2L413.4 718L411.9 709.5L375.2 711.6L363 707.3L337.1 688.2L335.5 679.8L330.9 673.4L334 667L329.4 662.8L330.9 650L341.6 641.6L347.7 633.1L353.9 618.2L353.9 603.4L367.6 571.5L367.6 565.2L379.8 556.7L385.9 548.2L379.8 524.8L392.1 493L392.1 478.1L396.6 471.8L396.6 465.4L369.1 433.6L361.5 427.2L347.7 397.5L340.1 374.2L340.1 365.7L334 350.8L335.5 331.7L340.1 319L340.1 306.2L344.7 291.4L344.7 278.7L337.1 257.4L330.9 253.2L330.9 242.6L334 238.3L320.2 221.3L327.9 210.7L334 183.1L327.9 170.4L330.9 164L326.4 134.3L321.8 125.8L318.7 125.8"/><path class="gm-road" d="M199.5 660.7L176.6 637.3L135.4 611.8L106.3 607.6L68.1 605.5L59 592.7L49.8 588.5L33 567.3L11.6 554.5M199.5 660.7L198 660.7L199.5 662.8L201.1 660.7L205.7 658.5L253 658.5L292.7 664.9L295.8 664.9L309.5 660.7L311.1 660.7L312.6 662.8L314.1 662.8L315.7 654.3L312.6 652.2L308 652.2L308 650L306.5 647.9"/><text class="gm-town" x="337.1" y="693.2">Plymouth</text><text class="gm-town" x="252.4" y="81">Lincoln</text><g class="gm-home"><path d="M403.1 458.3l15 27h-30z"/><text x="425.1" y="480.3">North Peak</text></g><g class="gm-pin"><circle cx="312.3" cy="103.8" r="16"/><text x="312.3" y="109.3" text-anchor="middle">1</text></g><g class="gm-pin"><circle cx="343.9" cy="574.3" r="16"/><text x="343.9" y="579.8" text-anchor="middle">2</text></g><g class="gm-pin"><circle cx="311.7" cy="686.3" r="16"/><text x="311.7" y="691.8" text-anchor="middle">3</text></g><g class="gm-pin"><circle cx="354.5" cy="63.7" r="16"/><text x="354.5" y="69.2" text-anchor="middle">4</text></g><g class="gm-pin"><circle cx="346.4" cy="494.5" r="16"/><text x="346.4" y="500" text-anchor="middle">5</text></g><g class="gm-pin"><circle cx="196.9" cy="659.8" r="16"/><text x="196.9" y="665.3" text-anchor="middle">6</text></g></svg><p class="gm-credit">Roads © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p></div>
+        <ol>
+          <li><a href="#woodstock-inn-brewery">Woodstock Inn Brewery</a><span>About 25 min · North Woodstock</span><a class="gp-dir" href="https://www.google.com/maps/dir/?api=1&amp;origin=151+Pinnacle+Road+Campton+NH+03223&amp;destination=44.0324,-71.6872" target="_blank" rel="noopener" aria-label="Directions to Woodstock Inn Brewery">Directions</a></li>
+          <li><a href="#covered-bridge-farm-table">Covered Bridge Farm Table</a><span>About 10 min · Campton</span><a class="gp-dir" href="https://www.google.com/maps/dir/?api=1&amp;origin=151+Pinnacle+Road+Campton+NH+03223&amp;destination=43.8107,-71.6665" target="_blank" rel="noopener" aria-label="Directions to Covered Bridge Farm Table">Directions</a></li>
+          <li><a href="#caf-monte-alto">Café Monte Alto</a><span>About 15 min · Plymouth</span><a class="gp-dir" href="https://www.google.com/maps/dir/?api=1&amp;origin=151+Pinnacle+Road+Campton+NH+03223&amp;destination=43.7579,-71.6876" target="_blank" rel="noopener" aria-label="Directions to Café Monte Alto">Directions</a></li>
+          <li><a href="#the-common-man">The Common Man</a><span>About 25 min · Lincoln</span><a class="gp-dir" href="https://www.google.com/maps/dir/?api=1&amp;origin=151+Pinnacle+Road+Campton+NH+03223&amp;destination=44.0513,-71.6596" target="_blank" rel="noopener" aria-label="Directions to The Common Man">Directions</a></li>
+          <li><a href="#sunset-grill">Sunset Grill</a><span>About 10 min · Campton</span><a class="gp-dir" href="https://www.google.com/maps/dir/?api=1&amp;origin=151+Pinnacle+Road+Campton+NH+03223&amp;destination=43.8483,-71.6649" target="_blank" rel="noopener" aria-label="Directions to Sunset Grill">Directions</a></li>
+          <li><a href="#last-chair-brewery-and-restaurant">Last Chair Brewery &amp; Restaurant</a><span>About 20 min · Plymouth</span><a class="gp-dir" href="https://www.google.com/maps/dir/?api=1&amp;origin=151+Pinnacle+Road+Campton+NH+03223&amp;destination=43.7704,-71.7627" target="_blank" rel="noopener" aria-label="Directions to Last Chair Brewery &amp; Restaurant">Directions</a></li>
+        </ol>
+      </div>
+      <p class="guide-note">Drive times are approximate from North Peak in good conditions. Hours and seasons change, so check before you go.</p>
+    </section>
 
     <section class="hp-section" aria-labelledby="more-guides">
       <h2 id="more-guides">More of the local guide</h2>
       <ul class="gp-more">
         <li><a href="/guide/ski-mountains-near-campton-nh"><span class="eyebrow">Ski mountains</span>Ski mountains near Campton, NH</a></li>
         <li><a href="/guide/winter-activities-near-campton-nh"><span class="eyebrow">Winter fun</span>Winter activities near Campton, NH</a></li>
+        <li><a href="/guide/family-things-to-do-near-campton-nh"><span class="eyebrow">Family fun</span>Family things to do near Campton, NH</a></li>
+        <li><a href="/guide/hikes-and-waterfalls-near-campton-nh"><span class="eyebrow">Outdoors</span>Hikes, waterfalls and scenic drives near Campton, NH</a></li>
       </ul>
     </section>
 
@@ -702,7 +813,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
         <li>Blair Bridge: Ken Gallager, <a href="https://commons.wikimedia.org/wiki/File:Blair_Bridge_Campton_NH.jpg" target="_blank" rel="noopener">CC BY-SA 3.0</a></li>
         <li>Woodstock Inn Brewery: Kenneth C. Zirkel, <a href="https://commons.wikimedia.org/wiki/File:Woodstock_Inn_Brewery_New_Hampshire.jpg" target="_blank" rel="noopener">CC BY-SA 4.0</a></li>
         <li>Main Street, Plymouth: unknown, <a href="https://commons.wikimedia.org/wiki/File:Main_St.,_Plymouth,_NH.jpg" target="_blank" rel="noopener">public domain</a></li>
-        <li>Photos via Wikimedia Commons, resized.</li>
+        <li>Photos via Wikimedia Commons and Flickr, resized.</li>
       </ul>
     </details>
   </div>

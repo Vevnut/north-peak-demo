@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, readdirSync, unlink
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import vm from 'node:vm';
+import { mapSvg } from './guide-map.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -343,6 +344,15 @@ ${homes.map(o => `      <li><a href="${NP.pageUrl(o)}"><div class="hp-cover"><im
   for (const c of NP.GUIDE) {
     const gurl = NP.guideUrl(c), others = NP.GUIDE.filter(o => o !== c);
     const credited = c.spots.filter(s => s.credit);
+    const feature = c.spots.find(s => s.name === c.feature), spots = [feature, ...c.spots.filter(s => s !== feature && s.photo), ...c.spots.filter(s => s !== feature && !s.photo)];
+    if (!feature) throw new Error(`guide.js: ${c.id}'s feature "${c.feature}" is not one of its spots`);
+    const compared = c.spots.filter(s => s.stats);
+    // {Name} in a plan links to that spot's card, on this page or another guide's
+    const linked = t => esc(t).replace(/\{([^}]+)\}/g, (_, name) => {
+      const g = NP.GUIDE.find(x => x.spots.some(s => esc(s.name) === name)), s = g && g.spots.find(x => esc(x.name) === name);
+      if (!s) throw new Error(`guide.js: ${c.id}'s plan names an unknown spot "${name}"`);
+      return `<a href="${g === c ? '' : NP.guideUrl(g)}#${NP.spotId(s)}">${name}</a>`;
+    });
     const gschema = {
       '@context': 'https://schema.org',
       '@graph': [
@@ -370,7 +380,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}${canonica
 <meta property="og:site_name" content="North Peak Stays">
 <meta property="og:title" content="${esc(c.heading)}">
 <meta property="og:description" content="${esc(c.intro)}">
-${shareOrigin && c.spots[0].photo ? `<meta property="og:image" content="${esc(abs(c.spots[0].photo, 1600))}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
+${shareOrigin && feature.photo ? `<meta property="og:image" content="${esc(abs(feature.photo, 1600))}">\n` : ''}<meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 ${JSON.stringify(gschema, null, 2)}
 </script>
@@ -384,10 +394,36 @@ ${JSON.stringify(gschema, null, 2)}
       <h1>${esc(c.heading)}</h1>
       <p>${esc(c.intro)}</p>
     </div>
-    <ul class="spots gp-spots">
-${c.spots.map(s => '      ' + NP.spotHtml(s, '/')).join('\n')}
-    </ul>
-    <p class="guide-note">Drive times are approximate from North Peak. Hours and seasons change, so check before you go.</p>
+    ${NP.gridHtml(spots, 'all stack', '/')}
+${compared.length ? `
+    <section class="hp-section" aria-labelledby="compare">
+      <h2 id="compare">How they compare</h2>
+      <table class="gp-table">
+        <thead><tr><th scope="col">Mountain</th><th scope="col">Drive</th><th scope="col">Vertical</th><th scope="col">Trails</th><th scope="col">Lifts</th><th scope="col">Best for</th></tr></thead>
+        <tbody>
+${compared.map(s => `          <tr><th scope="row"><a href="#${NP.spotId(s)}">${esc(s.name)}</a></th><td data-label="Drive">${esc(s.where.split(' · ')[0])}</td><td data-label="Vertical">${esc(s.stats.vertical)}</td><td data-label="Trails">${s.stats.trails}</td><td data-label="Lifts">${s.stats.lifts}</td><td data-label="Best for">${esc(s.stats.best)}</td></tr>`).join('\n')}
+        </tbody>
+      </table>
+      <p class="guide-note">Figures from the resorts and Ski New Hampshire, December 2026.</p>
+    </section>` : ''}
+
+    <section class="hp-section gp-plan" aria-labelledby="plan">
+      <h2 id="plan">${esc(c.plan.title)}</h2>
+      <ol>
+${c.plan.steps.map(([when, text]) => `        <li><strong>${esc(when)}</strong><p>${linked(text)}</p></li>`).join('\n')}
+      </ol>
+    </section>
+
+    <section class="hp-section" aria-labelledby="map">
+      <h2 id="map">Where everything is</h2>
+      <div class="gp-map">
+        <div>${mapSvg(spots, `Map of ${c.label.toLowerCase()} spots around North Peak in Campton, numbered as in the list`, esc)}<p class="gm-credit">Roads © <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a> contributors</p></div>
+        <ol>
+${spots.map(s => `          <li><a href="#${NP.spotId(s)}">${esc(s.name)}</a><span>${esc(s.where)}</span><a class="gp-dir" href="https://www.google.com/maps/dir/?api=1&amp;origin=151+Pinnacle+Road+Campton+NH+03223&amp;destination=${s.at.join(',')}" target="_blank" rel="noopener" aria-label="Directions to ${esc(s.name)}">Directions</a></li>`).join('\n')}
+        </ol>
+      </div>
+      <p class="guide-note">Drive times are approximate from North Peak in good conditions. Hours and seasons change, so check before you go.</p>
+    </section>
 
     <section class="hp-section" aria-labelledby="more-guides">
       <h2 id="more-guides">More of the local guide</h2>
@@ -408,15 +444,52 @@ ${credited.length || c.spots.some(s => s.logo) ? `
       <summary>Photo credits</summary>
       <ul>
 ${credited.map(s => '        ' + NP.creditHtml(s)).join('\n')}
-        <li>Photos via Wikimedia Commons, resized.${c.spots.some(s => s.logo) ? ' Ski area logos belong to their resorts and are shown to identify them.' : ''}</li>
+        <li>Photos via Wikimedia Commons and Flickr, resized.${c.spots.some(s => s.logo) ? ' Ski area logos belong to their resorts and are shown to identify them.' : ''}</li>
       </ul>
     </details>` : ''}
   </div>
 ` + post;
     page = page.replace('.legal-page{max-width:760px}', `.legal-page{max-width:760px}
 .gp-head{max-width:760px;margin-bottom:40px}
-.gp-head h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.04;color:var(--heading);margin:8px 0 16px}
+@media (min-width:681px){.hp-main .hp-section{padding:0;margin-top:96px}}
+.gp-head h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1.04;text-wrap:balance;color:var(--heading);margin:8px 0 16px}
 .gp-head p{color:var(--muted);font-size:1.05rem}
+.gp-table{width:100%;border-collapse:collapse;margin-top:20px;font-size:.92rem;line-height:1.55}
+.gp-table th,.gp-table td{text-align:left;vertical-align:top;padding:18px 20px 18px 0;border-top:1px solid var(--line)}
+.gp-table thead th{border:0;padding-bottom:10px;font-size:.74rem;font-weight:600;color:var(--gold-ink)}
+.gp-table tbody th{font:500 1.35rem/1.2 var(--serif);color:var(--heading)}
+.gp-table td{color:var(--muted)}
+.gp-table td:not(:last-child){white-space:nowrap}
+.gp-table a,.gp-map ol a,.gp-plan a{color:var(--heading);text-decoration-color:var(--gold);text-underline-offset:4px}
+.gp-plan ol{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:28px;margin-top:26px}
+.gp-plan li{border-top:2px solid var(--gold);padding-top:16px}
+.gp-plan strong{font:500 1.35rem/1.2 var(--serif);color:var(--heading)}
+.gp-plan p{margin-top:6px;font-size:.92rem;line-height:1.65;color:var(--muted)}
+.gp-map{display:grid;grid-template-columns:1.1fr 1fr;gap:40px 56px;align-items:start;margin-top:26px}
+.gp-map ol{list-style:none;counter-reset:n}
+.gp-map li{counter-increment:n;position:relative;padding:14px 0 14px 46px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:0 16px}
+.gp-map li::before{content:counter(n);position:absolute;left:0;top:16px;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--gold);color:var(--navy-deep);font:700 .82rem var(--sans)}
+.gp-map li>a:first-child{font:500 1.25rem/1.3 var(--serif);text-decoration:none}
+.gp-map li>span{grid-row:2;font-size:.82rem;color:var(--muted)}
+.gp-map .gp-dir{grid-row:1/3;grid-column:2;align-self:center;font-size:.82rem;font-weight:600}
+.gm{display:block;width:100%;height:auto;border-radius:var(--r);background:var(--sand)}
+.gm-road,.gm-hwy{fill:none;stroke:var(--muted);stroke-width:2.5;stroke-linejoin:round;opacity:.45}
+.gm-hwy{stroke-width:6}
+.gm text{font:600 15px var(--sans);fill:var(--heading)}
+.gm .gm-town{font-weight:500;fill:var(--muted)}
+.gm-pin circle{fill:var(--gold);stroke:var(--sand);stroke-width:3}
+.gm .gm-pin text{fill:var(--navy-deep);font-weight:700}
+.gm-home path{fill:var(--heading)}
+.gm-credit{margin-top:8px;font-size:.74rem;color:var(--muted)}
+@media (max-width:860px){.gp-map{grid-template-columns:1fr}}
+@media (max-width:680px){
+  .gp-table thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .gp-table tr{display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;padding:20px 0;border-top:1px solid var(--line)}
+  .gp-table tbody th,.gp-table td{display:block;border:0;padding:0}
+  .gp-table tbody th,.gp-table td:last-child{grid-column:1/-1}
+  .gp-table td:not(:last-child)::before{content:attr(data-label) ": ";font-weight:600;color:var(--gold-ink)}
+  .gp-plan ol{grid-template-columns:1fr}
+}
 .gp-more{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
 .gp-more a{display:block;padding:20px 22px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--heading);font-family:var(--serif);font-size:1.3rem;line-height:1.25}
 .gp-more a:hover{border-color:var(--gold)}

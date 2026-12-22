@@ -97,6 +97,16 @@ if (!forms.endpoint) pending.push('NP_SITE.forms: no endpoint yet, so the contac
 else if (forms.approved !== true) pending.push('NP_SITE.forms: endpoint not yet approved by the owner');
 if (!site || !Array.isArray(site.liveHosts) || !site.liveHosts.length) pending.push('NP_SITE.liveHosts is empty (set it to the real domain on launch day)');
 
+// the local guide: seasons must be real ones, and each season's large spot must exist, be open then and have a photo
+vm.runInNewContext(readFileSync(path.join(root, 'guide.js'), 'utf8'), sandbox, { filename: 'guide.js' });
+const seasons = sandbox.window.NP_SEASONS, spots = sandbox.window.NP_GUIDE.flatMap(c => c.spots);
+if (seasons.flatMap(s => [...s.months]).sort((a, b) => a - b).join() !== '1,2,3,4,5,6,7,8,9,10,11,12') errors.push('guide.js: NP_SEASONS must cover each month once');
+for (const s of spots) {
+  for (const id of s.seasons || []) if (!seasons.some(x => x.id === id)) errors.push(`guide.js: "${s.name}" has an unknown season "${id}"`);
+  if (s.photo && !existsSync(path.join(root, s.photo))) errors.push(`guide.js: photo file not found: ${s.photo}`);
+}
+for (const x of seasons) if (!spots.some(s => s.name === x.feature && s.photo && (!s.seasons || s.seasons.includes(x.id)))) errors.push(`guide.js: ${x.label}'s feature "${x.feature}" must be a spot open that season with a photo`);
+
 // the page itself must not carry its own booking links: properties.js is the one place for them
 // HTML comments (launch-day notes) are left out so they don't count as the real tags
 const html = readFileSync(path.join(root, 'index.html'), 'utf8').replace(/<!--[\s\S]*?-->/g, '');

@@ -124,10 +124,12 @@ The owner should read it before launch; set `NP_SITE.privacy.approved` to `true`
 `guide.js` holds the local guide. The homepage's Local guide tabs and a page per category built from it
 (`/guide/<slug>`: ski mountains, winter activities, family fun, restaurants) all read it, so a spot is edited once.
 
-Seasonal changes: a category with `"hidden": true` is left off the homepage and gets no page or sitemap entry. The
-hikes and family fun categories are hidden for winter; set them back to `false` in the spring (and consider hiding winter
-activities, and remove the Santa Express train after Dec 23). A spot without a photo shows an icon; `"icon": "snow"` gives a snowflake instead of the fork and knife.
+The homepage shows it by season: `NP_SEASONS` sets each season's months, intro and large spot, and a spot's `seasons`
+says when it is open (leave it out for all year). The picker opens on the current season by itself, so nothing needs
+hiding or switching through the year. A spot without a photo shows an icon (`"icon"`: `snow`, `peak`, or a fork and
+knife). A category with `"hidden": true` is left off the homepage and gets no page.
 
-Each page has its own title and description for search, the spots with photos and credits, links to the other guides and
+Each page has its own title and description for search, the spots with photos and credits, a suggested day (`plan`), a map
+(drawn by `scripts/guide-map.mjs` from each spot's `at`), a comparison table for ski areas (`stats`), links to the other guides and
 the homes. To add a spot, copy one in `guide.js` (a Wikimedia photo needs its `credit`), then run
 `node scripts/build-homes.mjs` and `node scripts/check-properties.mjs`.
