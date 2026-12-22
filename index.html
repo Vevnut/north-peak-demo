@@ -129,11 +129,12 @@ section{padding:150px 0}
 .has-drop:hover .drop,.has-drop:focus-within .drop{opacity:1;visibility:visible;transform:none;transition-delay:0s}
 .drop a{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:28px;white-space:nowrap;color:var(--ink);padding:11px 24px;letter-spacing:.02em;text-transform:none;font-size:.92rem;font-weight:500}
 .drop a:hover{background:var(--paper);color:var(--heading)}
-.drop .rooms{display:grid;grid-template-columns:4.7em 4.9em 6.2em;gap:12px;font-size:.8rem;font-weight:600;letter-spacing:.01em;color:var(--heading);font-variant-numeric:tabular-nums}
+.drop .rooms{display:grid;grid-template-columns:7.8em 8.4em 6.8em;gap:12px;font-size:.8rem;font-weight:600;letter-spacing:.01em;color:var(--heading);font-variant-numeric:tabular-nums}
 .drop .rooms>span{display:inline-flex;align-items:center;gap:6px;min-width:4.4em}
 .drop .rooms svg{width:16px;height:16px;flex:none;color:var(--gold-ink)}
 .menu a.nav-cta{background:var(--gold);color:var(--navy-deep);padding:.75rem 1.5rem;border-radius:999px}
 .menu a.nav-cta:hover{background:var(--gold-hover);color:var(--navy-deep)}
+.nav-book{display:none}
 .burger{display:none;background:none;border:0;color:#fff;cursor:pointer;padding:8px}
 
 /* ---------- hero ---------- */
@@ -159,7 +160,7 @@ section{padding:150px 0}
 .hero h1{font-family:var(--serif);font-weight:500;font-size:clamp(2.7rem,6.4vw,5.4rem);line-height:1;letter-spacing:-.015em;margin:20px auto 22px;text-wrap:balance}
 .hero p{font-size:1.06rem;max-width:520px;margin:0 auto 34px;color:#e6ebee}
 .hero-actions{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.js .hero-inner>*,.js .booking{animation:lift 1.2s var(--ease) both;animation-delay:calc(.3s + var(--i,0) * .15s)}
+.js .hero-inner>*,.js .booking{animation:lift .6s var(--ease) both;animation-delay:calc(var(--i,0) * .06s)}
 @keyframes lift{from{opacity:0;transform:translate3d(0,28px,0)}to{opacity:1;transform:none}}
 
 .booking{position:relative;z-index:3;max-width:960px;margin:-48px auto 0;background:var(--surface);border-radius:var(--r);box-shadow:0 30px 60px rgba(8,20,31,.18);display:grid;grid-template-columns:1fr 1fr .8fr auto;overflow:hidden}
@@ -489,15 +490,17 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .menu>li:last-child{border:0}
   .menu a,.menu button{padding:18px 0;font-size:.8rem;width:100%}
   .drop{position:static;opacity:1;visibility:visible;transform:none;background:transparent;box-shadow:none;padding:0 0 10px;min-width:0}
-  .drop a{color:#cdd6dc;padding:10px 0 10px 16px;gap:16px}
-  .drop .rooms{color:#e6ebee;gap:10px;grid-template-columns:2.6em 2.6em 3.2em}
+  .drop a{color:#cdd6dc;padding:10px 0 10px 16px;gap:6px;grid-template-columns:1fr}
+  .drop .rooms{color:#e6ebee;display:flex;gap:20px}
   .drop .rooms .w{display:none}
   .drop .rooms>span{min-width:0}
   .drop .rooms svg{color:var(--gold)}
   .drop a:hover{background:transparent;color:var(--gold)}
-  .menu a.nav-cta{margin-top:24px;padding:1rem}
+  .menu a.nav-cta{margin-top:24px;padding:1rem;justify-content:center}
   .burger{display:block}
+  .nav-book{display:flex;align-items:center;min-height:44px;margin:0 12px 0 auto;padding:0 1.3rem;border-radius:999px;background:var(--gold);color:var(--navy-deep);font:600 .72rem var(--sans);letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 }
+@media (max-width:520px){.nav .logo-word{display:none}}
 @media (max-width:1020px){
   section{padding:110px 0}
   .intro .wrap,.panel,.amen .wrap,.build .wrap,.plan .wrap{grid-template-columns:1fr;gap:48px}
@@ -514,6 +517,16 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   .amen-copy{padding-top:0}
   .quotes{grid-template-columns:1fr;gap:44px;max-width:640px}
   .foot{grid-template-columns:1fr 1fr}
+}
+/* touch screens: small text links get a taller tap area without moving anything */
+@media (max-width:1020px){
+  .link,.rating,.gp-dir,.credits summary,.reviews-src a,.booking-note a,.plan dd a,.hp-foot a,.crumbs a,.legal a{position:relative}
+  :is(.link,.rating,.gp-dir,.credits summary,.reviews-src a,.booking-note a,.plan dd a,.hp-foot a,.crumbs a,.legal a)::after,.hero-tag::after{content:"";position:absolute;inset:-10px -6px}
+  .chip,.stay-opt .btn{min-height:44px}
+  .tab{padding-top:10px}
+  .reviews-src a{display:inline-block}
+  .foot ul{gap:2px}
+  .foot li a{display:inline-block;padding:9px 0}
 }
 @media (max-width:760px){
   .guide{margin-top:36px}
@@ -558,7 +571,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   html{scroll-behavior:auto}
   @keyframes fadein{from{opacity:0}to{opacity:1}}
   .js .rv{transform:none!important;transition:opacity .9s ease!important;transition-delay:calc(var(--d,0) * 90ms)!important}
-  .js .hero-inner>*,.js .booking{animation-name:fadein!important;animation-duration:1s!important}
+  .js .hero-inner>*,.js .booking{animation-name:fadein!important;animation-duration:.6s!important}
   .js .hero .hero-img{animation:none!important}
   .js .ri>.ri-in{transform:none!important;opacity:0;transition:opacity 1s ease!important}
   .js .ri.in>.ri-in{opacity:1}
@@ -575,6 +588,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 <header class="nav" id="nav">
   <div class="wrap">
     <a href="#top" class="logo" aria-label="North Peak Stays home"><img class="logo-emblem" src="img/logo-emblem.png" alt="" width="295" height="256"><img class="logo-word" src="img/logo-wordmark.png" alt="North Peak, New Hampshire" width="616" height="142"></a>
+    <a class="nav-book" href="#homes" data-book>Book Now</a>
     <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
     </button>
@@ -621,7 +635,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     <label>Guests <select name="adults" id="adults"></select></label>
     <button class="btn btn-gold" type="submit">Check Availability</button>
   </form>
-  <p class="booking-note"><span id="bookingFor"></span>Book and pay on Airbnb, or <a href="sms:+16178160401">text us</a> to book direct.</p>
+  <p class="booking-note"><span id="bookingFor"></span>Book and pay on Airbnb, or <a href="sms:+16178160401">text us at (617) 816-0401</a> to book direct.</p>
 
   <!-- INTRO -->
   <section class="intro" id="about">
@@ -664,7 +678,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
         <span class="tab-ind" id="tabInd" aria-hidden="true"></span>
       </div>
 
-      <div class="panels rv" id="panels"><noscript><p class="lead">Our homes are listed here when JavaScript is on. To book, text us at +1 617 816 0401.</p></noscript></div>
+      <div class="panels rv" id="panels"><noscript><p class="lead">Our homes are listed here when JavaScript is on. To book, text us at (617) 816-0401.</p></noscript></div>
     </div>
   </section>
 
@@ -775,13 +789,13 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
           <dt>Address</dt><dd>151 Pinnacle Road, Campton, NH 03223</dd>
           <dt>Check-in</dt><dd>4:00 PM</dd>
           <dt>Check-out</dt><dd>11:00 AM</dd>
-          <dt>Contact</dt><dd><a href="sms:+16178160401">+1 617 816 0401</a> · text us anytime</dd>
+          <dt>Contact</dt><dd><a href="sms:+16178160401">(617) 816-0401</a> · text us anytime</dd>
         </dl>
         <a class="link rv" href="https://www.google.com/maps/search/?api=1&query=151+Pinnacle+Road+Campton+NH+03223" target="_blank" rel="noopener">Get directions</a>
         <div class="map rv"><iframe title="Map of North Peak Stays, Campton NH" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=151%20Pinnacle%20Road%2C%20Campton%2C%20NH%2003223&t=p&z=11&output=embed"></iframe></div>
       </div>
       <div class="faq" data-stagger>
-        <details class="rv"><summary>How do I book?</summary><p>Choose a home and we’ll take you to its Airbnb listing, where you book and pay. Prefer to book direct? <a href="sms:+16178160401">Text us</a> with your dates.</p></details>
+        <details class="rv"><summary>How do I book?</summary><p>Choose a home and we’ll take you to its Airbnb listing, where you book and pay. Prefer to book direct? <a href="sms:+16178160401">Text us at (617) 816-0401</a> with your dates.</p></details>
         <details class="rv"><summary>Are pets allowed?</summary><p>Yes! Pets are welcome, so the whole family can come along.</p></details>
         <details class="rv"><summary>How many guests can stay?</summary><p>The Mountain View A-Frame sleeps up to 13 across 5 bedrooms (4 queen beds, 1 double and 4 singles). The Forest A-Frame also sleeps up to 13 across 5 bedrooms and 4 baths (about 4,000 sq ft), with a sauna, game room and movie room. Both A-frames can also be booked as a smaller 3-bedroom stay for up to 6 guests. Our upcoming homes are 2- and 3-bedroom cabins.</p></details>
         <details class="rv"><summary>What is the cancellation policy?</summary><p>For Airbnb bookings, the policy shown on the listing applies. For direct bookings, cancel 30 days or more before arrival for a 100% refund of prepayments, or 7 days or more before arrival for a 50% refund. Cancellations within 7 days of arrival are non-refundable.</p></details>
@@ -850,7 +864,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
         <h2>Contact</h2>
         <ul>
           <li>151 Pinnacle Road<br>Campton, NH 03223</li>
-          <li><a href="tel:+16178160401">+1 617 816 0401</a><br><small>Text us anytime</small></li>
+          <li><a href="tel:+16178160401">(617) 816-0401</a><br><small>Text us anytime</small></li>
           <li><a href="https://www.instagram.com/northpeakstays" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
       </div>
@@ -899,7 +913,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
     var panelsEl = document.getElementById('panels'), tabsBox = document.getElementById('tabs');
     if (!HOMES.length){
       tabsBox.hidden = true;
-      panelsEl.innerHTML = '<p class="lead">Our homes could not be loaded. To book, text us at +1 617 816 0401.</p>';
+      panelsEl.innerHTML = '<p class="lead">Our homes could not be loaded. To book, text us at (617) 816-0401.</p>';
       return;
     }
     document.getElementById('homesMenu').innerHTML = HOMES.map(function(p, i){ return '<li><a href="#homes" data-home="' + i + '">' + esc(p.name) + ' ' + rooms(p) + '</a></li>'; }).join('');
@@ -1100,6 +1114,7 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
   }
   burger.addEventListener('click', function(){ setMenu(!menu.classList.contains('open')); });
   menu.addEventListener('click', function(e){ if (e.target.closest('a')) setMenu(false); });
+  document.querySelector('.nav-book').addEventListener('click', function(){ setMenu(false); });
 
   /* home tabs with crossfade */
   var tabsEl = document.getElementById('tabs'), ind = document.getElementById('tabInd');

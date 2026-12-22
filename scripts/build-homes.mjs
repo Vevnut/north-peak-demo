@@ -298,7 +298,7 @@ ${noindex ? '<meta name="robots" content="noindex, nofollow">\n' : ''}${canonica
     <p>If we change how we handle information, we'll update this page and the date at the top.</p>
 
     <h2>Contact us</h2>
-    <p>North Peak Stays, 151 Pinnacle Road, Campton, NH 03223. Phone or text <a href="tel:+16178160401">+1 617 816 0401</a>.</p>
+    <p>North Peak Stays, 151 Pinnacle Road, Campton, NH 03223. Phone or text <a href="tel:+16178160401">(617) 816-0401</a>.</p>
   </div>
 ` + post;
   [pre, post] = cut(privacy, '<script>\n(function(){\n  /* the button and badge', '</script>');

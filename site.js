@@ -11,6 +11,7 @@ window.NP = (function(){
   var LIVE = liveHost || new URLSearchParams(location.search).get('as') === 'live';
   function ok(x){ return !!x && (x.approved === true || !LIVE); }
   var TEXT = SITE.text || {}, textOk = !!TEXT.number && ok(TEXT);
+  var textNo = (TEXT.number || '').replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3');   // shown in full: sms links do nothing on many computers
   function esc(v){ return String(v == null ? '' : v).replace(/[&<>"']/g, function(c){ return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   // keeps words like "A-frame" on one line (escapes first)
   function keep(v){ return esc(v).replace(/\bA-frames?\b/gi, function(m){ return '<span class="nw">' + m + '</span>'; }); }
@@ -54,7 +55,7 @@ window.NP = (function(){
       btn.disabled = true; say('Sending…');
       fetch(FORMS.endpoint, { method: 'POST', body: new FormData(f), headers: { Accept: 'application/json' } })
         .then(function(r){ if (!r.ok) throw new Error(r.status); f.reset(); say(done); })
-        .catch(function(){ say("Sorry, that didn't send. Please try again" + (textOk ? ', or text us at ' + TEXT.number.replace(/^\+1(\d{3})(\d{3})(\d{4})$/, '($1) $2-$3') : '') + '.', true); })
+        .catch(function(){ say("Sorry, that didn't send. Please try again" + (textOk ? ', or text us at ' + textNo : '') + '.', true); })
         .then(function(){ btn.disabled = false; });
     });
   }
@@ -69,7 +70,7 @@ window.NP = (function(){
     if (p.status === 'bookable' && bk && bk.url && ok(bk)) return { label: 'Book on Airbnb', href: bk.url, primary: true, online: true };
     if (isOpen(p) && textOk) return { label: 'Text to Book', href: 'sms:' + TEXT.number, primary: true };
     if (isOpen(p)) return { label: 'Contact Us', href: plan, primary: true };
-    if (p.textAboutDates && textOk) return { label: 'Text us about dates', href: 'sms:' + TEXT.number, primary: false };
+    if (p.textAboutDates && textOk) return { label: 'Text ' + textNo + ' about dates', href: 'sms:' + TEXT.number, primary: false };
     return null;
   }
   function badge(p, act){
@@ -100,7 +101,7 @@ window.NP = (function(){
   // the direct alternative beside a home's Airbnb buttons
   function textLink(p){
     return textOk && options(p) && options(p).some(function(o){ var a = action(p, null, o); return a && a.online; })
-      ? '<a class="link" href="sms:' + esc(TEXT.number) + '">Text to book direct</a>' : '';
+      ? '<a class="link" href="sms:' + esc(TEXT.number) + '">Text ' + esc(textNo) + ' to book direct</a>' : '';
   }
   function meta(p){
     var m = [];
