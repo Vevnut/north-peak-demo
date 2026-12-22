@@ -649,12 +649,12 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 .hp-top .stay-opts{margin-top:12px;grid-template-columns:1fr}
 .hp-section h2{font-family:var(--serif);font-weight:500;font-size:clamp(1.9rem,3vw,2.5rem);color:var(--heading);margin-bottom:8px}
 .hp-section .note{color:var(--muted);font-size:.9rem;margin-bottom:22px}
-.hp-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;list-style:none}
-.hp-photos a{position:relative;display:block;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:var(--sand)}
-.hp-cap{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 11px;background:linear-gradient(transparent,rgba(6,14,21,.72));color:#fff;font:600 .82rem/1.3 var(--sans);text-shadow:0 1px 2px rgba(0,0,0,.35);pointer-events:none}
-.hp-cap small{display:block;font-weight:400;font-size:.74rem;opacity:.85}
-.hp-photos img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
-.hp-photos a:hover img{transform:scale(1.04)}
+.hp-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:26px 14px;list-style:none}
+.hp-photos a{display:block;color:inherit;text-decoration:none}
+.hp-cap{display:block;margin-top:10px;color:var(--heading);font:600 1rem/1.35 var(--sans)}
+.hp-cap small{display:block;margin-top:2px;font-weight:400;font-size:.86rem;color:var(--muted)}
+.hp-photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:10px;background:var(--sand);transition:filter .3s}
+.hp-photos a:hover img{filter:brightness(1.1)}
 .hp-others{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:22px;list-style:none}
 .hp-others a{display:block;text-decoration:none;color:inherit}
 .hp-others .hp-cover{aspect-ratio:3/2;margin-bottom:12px}
@@ -664,9 +664,8 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
 .hp-foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .hp-foot a{color:inherit}
 @media (max-width:860px){.hp-top{grid-template-columns:1fr}.hp-links li.opt{display:none}.hp-main{padding-top:110px}}
-@media (max-width:520px){.hp .logo-word{display:none}.hp-photos{grid-template-columns:repeat(2,1fr);gap:8px}.hp-photos a{border-radius:8px}.hp-cap{padding:22px 9px 7px;font-size:.72rem}.hp-cap small{font-size:.66rem}.hp-facts{grid-template-columns:repeat(2,1fr)}.hp-facts dd{font-size:1.35rem}}
+@media (max-width:520px){.hp .logo-word{display:none}.hp-photos{grid-template-columns:repeat(2,1fr);gap:22px 12px}.hp-cap{font-size:.92rem}.hp-cap small{font-size:.8rem}.hp-facts{grid-template-columns:repeat(2,1fr)}.hp-facts dd{font-size:1.35rem}}
 @media (max-width:680px){.hp-section{margin-top:0;padding:56px 0 0}}
-@media (prefers-reduced-motion:reduce){.hp-photos a:hover img{transform:none}}
 </style>
 </head>
 <body class="hp">
@@ -702,13 +701,13 @@ footer{background:var(--navy-deep);color:#a9b6c0;padding:40px 0 34px;font-size:.
       <h2 id="photos">Renderings</h2>
       <p class="note">Architect renderings of the finished home. Photos will be added once it opens.</p>
       <ul class="hp-photos">
-        <li><a href="/img/homes/barn-1.jpg" data-label="" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-1.jpg" alt="Modern Barn rendering" loading="lazy"></a></li>
-        <li><a href="/img/homes/barn-2.jpg" data-label="" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-2.jpg" alt="Modern Barn rendering 2" loading="lazy"></a></li>
-        <li><a href="/img/homes/barn-3.jpg" data-label="" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-3.jpg" alt="Modern Barn rendering 3" loading="lazy"></a></li>
-        <li><a href="/img/homes/barn-4.jpg" data-label="" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-4.jpg" alt="Modern Barn rendering 4" loading="lazy"></a></li>
-        <li><a href="/img/homes/barn-5.jpg" data-label="" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-5.jpg" alt="Modern Barn rendering 5" loading="lazy"></a></li>
-        <li><a href="/img/homes/barn-6.jpg" data-label="" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-6.jpg" alt="Modern Barn rendering 6" loading="lazy"></a></li>
-        <li><a href="/img/homes/barn-7.jpg" data-label="" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-7.jpg" alt="Modern Barn rendering 7" loading="lazy"></a></li>
+        <li><a href="/img/homes/barn-1.jpg" data-label="Exterior" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-1.jpg" alt="Modern Barn rendering: Exterior" loading="lazy"><span class="hp-cap">Exterior</span></a></li>
+        <li><a href="/img/homes/barn-2.jpg" data-label="Living room · Fireplace and tall windows" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-2.jpg" alt="Modern Barn rendering: Living room, Fireplace and tall windows" loading="lazy"><span class="hp-cap">Living room<small>Fireplace and tall windows</small></span></a></li>
+        <li><a href="/img/homes/barn-3.jpg" data-label="Bedroom" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-3.jpg" alt="Modern Barn rendering: Bedroom" loading="lazy"><span class="hp-cap">Bedroom</span></a></li>
+        <li><a href="/img/homes/barn-4.jpg" data-label="Bathroom · Walk-in shower" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-4.jpg" alt="Modern Barn rendering: Bathroom, Walk-in shower" loading="lazy"><span class="hp-cap">Bathroom<small>Walk-in shower</small></span></a></li>
+        <li><a href="/img/homes/barn-5.jpg" data-label="Fire pit · Outdoor seating" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-5.jpg" alt="Modern Barn rendering: Fire pit, Outdoor seating" loading="lazy"><span class="hp-cap">Fire pit<small>Outdoor seating</small></span></a></li>
+        <li><a href="/img/homes/barn-6.jpg" data-label="Kids’ playground" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-6.jpg" alt="Modern Barn rendering: Kids’ playground" loading="lazy"><span class="hp-cap">Kids’ playground</span></a></li>
+        <li><a href="/img/homes/barn-7.jpg" data-label="Hot tub" target="_blank" rel="noopener"><img src="/img/homes/thumbs/barn-7.jpg" alt="Modern Barn rendering: Hot tub" loading="lazy"><span class="hp-cap">Hot tub</span></a></li>
       </ul>
     </section>
 

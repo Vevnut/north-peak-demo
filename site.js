@@ -210,7 +210,7 @@ window.NP = (function(){
     (pre.decode ? pre.decode() : Promise.resolve()).catch(function(){}).then(function(){
       if (token !== loadToken) return;               // a newer photo was requested meanwhile
       lbImg.src = it.full;
-      lbImg.alt = g.title + (it.label ? ': ' + it.label : (g.tag ? ' rendering ' : ', photo ') + (cur.i + 1) + ' of ' + n);
+      lbImg.alt = g.title + (it.label ? (g.tag ? ' rendering' : '') + ': ' + it.label : (g.tag ? ' rendering ' : ', photo ') + (cur.i + 1) + ' of ' + n);
       lbImg.classList.remove('fading');
     });
     [cur.i + 1, cur.i - 1].forEach(function(j){ new Image().src = g.items[(j + n) % n].full; });  // preload neighbours

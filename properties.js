@@ -63,7 +63,7 @@ window.NP_PROPERTIES = [
     photos: {
       kind: "photo",
       coverAlt: "Mountain View A-Frame living room under the A-frame windows",
-      // photos and room labels from the owner’s Airbnb listing (1–2 whole-room shots per room, in its photo-tour order)
+      // photos and room names from the owner’s Airbnb listing (1–2 whole-room shots per room, in its photo-tour order)
       files: [
         "img/homes/mountain-1.jpg",
         "img/homes/mountain-2.jpg",
@@ -92,31 +92,31 @@ window.NP_PROPERTIES = [
         "img/homes/mountain-25.jpg"
       ],
       labels: [
-        "Living room",
-        "Living room",
-        "Kitchen",
-        "Kitchen",
-        "Dining area",
-        "Dining area",
+        "Living room · Two-story windows",
+        "Living room · Opens onto the deck",
+        "Kitchen · Island seating",
+        "Kitchen · Open to the living room",
+        "Dining area · Next to the living room",
+        "Dining area · Next to the kitchen",
         "Bedroom 1 · Queen bed",
         "Bedroom 2 · Queen bed",
-        "Bedroom 2 · Queen bed",
-        "Bedroom 3 · Double bed and 4 singles",
+        "Bedroom 2 · Sitting area",
+        "Bedroom 3 · Kids’ room: double bed and 4 singles",
         "Bedroom 4 · Queen bed",
         "Bedroom 5 · Queen bed",
-        "Bathroom 1",
-        "Bathroom 2",
-        "Bathroom 3",
-        "Bathroom 4",
-        "Office",
-        "Deck",
-        "Deck",
-        "Laundry",
-        "Exterior",
-        "Exterior",
-        "Kids’ playroom",
-        "Kids’ playroom",
-        "Library"
+        "Bathroom 1 · Tub and shower",
+        "Bathroom 2 · Walk-in shower",
+        "Bathroom 3 · Walk-in shower",
+        "Bathroom 4 · Walk-in shower",
+        "Office · Desk and chair",
+        "Hot tub · On the deck",
+        "Deck · Mountain views",
+        "Laundry · Washer and dryer",
+        "Fire pit · Outdoor seating",
+        "Exterior · Lawn and outdoor dining",
+        "Kids’ playroom · TV area",
+        "Kids’ playroom · Sofa",
+        "Library · Reading area"
       ]
     }
   },
@@ -141,7 +141,7 @@ window.NP_PROPERTIES = [
     photos: {
       kind: "photo",
       coverAlt: "Forest A-Frame lit up at dusk among the trees",
-      // photos and room labels from the owner’s Airbnb listing (1–2 whole-room shots per room)
+      // photos and room names from the owner’s Airbnb listing (1–2 whole-room shots per room)
       files: [
         "img/homes/forest-1.jpg",
         "img/homes/forest-2.jpg",
@@ -170,31 +170,31 @@ window.NP_PROPERTIES = [
         "img/homes/forest-25.jpg"
       ],
       labels: [
-        "Exterior",
-        "Exterior",
-        "Living room",
-        "Living room",
-        "Kitchen",
-        "Kitchen",
-        "Dining area",
+        "Exterior · At dusk",
+        "Exterior · By day",
+        "Living room · Fireplace and tall windows",
+        "Living room · Stairs and open kitchen",
+        "Kitchen · Island seating",
+        "Kitchen · Counters and sink",
+        "Dining area · Table for four",
         "Bedroom 1 · Queen bed",
         "Bedroom 2 · Queen bed",
-        "Bedroom 3 · Double bed and 4 singles",
+        "Bedroom 3 · Kids’ room: double bed and 4 singles",
         "Bedroom 4 · Queen bed",
         "Bedroom 5 · Queen bed",
-        "Bathroom 1",
-        "Bathroom 2",
-        "Bathroom 3",
-        "Bathroom 4",
-        "Office",
-        "Library",
-        "Game room",
-        "Game room",
-        "Movie room",
-        "Deck",
-        "Deck",
-        "Fire pit",
-        "Laundry"
+        "Bathroom 1 · Corner tub",
+        "Bathroom 2 · Tub and shower",
+        "Bathroom 3 · Walk-in shower",
+        "Bathroom 4 · Walk-in shower",
+        "Office · Desk by the tall windows",
+        "Library · Reading corner",
+        "Game room · Pool table",
+        "Game room · Bar and stools",
+        "Movie room · Sofa and TV",
+        "Deck · Outside the A-frame",
+        "Deck · Wooded views",
+        "Fire pit · Outdoor seating",
+        "Laundry · Washer and dryer"
       ]
     }
   },
@@ -215,7 +215,15 @@ window.NP_PROPERTIES = [
       "img/homes/barn-5.jpg",
       "img/homes/barn-6.jpg",
       "img/homes/barn-7.jpg"
-    ] }
+      ], labels: [
+        "Exterior",
+        "Living room · Fireplace and tall windows",
+        "Bedroom",
+        "Bathroom · Walk-in shower",
+        "Fire pit · Outdoor seating",
+        "Kids’ playground",
+        "Hot tub"
+      ] }
   },
   {
     id: "cozy",
@@ -232,7 +240,13 @@ window.NP_PROPERTIES = [
       "img/homes/cozy-3.jpg",
       "img/homes/cozy-4.jpg",
       "img/homes/cozy-5.jpg"
-    ] }
+      ], labels: [
+        "Living room · Fireplace and tall windows",
+        "Exterior",
+        "Bedroom",
+        "Bathroom · Walk-in shower",
+        "Hot tub · On the deck"
+      ] }
   },
   {
     id: "half",
@@ -250,6 +264,13 @@ window.NP_PROPERTIES = [
       "img/homes/half-4.jpg",
       "img/homes/half-5.jpg",
       "img/homes/half-6.jpg"
-    ] }
+      ], labels: [
+        "Exterior",
+        "Living room · Tall windows",
+        "Bedroom",
+        "Kitchen and dining",
+        "Fire pit · Outdoor seating",
+        "Hot tub · On the deck"
+      ] }
   }
 ];
